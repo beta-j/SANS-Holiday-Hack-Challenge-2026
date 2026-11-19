@@ -1,7 +1,7 @@
 # OBJECTIVE 3 -  The Shared Responsibility Sorting Game #
 Difficulty: ❄️
 
-[Direct Link](https://hhc24-elfminder.holidayhackchallenge.com)
+[Direct Link](https://sorting.2026.holidayhackchallenge.com/)
 
 ## OBJECTIVE : ##
 >Help Ribb Bonbowford on the Castle Approach guide the festival volunteers down Cloud Trail, and make sure every problem lands with the right owner.
@@ -23,28 +23,247 @@ Difficulty: ❄️
 
 ## PROCEDURE : ##
 
+```
+✓ CORRECT ASSIGNMENT
+Correct! IAM configuration is ALWAYS the customer's responsibility. The CSP provides the tools, you configure them.
 
-You can just complete the levels normally to get a **🥈 Silver Medal**, but quite honestly, it’s a bit of headache to figure them all out and it’s more worth your while to go straight for the gold and hack your way through the levels.
+Responsible party: you (the customer)
 
-Looking at the console we find two javascript files; `guide.js` and `game2.js`.  There are some interesting points that stand out here:
--	`guide.js` declares a variable called `whyCantIholdAllTheseSprings`.  The variable contains ASCII art of a man holding three springs and appears to be sent to the console output when the number of springs is greater than 2 (*lines 367-369*)
--	A chunk of `console.log` debug text in `game2.js` stands out in *lines 522 to 530*.  The text implies that there is an ‘editor’ mode and we can see that the `isEditor` variable is being obtained from the URL parameter `edit` in *line 520*
-    -	We can also see that the level of the game is determined by the URL parameter `level`.
-    -	We can get the current values for Resource ID and Level Number by typing `urlParams.id` and `urlParams.level` in the console
--	*Lines 1064 to 1069* include a congratulations message that is shown when all the levels are completed and it hints at the existence of a hidden level called ‘**A Real Pickle**’
+Execution: Went smoothly — Good call! You handled it correctly and it went smoothly.
 
-From the ‘elements’ tab of the console we know that the URL for the game’s iframe is [https://hhc24-elfminder.holidayhackchallenge.com/index.html](url) .  So now we can access the game directly in a new window to any level we like (including A Real Pickle) by calling the following url: [https://hhc24-elfminder.holidayhackchallenge.com/index.html?id=4f72a2c3-3329-417d-9559-28f75c4303c7&level=A%20Real%20Pickle](url)
+time to market: -5team health: +2
+```
+```
+✓ CORRECT ASSIGNMENT
+Correct! Configuring authentication policies like MFA is always the customer's responsibility. The CSP provides the capability; you must enable it.
 
-We can also enter **editor mode** by adding `&edit=true` to the end of the URL.  The editor screen allows us to edit the existing game elements and place new ones, but most importantly it allows us to place springs in positions which would otherwise be disallowed – for example right next to the start flag or right next to boulders.  The console also conveniently tells us that all the level data is stored in a variable called `game.entities`.  If we type this variable name in console, we can see that it is an array consisting of several sets, each set gives the x and y coordinates and the element type for each element.  The entity types are defined at the start of `guide.js` as `start`, `end`, `crate`, `blocker`, `hazard`, `steam`, `portal` and `spring` assigned to numbers 0 to 7 respectively.
+Responsible party: you (the customer)
 
-Nevertheless, it’s not as easy as it looks now.  We can’t just remove all the obstacles and crates and draw a straight path to the finish.  The game has a number of checks and will throw a Captain Planet themed (lol) error if our elf passes through a location which is supposed to be occupied by an obstacle – so all the boulders and crates must remain where they stand.
+Execution: Went smoothly — Good call! You handled it correctly and it went smoothly.
 
-Using console, we can add spring and tunnel elements to the game where they would otherwise not have been possible in editor mode.  For example, we can fit in a tunnel exit in the tiny gap between the finish flag and the boulder in *A Real Pickle* with a console command such as `game.entities[23]=[10,9,6]`  (be sure to check the length of `game.enitities` first so you use the correct array index).
+time to market: -6team health: +0
+```
+```
+✓ CORRECT ASSIGNMENT
+Correct! User lifecycle management — provisioning and deprovisioning accounts — is always the customer's responsibility, even in SaaS.
 
-This way we can plot a course for this level that does not need any clicks and uses multiple springs (I also added some hot sand just to make the elf go faster).  Mine looks like this:
-![image](https://github.com/user-attachments/assets/023c6289-7261-4fa8-8abc-dc065a579a5a)
+Responsible party: you (the customer)
 
-And that completes the objective with a gold medal.
+Execution: Went smoothly — Good call! You handled it correctly and it went smoothly.
+
+time to market: -5team health: -2
+```
+```
+✓ CORRECT ASSIGNMENT
+Correct! Data classification and deciding where data lives is always the customer's responsibility, regardless of deployment model.
+
+Responsible party: you (the customer)
+
+Execution: Went smoothly — Good call! You handled it correctly and it went smoothly.
+
+time to market: -6team health: +0
+```
+```
+✓ CORRECT ASSIGNMENT
+Correct! Secrets management is ALWAYS the customer's responsibility. Never store credentials in code.
+
+Responsible party: you (the customer)
+
+Execution: Went smoothly — Good call! You handled it correctly and it went smoothly.
+
+time to market: -7team health: -2
+```
+```
+✓ CORRECT ASSIGNMENT
+Correct! Physical security of data centers is always 100% the CSP's responsibility.
+
+Responsible party: the CSP
+
+Execution: Went smoothly — Good call! You handled it correctly and it went smoothly.
+
+time to market: -4team health: +2
+```
+```
+✓ CORRECT ASSIGNMENT
+Correct! Endpoint security and client-side device management is always the customer's responsibility. The CSP doesn't manage your employee devices.
+
+Responsible party: you (the customer)
+
+Execution: Went smoothly — Good call! You handled it correctly and it went smoothly.
+
+time to market: -7team health: -2
+```
+```
+✓ CORRECT ASSIGNMENT
+Correct! You chose which integrations to install and what permissions to grant. Vetting third-party plugins and managing their access is your responsibility.
+
+Responsible party: you (the customer)
+
+Execution: Went smoothly — Good call! You handled it correctly and it went smoothly.
+
+time to market: -7team health: +0
+```
+```
+✓ CORRECT ASSIGNMENT
+Correct! Compliance and governance over your data and operations is always the customer's responsibility.
+
+Responsible party: you (the customer)
+
+Execution: Went smoothly — Good call! You handled it correctly and it went smoothly.
+
+time to market: -6team health: +2
+```
+```
+✓ CORRECT ASSIGNMENT
+Correct! Network-level DDoS mitigation is the CSP's responsibility. They operate at the infrastructure layer.
+
+Responsible party: the CSP
+
+Execution: Went smoothly — Good call! You handled it correctly and it went smoothly.
+
+time to market: -6team health: -2
+```
+```
+✓ CORRECT ASSIGNMENT
+Correct! Application dependencies are the customer's responsibility in IaaS and PaaS. In SaaS, the provider manages the full application stack.
+
+Responsible party: you (the customer)
+
+Execution: Went smoothly — Good call! You handled it correctly and it went smoothly.
+
+time to market: -6team health: +0
+```
+```
+✓ CORRECT ASSIGNMENT
+Correct! In this deployment model, OS/runtime patching falls under the right party's responsibility.
+
+Responsible party: the CSP
+
+Execution: Went smoothly — Good call! You handled it correctly and it went smoothly.
+
+time to market: -6team health: +2
+```
+```
+✓ CORRECT ASSIGNMENT
+Correct! In IaaS, OS patching is YOUR job. In PaaS/SaaS, the CSP handles the OS layer.
+
+Responsible party: the CSP
+
+Execution: Went smoothly — Good call! You handled it correctly and it went smoothly.
+
+time to market: -6team health: +0
+```
+```
+✓ CORRECT ASSIGNMENT
+Correct! Data and access configuration is ALWAYS the customer's responsibility, regardless of deployment model.
+
+Responsible party: you (the customer)
+
+Execution: Went smoothly — Good call! You handled it correctly and it went smoothly.
+
+time to market: -5team health: -2
+```
+
+```
+✓ CORRECT ASSIGNMENT
+Correct! With managed database services (PaaS), the CSP handles infrastructure patching. In IaaS, you'd manage DB patching yourself.
+
+Responsible party: the CSP
+
+Execution: Went smoothly — Good call! You handled it correctly and it went smoothly.
+
+time to market: -4team health: +0
+```
+```
+✓ CORRECT ASSIGNMENT
+Correct! Application-layer security (like SQL injection prevention) is the customer's responsibility in IaaS and PaaS.
+
+Responsible party: you (the customer)
+
+Execution: Went smoothly — Good call! You handled it correctly and it went smoothly.
+
+time to market: -6team health: +0
+```
+```
+✓ CORRECT ASSIGNMENT
+Correct! Network egress rules and data protection are the customer's responsibility in IaaS and PaaS.
+
+Responsible party: you (the customer)
+
+Execution: Hit some bumps — Right idea, but the execution stumbled. Your team is learning.
+
+time to market: -14team health: -14
+```
+```
+✓ CORRECT ASSIGNMENT
+Correct! In IaaS, you manage the container runtime. In PaaS/SaaS, the CSP manages it.
+
+Responsible party: the CSP
+
+Execution: Went smoothly — Good call! You handled it correctly and it went smoothly.
+
+time to market: -7team health: +0
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #
 [<<< Previous Objective (02 - Elf Connect)](OBJECTIVE%2002%20-%20Elf%20Connect.md)|.........................................................| [Next Objective (04 - cURLing) >>>](OBJECTIVE%2004-%20cURLing.md)|
