@@ -2,13 +2,13 @@
 Difficulty:❄️
 
 ## OBJECTIVE : ##
->Talk to Jingle Ringford on Christmas Island and get your bearings at Geese Islands
+>Jingle Ringford has one tiny security check before your adventure begins: prove you're human on the terminal right next to Jingle. It's extremely advanced. Robots promised not to pass it.
+
+
 #  
 ## PROCEDURE : ##
 
-Just follow the instructions and you’re set.  Not much to report here!
-
-![image](https://github.com/user-attachments/assets/60157cda-d3b2-459b-9627-5d73a308b4e5)
+We're off to a not-so-promising start...I have to admit this took me a few tries, until I actually read the instructions!
 
 #
 .|.................................................................................................................................| [Next Objective (02) >>>](OBJECTIVE%2002%20-%20Elf%20Connect.md)|
