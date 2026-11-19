@@ -1,26 +1,28 @@
-# OBJECTIVE 3 - Elf Minder 9000 #
+# OBJECTIVE 3 -  The Shared Responsibility Sorting Game #
 Difficulty: ❄️
 
 [Direct Link](https://hhc24-elfminder.holidayhackchallenge.com)
 
 ## OBJECTIVE : ##
->Assist Poinsettia McMittens with playing a game of Elf Minder 9000.
+>Help Ribb Bonbowford on the Castle Approach guide the festival volunteers down Cloud Trail, and make sure every problem lands with the right owner.
+
+
 #  
 
 ## HINTS: ##
 <details>
   <summary>Hints provided for Objective 3</summary>
   
->-	Some levels will require you to click and rotate paths in order for your elf to collect all the crates.
->-	Be sure you read the "Help" section thoroughly! In doing so, you will learn how to use the tools necessary to safely guide your elf and collect all the crates.
->-	When developing a video game—even a simple one—it's surprisingly easy to overlook an edge case in the game logic, which can lead to unexpected behavior.
+>-	Some
+>-	Be 
+>-	Whe
 
 </details>
 
 #  
 
 ## PROCEDURE : ##
-### 🥇 GOLD MEDAL ###
+
 
 You can just complete the levels normally to get a **🥈 Silver Medal**, but quite honestly, it’s a bit of headache to figure them all out and it’s more worth your while to go straight for the gold and hack your way through the levels.
 
