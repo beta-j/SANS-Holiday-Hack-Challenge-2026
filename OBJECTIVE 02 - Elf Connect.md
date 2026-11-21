@@ -9,7 +9,7 @@ Difficulty: ❄️
 #  
 
 ## PROCEDURE : ##
-So first let's find an account that we know is still valid.  We can do this by taking the list of `elf-names.text` that Sparkle gave us and trying them against the `Username` field of the Sign-Up form which conveniently lets us know when a username is already in use.
+So first let's find an account that we know is still valid.  We can do this by taking the list of [elf-names.text](/Assets/elf-names.txt) that Sparkle gave us and trying them against the `Username` field of the Sign-Up form which conveniently lets us know when a username is already in use.
 
 <img width="1077" height="535" alt="image" src="https://github.com/user-attachments/assets/c206afef-254a-49d9-a329-8727e028c945" />
 
