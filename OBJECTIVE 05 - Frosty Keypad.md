@@ -1,4 +1,4 @@
-# OBJECTIVE 5 - Frosty Keypad #
+# OBJECTIVE 5 - DTMF #
 Difficulty: ❄️
 
 [Direct Link](https://hhc24-frostykeypad.holidayhackchallenge.com)
