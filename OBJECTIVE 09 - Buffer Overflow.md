@@ -151,8 +151,25 @@ Offset: 140
 ### Step 7: Find the Exact Offset to ESP ###
 >We need to put our payload somewhere in memory and then jump to it. A common technique is to jump to the stack, where our input is. To do that, we need to find the offset to ESP (the stack pointer) at the time of the crash. Use the same cyclic pattern and GDB output to find the value in ESP and compute the offset with cyclic_find(). What is the offset to ESP? (enter just the number)
 
-So now this step should be easy as it's the same exact procedure as in Step 6 - but this time we're calculating the offset to ESP instead of EIP.  Once again - by looking at the GDB Output we can see that the value stored in ESP at the time of the crash was `0xffaeb280`.
+So now this step should be easy as it's the same exact procedure as in Step 6 - but this time we're calculating the offset to ESP instead of EIP.  However, there is a significant difference; ESP is a pointer and it will point at the register that contains part of the De Bruijn sequence we are generating, rather than having the sequence shown in ESP itself.
 
+When I ran the python script again and caused the program to crash, ESP contained the value `0xffe420a0` and register `0xffe420a0` contained the value `0x6261616c` which translates to `laab` in ASCII and is also part of the string we passed to the program.
+
+So now we can add `print(f"Offset ESP: {cyclic_find(0x6261616c)}")` to our Python code to get the offset to the register that ESP is pointing to, which gives us: `Offset ESP: 144`
+
+
+### Step 8: Control EIP — Own the Return Address ###
+>Controlling EIP means you control where the program will jump after the function returns. This is the core of stack-based exploitation. Now that you know the offset is 140 bytes, you can craft a payload that puts a controlled value directly into EIP. However we need an instruction pointer value to jump to. Find a useful address in the binary that instructs the CPU to jump to the stack (where your payload is). The `func_trampoline` function has a `jmp esp` instruction, which is perfect for this. Find its address and submit it as the answer.
+
+I had to look at the provided hint for this one - but if you know the right commands to use, it's quote simple.  Just run the following python code to get the address of the `jmp esp` instruction:
+```python
+from pwn import *
+elf =  ELF('/opt/target_binary')
+jmp_esp = next(elf.search(asm('jmp esp')))
+print(jmp_esp)
+```
+
+The address is: `134517280`
 
 #
 [<<< Previous Objective (08 - Mobile Analysis)](OBJECTIVE%2008%20-%20Mobile%20Analysis.md)|.........................................................| [Next Objective (10 - PowerShell) >>>](OBJECTIVE%2010%20-%20PowerShell.md)|
