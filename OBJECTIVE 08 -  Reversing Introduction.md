@@ -12,7 +12,7 @@ Difficulty: ❄️❄️
   <summary>Hints provided for Objective 8</summary>
   
 >-	Start where the program reads your input, then follow what it does with it. A hidden path usually sits behind a small piece of math: work out what happens to your number and what the result is compared against.
->-  H
+
   
 </details>
 
