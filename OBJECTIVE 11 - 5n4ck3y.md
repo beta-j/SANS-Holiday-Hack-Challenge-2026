@@ -9,11 +9,7 @@ Difficulty: ❄️❄️
 ## HINTS: ##
 <details>
   <summary>Hints provided for Objective 11</summary>
-  
 >-	The panel responds to what you enter, just not in words. Watch its lights closely, and think about older ways of sending a message with only on and off.
-
-
->-	Ta
 </details>
 
 
@@ -28,8 +24,31 @@ We can use the code on the ticket `1337` on the snack machine and it starts to t
 
 <img width="1022" height="605" alt="image" src="https://github.com/user-attachments/assets/47b5d535-39b8-41a6-b10a-ecd8e497434a" />
 
+After authenticating to the maintenance console, I was assigned a guest session. The Badge Vault required administrator privileges to reveal the vending code.  The console provided a Machine Preferences feature that accepted JSON input and deep-merged it into the server's configuration through POST `/api/config`.
+
+A hint suggested that the vault checked an `isAdmin` property and referenced JavaScript's ability to inherit properties from prototypes.
+
+I exploited this by entering the following JSON into the Machine Preferences field:
+
+```json
+{
+  "__proto__": {
+    "isAdmin": true
+  }
+}
+```
+I clicked Save preferences, followed by Re-check Vault access.
+
+The exploit succeeded immediately, granting access to the Badge Vault and revealing the vending code needed to get a badge and complete the objective.
+
+<img width="903" height="624" alt="image" src="https://github.com/user-attachments/assets/2eb6a449-1bfb-468a-9680-90cd16173227" />
+
+<img width="1178" height="399" alt="image" src="https://github.com/user-attachments/assets/bb2aecca-dd33-439b-b68a-acc1009488d5" />
 
 
+The vulnerability occurs because the application performs an unsafe deep merge of user-controlled JSON. The `__proto__` property can be abused to modify an object's prototype, causing other objects to inherit attacker-controlled properties.  By injecting `"isAdmin": true` into the prototype chain, the application's authorization check treated the guest session as having administrator privileges.
+
+Prototype pollution can lead to authorization bypasses when applications trust inherited object properties for security decisions. Dangerous keys such as `__proto__`, `constructor`, and `prototype` should always be rejected during object merging, and explicit, server-controlled authorization checks should be used wherever possible.
 
  #
 [<<< Previous Objective (10 - PowerShell)](OBJECTIVE%2010%20-%20PowerShell.md)|.........................................................| [Next Objective (12 - Microsoft KC7) >>>](OBJECTIVE%2012%20-%20Microsoft%20KC7.md)|
