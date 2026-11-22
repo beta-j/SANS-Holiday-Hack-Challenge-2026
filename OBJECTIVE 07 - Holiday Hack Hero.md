@@ -1,7 +1,7 @@
-# OBJECTIVE 7 - Hardware Hacking 101 (Part 2) #
+# OBJECTIVE 7 - Holiday Hack Hero #
 Difficulty: ❄️❄️
 
-[Direct Link](https://hhc24-wetty.holidayhackchallenge.com/?&challenge=termHardwareHacking101B)
+[Direct Link](https://hero.2026.holidayhackchallenge.com/)
 
 ## OBJECTIVE : ##
 >Noel Boetie on the Castle Approach needs the Holiday Hack Hero finale cleared before the festival. The hardest song is charted faster than any elf can play.
