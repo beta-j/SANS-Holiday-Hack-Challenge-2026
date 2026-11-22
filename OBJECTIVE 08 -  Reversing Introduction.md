@@ -58,6 +58,41 @@ From this it's quite clear that if `iVar1 == 0` (i.e. if the user input is `42`)
 ### Step 6: Find the Vulnerable Function ###
 >Decompile the func_debug function and examine the menu options. One of the options leads to a 'Block Verification' feature. What function is called when option 2 is selected? (Enter just the function name without parentheses)
 
+Next we're looking at the decompiled pseudocode for `func_debug`.  It's very easy to sput the line that says `else if (local_10 == 2) { func_block_verification();}`.  SO the name of fucntion that is called when option 2 is selected is `func_block_verification`.
+
+### Step 7: Identify Buffer Sizes ###
+>Now decompile func_block_verification. This function declares two character buffers. What is the size of the BIGGEST buffer? Enter just the number.
+
+We keep following the trail our user's input follows and now we look at the decompiled pseudocode for `func_block_verification`:
+```C
+undefined4 func_block_verification(void)
+
+{
+  char local_28c [512];
+  char local_8c [132];
+  
+  puts("Enter Blocks to verify:");
+  fgets(local_28c,0x200,_stdin);
+  strcpy(local_8c,local_28c);
+  printf("Verifying block: %s\n",local_8c);
+  sleep(1);
+  puts("Block verification complete. Block is valid.");
+  return 0;
+}
+```
+
+The first two lines indicate the buffer sizes that we're looking for and the bigger of the two is **512 bytes**
+
+### Step 8: Find the Unsafe Function ###
+>In func_block_verification, there are two string-handling functions used. One reads input safely with bounds checking, the other copies data WITHOUT bounds checking. What is the name of the UNSAFE function that causes the buffer overflow?
+
+In the next two lines of the function we can see that the program uses `fgets(local_28c,0x200,_stdin); to accept up to 511 characters in the adequately-sized `local_28c` buffer.  However the next line uses `strcpy(local_8c,local_28c)` to copy this value (which can potentially be up to 511 bytes) into the `local_8c` buffer which only has 132 bytes available.  This could potentially cause a buffer overflow scenario.
+
+### Step 9: Understand the Vulnerability ###
+>The vulnerability occurs because strcpy copies from a LARGER buffer to a SMALLER one. What is the size of the destination buffer that is being copied TO? Enter just the number.
+
+We already know this from two steps ago: **132 bytes**
+
 
 
 #
