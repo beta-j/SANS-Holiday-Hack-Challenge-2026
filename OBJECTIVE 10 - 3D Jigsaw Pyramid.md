@@ -55,6 +55,12 @@ At this point I used Chrome's Dev Tools to set a breakpoint in `game.js` where `
 
 Maybe I could have spent some time intercepting the HTTP POSTS and trying different values of `elapsedMs` in the payload.  But given two ways of solving something - I always opt for the simpler one! 😁
 
+
+The base of the pyramid also has a really weird property - if you tilt the whole thign up and look underneath the pyramid, you can see **underneath.jpg** - creepy lookign fellow!
+
+![Uploading image.png…]()
+
+
  #
 [<<< Previous Objective (09 - Drone Path)](OBJECTIVE%2009%20-%20Drone%20Path.md)|.........................................................| [Next Objective (11 - Snowball Showdown) >>>](OBJECTIVE%2011%20-%20Snowball%20Showdown.md)|
 :-|--|-:
