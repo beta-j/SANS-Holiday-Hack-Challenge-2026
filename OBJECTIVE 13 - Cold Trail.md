@@ -144,6 +144,17 @@ For this one we need to go to the 'Assets' screen and search for `np-wks-pz`, cl
 >Approve the matching action in the Action Center to earn this objective.
 >Response actions can be taken from the Action Center or from the incident graph: isolate the device from either.
 
+Go back to the dashboard and click on 'Action Center'.  You should now see an action named 'Isolate Device', just click the 'Approve' button to implement the isolation action and clear this objective.
+
+
+### Lock them out ###
+>Close the backdoor you uncovered: disable `svc-telemetry`.
+>Approve the matching action in the Action Center to earn this objective.
+>Response actions can be taken from the Action Center or from the incident graph: disable the account from either.
+
+Go back to incident ID102 and find `svc-telemetry` in the incident graph.  Click on the user then click the three-dot menu button and select 'Disable Account'
+
+This completes this objective and we are instructed to submit the C2 domain we discovered to close the case: **frostlink-cdn.planetfrost.icu**.
 
  #
 [<<< Previous Objective (12 - Microsoft KC7)](OBJECTIVE%2012%20-%20Microsoft%20KC7.md)|.........................................................| [Next Objective (14 - Elf Stack) >>>](OBJECTIVE%2014%20-%20Elf%20Stack.md)|
