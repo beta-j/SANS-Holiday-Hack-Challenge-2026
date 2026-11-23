@@ -12,6 +12,9 @@ Difficulty: ❄️❄️❄️
 <details>
   <summary>Hints provided for Objective 14</summary>
 >-  What your screen shows and what the Workshop records aren't always the same thing. Keep an eye on both.
+>- An intercepting proxy shows every request the game makes along the way. Attempts, activity, and official records may not all tell the same story.
+
+
 </details>
 
 #  
@@ -127,6 +130,10 @@ Difficulty: ❄️❄️❄️
 > #### Workshop Integrity ####
 >The comparison between an attempt’s Activity and the corresponding claim in Official Records. It shows whether the Workshop’s official record agrees with what that attempt actually earned.
 </details>
+
+
+
+<img width="305" height="234" alt="image" src="https://github.com/user-attachments/assets/720757ac-6ac3-4546-8922-f40d9873f22f" />
 
 
  #
