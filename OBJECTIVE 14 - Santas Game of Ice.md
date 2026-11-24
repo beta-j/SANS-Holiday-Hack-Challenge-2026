@@ -11,6 +11,15 @@ Difficulty: ❄️❄️❄️
 ## HINTS: ##
 <details>
   <summary>Hints provided for Objective 14</summary>
+  <details>
+    <summary>Ice Field</summary>
+    
+    > - Each position’s next state depends on its eight neighbours—including diagonals—from the same earlier field.
+    > - All four entrance Ice Blocks are stable and cannot be changed directly. Use Winter Magic to trigger a reaction that disrupts them.
+    > - A Settled Ice Field does not change under another Frost Pulse. Shape moving reactions toward compact, motionless forms.
+    > - For the entrance assignment, first seek any independent completion. Retain it, then replay and refine the Winter Magic Changes.
+    
+  </details>
 >-  What your screen shows and what the Workshop records aren't always the same thing. Keep an eye on both.
 >- An intercepting proxy shows every request the game makes along the way. Attempts, activity, and official records may not all tell the same story.
 
