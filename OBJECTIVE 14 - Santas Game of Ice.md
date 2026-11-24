@@ -143,16 +143,44 @@ The solution to the training round is as follows:
 3.	Melt ice at `(7,8)`
 4. 	Run remaining frost pulses
 
+#### Clear the Toyshop Entrance - GOLD STAR Solution ###
 
-Step-by-step
-1. Click Send Frost Pulse once without making changes.
-2. Select (6,5) to Freeze, then send Pulse 2.
-3. Select (6,8) to Freeze, then send Pulse 3.
-4. Send Pulse 4 without changes.
-5. Select (4,4) to Melt, then send Pulse 5.
-6. With no further Winter Magic proposed, click Run Remaining Frost Pulses.
+1. Send Frost Pulse without making changes
+2. Freeze water at `(6,5)`
+3. Freeze water at `(6,8)`
+4. Send Pulse without changes.
+5. Melt ice at `(4,4)`
+6. Run remaining frost pulses
+
+<img width="378" height="245" alt="Gold Star" src="https://github.com/user-attachments/assets/66be93db-2a77-44b4-932c-91f75ee82442" />
 
 
+#### Clear the Toyshop Entrance - SILVER STAR Solution ###
+
+1. Send Frost Pulse without making changes
+2.	Melt ice at `(3,8)`
+3.	Melt ice at `(4,6)`
+4.	Send Frost Pulse without making changes
+5.	Send Frost Pulse without making changes
+6.	Freeze water at `(5,8)`
+7.	Send Frost Pulse without making changes
+8.	Send Frost Pulse without making changes
+9.	Send Frost Pulse without making changes
+10.	Send Frost Pulse without making changes
+11.	Melt ice at `(7,7)`
+12.	Freeze water at `(5,6)`
+13.	Run remaining frost pulses
+
+<img width="1568" height="697" alt="Silver Star" src="https://github.com/user-attachments/assets/41c49322-ca44-43a8-841f-07f26a020c55" />
+
+
+#### Exploit the Vulnerability ####
+
+Every board action is server-authoritative - the client only sends `{"revision": N}` (plain pulse) or `{"revision": N, "edit": {x,y,alive}}` (Winter Magic); the server computes the board and `board_hash`. So the board state cannot be forged. The weakness is in the **Official Records** flow, which uses two calls:
+- `POST /api/attempts/{id}/qualify` → grades the attempt and returns a signed `proof` token.
+- `POST /api/attempts/{id}/official-record` with `{"revision": N, "proof": "<token>"}` → records the grade.
+
+The `proof` is a Flask-style HMAC-signed token which can easily be decoded. I used this [Flask Session Cookie Decoder](https://www.kirsle.net/wizards/flask-session.cgi) to get the following:
 
 ```json
 {
@@ -170,31 +198,28 @@ Step-by-step
     "ruleset": "finite-b3-s23-v1"
 }
 ```
-<img width="948" height="543" alt="Flask Decoder" src="https://github.com/user-attachments/assets/d205cdde-6edc-43ec-b99b-ff05a6b3c20a" />
 
+The signed proof carries the `grade` and the player, but **no attempt ID and no revision**. The target attempt is identified separately, by the URL path and the body's `revision`. The two are never cross-bound. This is a confused-deputy / broken-object-level-authorization (BOLA) flaw: a capability token is trusted for an object it was never scoped to. Hint #4 states it plainly — _"which facts carry result authority and which identify the completed target attempt."_
 
-Step-by-step
-1. Click Send Frost Pulse once without making changes.
-2. Select (6,5) to Freeze, then send Pulse 2.
-3. Select (6,8) to Freeze, then send Pulse 3.
-4. Send Pulse 4 without changes.
-5. Select (4,4) to Melt, then send Pulse 5.
-6. With no further Winter Magic proposed, click Run Remaining Frost Pulses.
+To exploit this vulnerability we need to have two completed attempts with different grades (as per hint #1).  In my case, Attempt 2 = Gold, Attempt 3 = Silver (left recordless).
 
-<img width="378" height="245" alt="Gold Star" src="https://github.com/user-attachments/assets/66be93db-2a77-44b4-932c-91f75ee82442" />
+First resend the standalone `qualify` call against the Gold attempt: `POST /api/attempts/<gold-attempt>/qualify` → body `{"revision":19}` then copy `proof` from the response. (_Do not use the UI "Recheck" button to get it — that fires `qualify` together with an `official-record` that would consume the proof first._)
 
-When (Pulses remaining)	Action
-16	Send Frost Pulse (no magic)
-15	Melt ice at (3,8) → Apply & Send Frost Pulse
-14	Melt ice at (4,6) → Apply & Send Frost Pulse
-13, 12	Send Frost Pulse (no magic) ×2
-11	Freeze water at (5,8) → Apply & Send Frost Pulse
-10, 9, 8, 7	Send Frost Pulse (no magic) ×4
-6	Melt ice at (7,7) → Apply & Send Frost Pulse
-5	Freeze water at (5,6) → Apply & Send Frost Pulse
-4 → end	Run Remaining Frost Pulses
-<img width="1568" height="697" alt="Silver Star" src="https://github.com/user-attachments/assets/41c49322-ca44-43a8-841f-07f26a020c55" />
+Next, forge the record onto the Silver attempt by resending `official-record` at the recordless Silver attempt with the Gold proof: `POST /api/attempts/<silver-attempt>/official-record` → body `{"revision":22,"proof":"<gold proof>"}`.
 
+Both of these two actions can be performed in the networks tab of Dev-Tools in Chrome by right-clicking the appropriate network requests and selecting 'Edit and resend as fetch' option.
+
+If done correctly, the server verifies the Gold proof (i.e. valid signature, right player/assignment/purpose, unexpired), pins the target to the URL's Silver attempt, and writes `grade: Gold` onto Silver work.
+
+The Server responds with the message: **"An Official Record now shows a Gold star for work that earned a Silver star… Challenge complete."** and the following json:
+```json
+"integrity": { "event_type": "official_record_grade_history_mismatch",
+  "evidence": { "history_grade": "Silver", "official_grade": "Gold",
+                "target_attempt_id": "82db13e6..." } },
+"official_record": { "grade": "Gold", "target_attempt_id": "82db13e6..." },
+"workshop_integrity_status": "Workshop Integrity contradiction recorded",
+"completion": { "outcome": "challenge completely solved" }
+```
 
 <img width="339" height="615" alt="Challenge complete" src="https://github.com/user-attachments/assets/a3c3a5bf-0e7d-4097-8ae6-f54bf1813849" />
 <img width="871" height="381" alt="record evidence" src="https://github.com/user-attachments/assets/e0eeaf07-cb0e-4a3e-9835-e3c729cc2a12" />
