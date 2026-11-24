@@ -142,7 +142,19 @@ Pulse	Winter Magic action	Cell (x,y)	Expected lights
 6	No change — Send Frost Pulse	—	4/4, Settled
 
 
+Step-by-step
+1. Click Send Frost Pulse once without making changes.
+2. Select (6,5) to Freeze, then send Pulse 2.
+3. Select (6,8) to Freeze, then send Pulse 3.
+4. Send Pulse 4 without changes.
+5. Select (4,4) to Melt, then send Pulse 5.
+6. With no further Winter Magic proposed, click Run Remaining Frost Pulses.
+
 <img width="305" height="234" alt="image" src="https://github.com/user-attachments/assets/720757ac-6ac3-4546-8922-f40d9873f22f" />
+
+<img width="948" height="543" alt="Flask Decoder" src="https://github.com/user-attachments/assets/d205cdde-6edc-43ec-b99b-ff05a6b3c20a" />
+
+<img width="378" height="245" alt="Gold Star" src="https://github.com/user-attachments/assets/66be93db-2a77-44b4-932c-91f75ee82442" />
 
 
  #
