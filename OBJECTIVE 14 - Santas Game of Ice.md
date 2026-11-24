@@ -133,6 +133,15 @@ Difficulty: ❄️❄️❄️
 
 
 
+Pulse	Winter Magic action	Cell (x,y)	Expected lights
+1	Freeze water	(3,4)	4/4
+2	Melt ice	(7,8)	3/4
+3	Melt ice	(7,8)	4/4
+4	No Change - send frost pulse - 4/4
+5	No change — Send Frost Pulse	—	4/4
+6	No change — Send Frost Pulse	—	4/4, Settled
+
+
 <img width="305" height="234" alt="image" src="https://github.com/user-attachments/assets/720757ac-6ac3-4546-8922-f40d9873f22f" />
 
 
