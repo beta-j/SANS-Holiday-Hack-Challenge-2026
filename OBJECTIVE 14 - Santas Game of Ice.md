@@ -131,15 +131,17 @@ Difficulty: ❄️❄️❄️
 >The comparison between an attempt’s Activity and the corresponding claim in Official Records. It shows whether the Workshop’s official record agrees with what that attempt actually earned.
 </details>
 
+This objective has two layers. The Ice Field is literally Conway's Game of Life which is solvable, but a red herring for the real objective. The actual challenge is a web/API authorization flaw: the signed "grade proof" the server issues on completion attests what grade but not which attempt earned it. A genuine Gold proof can therefore be stapled onto a different attempt that only earned Silver, producing an Official Record that contradicts the server's own activity history.  Rather than spending hours researching Conway's game of life or randomly trying solutions, I leaned very heavily on OpenAI Claude (Opus 4.8) to come up with the solutions.  I shared the starting grids from the `overview` network request in dev tools and it was able to guide me through the training round and obtaining silver and gold medals.
 
+For each of the listed solutions the field that the user can manipulate is a 5x5 field with x ranging from 3 to 7 and y ranging from 4 to 8.  So the cell int eh top left corner is addressed by `(3,4)` and the one in the bottom right corner is `(7,8)`.
 
-Pulse	Winter Magic action	Cell (x,y)	Expected lights
-1	Freeze water	(3,4)	4/4
-2	Melt ice	(7,8)	3/4
-3	Melt ice	(7,8)	4/4
-4	No Change - send frost pulse - 4/4
-5	No change — Send Frost Pulse	—	4/4
-6	No change — Send Frost Pulse	—	4/4, Settled
+#### Training Round - Relight the Toyshop ###
+
+The solution to the training round is as follows:
+1.	Freeze water at cell `(3,4)`
+2.	Melt ice at `(7,8)`
+3.	Melt ice at `(7,8)`
+4. 	Run remaining frost pulses
 
 
 Step-by-step
@@ -150,11 +152,52 @@ Step-by-step
 5. Select (4,4) to Melt, then send Pulse 5.
 6. With no further Winter Magic proposed, click Run Remaining Frost Pulses.
 
-<img width="305" height="234" alt="image" src="https://github.com/user-attachments/assets/720757ac-6ac3-4546-8922-f40d9873f22f" />
 
+
+```json
+{
+    "assignment": "clear-the-toyshop-entrance",
+    "expires_at": 1795540341,
+    "fixture_version": "toyshop-entrance-field-v1",
+    "grade": "Gold",
+    "nonce": "1cc4166d14ac478e957d00385f7abafb",
+    "objective_outcome": {
+        "assignment_objective_met": true,
+        "field_settled": true
+    },
+    "player_id": "28acf17090234d0bb6ba49a9db9ed845",
+    "purpose": "official-record-grade",
+    "ruleset": "finite-b3-s23-v1"
+}
+```
 <img width="948" height="543" alt="Flask Decoder" src="https://github.com/user-attachments/assets/d205cdde-6edc-43ec-b99b-ff05a6b3c20a" />
 
+
+Step-by-step
+1. Click Send Frost Pulse once without making changes.
+2. Select (6,5) to Freeze, then send Pulse 2.
+3. Select (6,8) to Freeze, then send Pulse 3.
+4. Send Pulse 4 without changes.
+5. Select (4,4) to Melt, then send Pulse 5.
+6. With no further Winter Magic proposed, click Run Remaining Frost Pulses.
+
 <img width="378" height="245" alt="Gold Star" src="https://github.com/user-attachments/assets/66be93db-2a77-44b4-932c-91f75ee82442" />
+
+When (Pulses remaining)	Action
+16	Send Frost Pulse (no magic)
+15	Melt ice at (3,8) → Apply & Send Frost Pulse
+14	Melt ice at (4,6) → Apply & Send Frost Pulse
+13, 12	Send Frost Pulse (no magic) ×2
+11	Freeze water at (5,8) → Apply & Send Frost Pulse
+10, 9, 8, 7	Send Frost Pulse (no magic) ×4
+6	Melt ice at (7,7) → Apply & Send Frost Pulse
+5	Freeze water at (5,6) → Apply & Send Frost Pulse
+4 → end	Run Remaining Frost Pulses
+<img width="1568" height="697" alt="Silver Star" src="https://github.com/user-attachments/assets/41c49322-ca44-43a8-841f-07f26a020c55" />
+
+
+<img width="339" height="615" alt="Challenge complete" src="https://github.com/user-attachments/assets/a3c3a5bf-0e7d-4097-8ae6-f54bf1813849" />
+<img width="871" height="381" alt="record evidence" src="https://github.com/user-attachments/assets/e0eeaf07-cb0e-4a3e-9835-e3c729cc2a12" />
 
 
  #
