@@ -50,26 +50,78 @@ Just a few lines above it (lines 251-278) we find a `decode_save` function that 
 
 ```gd
 # ── Encoding ───────────────────────────────────────────────────────────────
-func encode_save(data: Dictionary) -> String:
-	var json_str := JSON.stringify(data)
-	var json_bytes := json_str.to_utf8_buffer()
-	var payload := json_bytes.compress(FileAccess.COMPRESSION_DEFLATE)
-	var sig_hex := _hmac_sha256_hex(payload, _SIGNING_KEY)
-	var header := PackedByteArray()
-	header.append_array(_SAVE_MAGIC)
-	header.append(SAVE_SCHEMA_VERSION)
-	var len_bytes := PackedByteArray()
+func encode_save(data: Dictionary) -> String:								# Take the game-state data and return as a string
+	var json_str := JSON.stringify(data)									# Serialise the dictionary into a JSON text string		
+	var json_bytes := json_str.to_utf8_buffer()								# Encode text as raw UTF-8 bytes
+	var payload := json_bytes.compress(FileAccess.COMPRESSION_DEFLATE)		# Compress JSON bytes to create the 'payload'
+	var sig_hex := _hmac_sha256_hex(payload, _SIGNING_KEY)					# Compute HMAC-SHA256 on the 'payload' using the _SIGNING_KEY
+	var header := PackedByteArray()											# Create the file-header appending 48 48 5A 01 (HHZ\x01) as a file-type marker
+	header.append_array(_SAVE_MAGIC)										 
+	header.append(SAVE_SCHEMA_VERSION)										# Append one byte to indicate the schema version: 1
+	var len_bytes := PackedByteArray()										# Append a 4-byte little-endian integer holding the payload's length
 	len_bytes.resize(4)
 	len_bytes.encode_u32(0, payload.size())
 	header.append_array(len_bytes)
-	var blob := PackedByteArray()
+	var blob := PackedByteArray()											# Concatenate: Header + Payload + Signature
 	blob.append_array(header)
 	blob.append_array(payload)
-	blob.append_array(sig_hex.to_utf8_buffer())
-	return Marshalls.raw_to_base64(blob)
+	blob.append_array(sig_hex.to_utf8_buffer())								# signature is appended as 64 ASCII hex characters
+	return Marshalls.raw_to_base64(blob)									# Base64 encode everything and return it.	
 ```
 
 
+At this stage we have enough information to try to decode and manipulate a save file.  We can generate a sample game save by clickign on the 'Save Game' button in the app.  This generates a .hhz file which contains a base-64 encoded string (as expected from the function above).  At this stage we can write a script to decode the save game or use [CyberChef](https://gchq.github.io/CyberChef/) with the following recipe:
+
+```
+From_Base64('A-Za-z0-9+/=',true,true)
+Drop_bytes(0,9,false)
+Zlib_Inflate(0,0,'Adaptive',false,false)
+JSON_Beautify('    ',false,true)
+```
+
+Effectively this recipe, decodes the string from base64 and drops the first 9 bytes of the string (corresponding to the header - "file-type + schema + length").  This leaves us with the compressed payload + signature which we can decompress using 'ZLib Inflate', to get the following JSON output:
+
+```json
+{
+    "arcade_continue_pending": false,
+    "arcade_elf_bonus_active": false,
+    "arcade_elf_bonus_enabled": false,
+    "arcade_tries_remaining": 3,
+    "astro_support_marks": [],
+    "astro_support_quadrant": 0,
+    "casual_jack_support_thresholds": 0,
+    "casual_jack_support_turns_remaining": 0,
+    "expanded_tournament": false,
+    "final_enemy_ids": [],
+    "final_enemy_states": [],
+    "final_jack_entry_quadrant": 0,
+    "final_jack_intro_pending": false,
+    "final_jack_opening_force_magic_after_miss": false,
+    "final_jack_opening_super_attempted": false,
+    "final_jack_phase_active": false,
+    "final_jack_player_start_state": {},
+    "first_match_music_played": false,
+    "is_final_fight": false,
+    "last_pve_battle_won": false,
+    "player_character_id": "",
+    "player_character_state": {},
+    "pve_opponent_ids": [],
+    "pve_opponent_index": 0,
+    "pve_opponent_states": [],
+    "pve_wins": 0,
+    "run_match_history": [],
+    "save_owner_token": "v1.r8pBIRSkwDEKMBNwAM72RNkQIm07E6QpERaps5jxQV8",
+    "saved_game_mode": "menu",
+    "total_wins": 0,
+    "tutorial_match_done": false,
+    "tutorial_seen": false,
+    "unlocked_character_keys": [
+        "4c9f9e68-c4b5-4e8e-8c6e-ec5bb8dc40df",
+        "24d9a8ca-7b65-4c4d-a7cc-b20d857f4e2c"
+    ],
+    "version": 1
+}
+```
 
 
  #
