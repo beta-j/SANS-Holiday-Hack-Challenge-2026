@@ -96,7 +96,7 @@ PS D:\SANS Holiday Hack\SANS Holiday Hack 2026> python.exe .\encode_hhz.py  .\sa
 wrote forged.hhz (1512 base64 chars)
 ```
 
-From here on, it's quite straightforward, just load the save file we just created and quickly defeat Luigi, Fr0sty8org and Icecracker.  When you reach Astro Troll he will have 100 HP (not 1) but you still have enough of an advantage to beat him and Jack frost after him...simply keep using 'Charge' followed by 'Magic' until you win the game...easy!
+From here on, it's quite straightforward, just load the save file we just created and you will find that your opponents only have 1 HP while you have 999.  This allows you to very quickly defeat Luigi, Fr0sty8org and Icecracker.  When you reach Astro Troll he will have 100 HP (not 1) but you still have enough of an advantage to beat him and Jack frost after him...simply keep using 'Charge' followed by 'Magic' until you win the game...easy!
 
 <img width="1654" height="917" alt="Unfair Health Advantage" src="https://github.com/user-attachments/assets/52bc482f-4d70-4e43-a7c0-ae564ae9033c" />
 
