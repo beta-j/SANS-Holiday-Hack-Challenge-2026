@@ -329,6 +329,8 @@ Effectively this recipe, decodes the string from base64 and drops the first 9 by
 }
 ```
 
+<img width="1654" height="917" alt="Unfair Health Advantage" src="https://github.com/user-attachments/assets/52bc482f-4d70-4e43-a7c0-ae564ae9033c" />
+
 
  #
 [<<< Previous Objective (14 - Elf Stack)](OBJECTIVE%2014%20-%20Elf%20Stack.md)|.........................................................| [Next Objective (16 - Deactivate the Naughty-Nice List) >>>](OBJECTIVE%2016%20-%20Deactivate%20Frostbit%20Naughty-Nice%20List%20Publication.md)|
