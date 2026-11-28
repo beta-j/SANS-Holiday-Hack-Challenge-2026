@@ -87,13 +87,18 @@ JSON_Beautify('    ',false,true)
 
 Effectively this recipe, decodes the string from base64 and drops the first 9 bytes of the string (corresponding to the header - "file-type + schema + length").  This leaves us with the compressed payload + signature.  We can use the 'to hex' function in CyberChef to see that the payload starts with `78 9c` which indicates that it is zlib-wrapped and which we can therefore decompress using 'ZLib Inflate', to get a nice clean JSON output with nice descriptive variable names.
 
-Now to create our forged save-game file....  We can past the decoded JSON output to a text editor and change our maximum health to `999` by editing `"max_health": 999,` and `"health": 999,` under `player_character_state`.  This will give us a nice HP advantage over all the opponents.  To make things even easier, we can set our enemies health to `1` by finding each opponent listed under `pve_opponent_states` and changing "max_health": 1,` and `"health": 1,`.
+Now to create our forged save-game file....  We can past the decoded JSON output to a text editor and change our maximum health to `999` by editing `"max_health": 999,` and `"health": 999,` under `player_character_state`.  This will give us a nice HP advantage over all the opponents.  To make things even easier, we can set our enemies health to `1` by finding each opponent listed under `pve_opponent_states` and changing "max_health": 1,` and `"health": 1,`.  I saved the revised JSON to a [save.json](Code/save.json).
 
-We can now encode our save file to the format expected by the game.  For this I used a script; encode.hhz that I asked Claude (Opus 4.8) to write for me.
+We can now encode our save file to the format expected by the game.  For this I used a Python script; [encode_hhz.py](Code/encode_hhz.py) that I asked [Claude](https://claude.ai) (Opus 4.8) to write for me.  The script takes our modified json file and gives us the properly packaged and encoded save file that we can upload to the game:
+
+```powershell
+PS D:\SANS Holiday Hack\SANS Holiday Hack 2026> python.exe .\encode_hhz.py  .\save.json forged.hhz
+wrote forged.hhz (1512 base64 chars)
+```
+
+From here on, it's quite straightforward, just load the save file we just created and quickly defeat Luigi, Fr0sty8org and Icecracker.  When you reach Astro Troll he will have 100 HP (not 1) but you still have enough of an advantage to beat him and Jack frost after him...simply keep using 'Charge' followed by 'Magic' until you win the game...easy!
 
 <img width="1654" height="917" alt="Unfair Health Advantage" src="https://github.com/user-attachments/assets/52bc482f-4d70-4e43-a7c0-ae564ae9033c" />
-
-<img width="1648" height="913" alt="victory?" src="https://github.com/user-attachments/assets/c28b7480-8007-4b81-9078-bda9aacae06c" />
 
 <img width="1660" height="933" alt="image" src="https://github.com/user-attachments/assets/aa699be3-4991-4b80-b9a4-ade23418d8d2" />
 
