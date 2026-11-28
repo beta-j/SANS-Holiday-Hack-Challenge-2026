@@ -14,6 +14,18 @@ Difficulty: ❄️❄️❄️❄️
 >-  A crystal sphere carries power to its matching catcher. Use portals to guide it past the obstacles and into the catcher rather than chasing it around the chamber. The powered machinery is your clue that it arrived.
 >-  Bring a friend for the gentler expedition: create a room, share its code, and divide the work between portals and pressure plates. Both explorers must gather at each exit. A lone explorer will need a much less ordinary way through.
 >-  The chamber has a maintenance console. The backtick key beneath Escape opens it; try `help`. Look closely at `ghost` and its warning about phase instability. The direct `fly` command is disabled.
+>-  The spectral apparatus keeps its live settings in memory. Pick up the ready-to-run compiled Windows build from the [ReClass.NET_Next releases](https://github.com/chrisjd20/ReClass.NET_Next/releases); no compiling required. Cheat Engine is another memory scanner that can do the same work. This [field demonstration](https://github.com/user-attachments/assets/7e127715-32db-42e2-93b8-8060091a1314) shows the ReClass process. You need a memory scanner, not just the maintenance console.
+>-  A browser runs many separate processes. Open its Browser Task Manager, find the tab running Holiday Portal, and note its process ID. Attach ReClass to the matching browser process; attaching to another window's process will send you hunting through the wrong workshop.
+>-  Set `ghost` to a distinctive permitted reading and search for that reading as a Double (8 bytes). A four-byte Float scan won't identify this regulator correctly. If decimal matching is troublesome, use the scanner's approximate or rounded comparison option.
+>-  Try `ghost 0.1` and run a First Scan for `0.1`. Change it to `ghost 0.25`, then run a Next Scan for `0.25`. Repeat with `ghost 0.35`. Narrow the existing results each time; the regulator's address must follow every change.
+
+
+
+
+
+
+
+
 
 </details>
 
