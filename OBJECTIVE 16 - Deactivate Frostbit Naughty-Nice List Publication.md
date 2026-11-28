@@ -1,18 +1,19 @@
-# OBJECTIVE 16 - Deativate Frostbit Naughty-Nice List Publication #
-Difficulty: ❄️❄️❄️❄️❄️
+# OBJECTIVE 16 - Holiday Portal #
+Difficulty: ❄️❄️❄️❄️
 
 ## OBJECTIVE : ##
->Wombley's ransomware server is threatening to publish the Naughty-Nice list. Find a way to deactivate the publication of the Naughty-Nice list by the ransomware server.
+>Alabaster Snowball in the Passageway needs the rogue AI in the portal chambers put in its place. Clear the final chamber, with a friend or alone, to complete the expedition.
 
+[Direct Link](https://portal.2026.holidayhackchallenge.com/)
 #
 
 ## HINTS: ##
 <details>
   <summary>Hints provided for Objective 16</summary>
   
->-  There must be a way to deactivate the ransomware server's data publication. Perhaps one of the other North Pole assets revealed something that could help us find the deactivation path. If so, we might be able to trick the Frostbit infrastructure into revealing more details.
->-	The Frostbit author may have mitigated the use of certain characters, verbs, and simple authentication bypasses, leaving us blind in this case. Therefore, we might need to trick the application into responding differently based on our input and measure its response. If we know the underlying technology used for data storage, we can replicate it locally using Docker containers, allowing us to develop and test techniques and payloads with greater insight into how the application functions.
-
+>-  A crystal sphere carries power to its matching catcher. Use portals to guide it past the obstacles and into the catcher rather than chasing it around the chamber. The powered machinery is your clue that it arrived.
+>-  Bring a friend for the gentler expedition: create a room, share its code, and divide the work between portals and pressure plates. Both explorers must gather at each exit. A lone explorer will need a much less ordinary way through.
+>-  The chamber has a maintenance console. The backtick key beneath Escape opens it; try `help`. Look closely at `ghost` and its warning about phase instability. The direct `fly` command is disabled.
 
 </details>
 
