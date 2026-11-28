@@ -23,7 +23,7 @@ Difficulty: ❄️❄️❄️
 
 Let's start by switching to Dev Tools in the browser to see what the app is doing.  We can immediately see that the app is loading a number of .js files; `HHZ-Tournament.js`, `HHZ-Tournament.pack-fetch.js`, `HHZ-Tournament.audio.position.worklet.js` and `HHZ-Tournament.audio.worklet.js` - all of these contain several references to the **Godot Game Engine** specifically to **Version 4.6**.  The app also loads a file named `HHZ-Tournament.wasm` which contains web assembly code.  Looking at the 'Network' tab in Dev Tools, we can also see that the app is loading several .pck files such as `HHZ-Tournament.fighter-astrotroll.2ae641f11ac64f7b.pck` and `HHZ-Tournament.pack4-remainder.4fb2f8225f212505.pck` - these 'packs' are loaded gradually at different points throughout the game.  However the initial files that are loaded at the very start are `HHZ-Tournament.pck` and `statemanagers.pck`, so if some kind of save-signature check runs at the start, we can expect it to be in one of these two files.
 
-At this point it makes sense to start looking inside `statemanagers.pck` whcih we can download directly from [https://hhz.2026.holidayhackchallenge.com/statemanagers.pck](https://hhz.2026.holidayhackchallenge.com/statemanagers.pck).  To get to the contens of the file we can use a Godot decompiler such as [gdsdecomp](https://github.com/GDRETools/gdsdecomp) which allows us to run a 'recovery' on the .pck file to extract all its component files and decompile any .gdc scripts.  This gives us a number of files and directories - with the most interesting stuff under the `autoloads` directory where one filename in particular stands out: `save_file_manager.gd`.
+At this point it makes sense to start looking inside `statemanagers.pck` which we can download directly from [https://hhz.2026.holidayhackchallenge.com/statemanagers.pck](https://hhz.2026.holidayhackchallenge.com/statemanagers.pck).  To get to the contents of the file we can use a Godot decompiler such as [gdsdecomp](https://github.com/GDRETools/gdsdecomp) which allows us to run a 'recovery' on the .pck file to extract all its component files and decompile any .gdc scripts.  This gives us a number of files and directories - with the most interesting stuff under the `autoloads` directory where one filename in particular stands out: `save_file_manager.gd`.
 
 ```dos
 Mode                 LastWriteTime         Length Name
@@ -44,7 +44,7 @@ We can open `save_file_manager.gd` in a normal text editor and have a look throu
 const _SIGNING_KEY := "SaNtA-sNoWbAlL-jAcK-fRoSt-2026!"
 ```
 
-Just a few lines above it (lines 251-278) we find a `decode_save` function that runs when a save file is uploaded and base-64 decodes the file and then calculates an HMAC-SHA256 hash over the payload using the `_SIGNING_KEY` we just discovered.   While HMAC is a strong cryptographic hash function, it relies entirely on the assumption that the signing key is only known by the server.  However in this case the signing key is stored client side within `statemanagers.pck`!
+Just a few lines above it (lines 251-278) we find a `decode_save` function that runs when a save file is uploaded and base-64 decodes the file and then calculates an HMAC-SHA256 hash over the payload using the `_SIGNING_KEY` we just discovered.   While HMAC is a strong message authentication code, it relies entirely on the assumption that the signing key is kept secret from the client.  However in this case the signing key is stored client-side within `statemanagers.pck`!
 
 `save_file_manager.gd` also conveniently contains a function named `encode_save` (lines 229 to 246) which tells us exactly how a save file should be structured and encoded
 
@@ -70,6 +70,8 @@ func encode_save(data: Dictionary) -> String:								# Take the game-state data 
 ```
 
 
+Trying to decompile `HHZ-Tournament.pck` doesn't lead anywhere as it is encrypted with a 64-hex-char key, but in any case it looks liek we may already ahve everything that we need inside `statemanagers.pck`.
+
 At this stage we have enough information to try to decode and manipulate a save file.  We can generate a sample game save by playing the game in tournament mode and then clicking on the 'Save Game' button in the app menu.  This generates a .hhz file which contains a base-64 encoded string (as expected from the function above) similar to the following:
 
 ```
@@ -87,7 +89,7 @@ JSON_Beautify('    ',false,true)
 
 Effectively this recipe, decodes the string from base64 and drops the first 9 bytes of the string (corresponding to the header - "file-type + schema + length").  This leaves us with the compressed payload + signature.  We can use the 'to hex' function in CyberChef to see that the payload starts with `78 9c` which indicates that it is zlib-wrapped and which we can therefore decompress using 'ZLib Inflate', to get a nice clean JSON output with nice descriptive variable names.
 
-Now to create our forged save-game file....  We can past the decoded JSON output to a text editor and change our maximum health to `999` by editing `"max_health": 999,` and `"health": 999,` under `player_character_state`.  This will give us a nice HP advantage over all the opponents.  To make things even easier, we can set our enemies health to `1` by finding each opponent listed under `pve_opponent_states` and changing "max_health": 1,` and `"health": 1,`.  I saved the revised JSON to a [save.json](Code/save.json).
+Now to create our forged save-game file....  We can paste the decoded JSON output to a text editor and change our maximum health to `999` by editing `"max_health": 999,` and `"health": 999,` under `player_character_state`.  This will give us a nice HP advantage over all the opponents.  To make things even easier, we can set our enemies health to `1` by finding each opponent listed under `pve_opponent_states` and changing "max_health": 1,` and `"health": 1,`.  I saved the revised JSON to a [save.json](Code/save.json).
 
 We can now encode our save file to the format expected by the game.  For this I used a Python script; [encode_hhz.py](Code/encode_hhz.py) that I asked [Claude](https://claude.ai) (Opus 4.8) to write for me.  The script takes our modified json file and gives us the properly packaged and encoded save file that we can upload to the game:
 
@@ -101,6 +103,8 @@ From here on, it's quite straightforward, just load the save file we just create
 <img width="1654" height="917" alt="Unfair Health Advantage" src="https://github.com/user-attachments/assets/52bc482f-4d70-4e43-a7c0-ae564ae9033c" />
 
 <img width="1660" height="933" alt="image" src="https://github.com/user-attachments/assets/aa699be3-4991-4b80-b9a4-ade23418d8d2" />
+
+This objective teaches us that **Integrity is not equal to Authority**.  A valid signature only proves that a given piece of data was produced by somebody who holds the key - but that does not necessarily mean that the data itself is legitimate.  Signing/validation keys should always be kept server-side and validations should be done somewhere that the client can't inspect.
 
 
  #
