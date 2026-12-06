@@ -18,6 +18,24 @@ Difficulty: ❄️❄️❄️❄️
 >-  A browser runs many separate processes. Open its Browser Task Manager, find the tab running Holiday Portal, and note its process ID. Attach ReClass to the matching browser process; attaching to another window's process will send you hunting through the wrong workshop.
 >-  Set `ghost` to a distinctive permitted reading and search for that reading as a Double (8 bytes). A four-byte Float scan won't identify this regulator correctly. If decimal matching is troublesome, use the scanner's approximate or rounded comparison option.
 >-  Try `ghost 0.1` and run a First Scan for `0.1`. Change it to `ghost 0.25`, then run a Next Scan for `0.25`. Repeat with `ghost 0.35`. Narrow the existing results each time; the regulator's address must follow every change.
+>-  A frost cube can hold a pressure plate while you explore. Match the numbered machinery, keep the moving platform powered, and let your partner handle the other end. If a door closes when you leave, it needs a dependable weight.
+>-  In ReClass, use Set to current address on a matching result and interpret the row as a Double. Confirm it shows the current ghost reading, then change it in memory to 0.95. The console limits what it will accept, but the underlying regulator can cross into full phase instability.
+>-  Portals cling to suitable ice surfaces, not stone. A long fall builds speed, and a linked portal can turn that speed into a leap across a gap. Sentry snowballs can take a portal shortcut too; choose their destination carefully.
+>-  While phased, use WASD to travel, Space to rise, Ctrl to descend, and Shift for speed. Close the maintenance console so movement controls work. Return ghost to 0.0 when you want solid footing near an exit; the same address can be edited from your scanner.
+>-  When a new chamber loads, the spectral apparatus may occupy a different memory address. If your old edit no longer changes the ghost reading, begin a fresh search and narrow it with distinct permitted values again. An address from the previous chamber isn't a permanent map.
+>-  The chamber has a maintenance console. The backtick key beneath Escape opens it; try help. Look closely at ghost and its warning about phase instability. The direct fly command is disabled.
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
