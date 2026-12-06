@@ -25,31 +25,18 @@ Difficulty: ❄️❄️❄️❄️
 >-  When a new chamber loads, the spectral apparatus may occupy a different memory address. If your old edit no longer changes the ghost reading, begin a fresh search and narrow it with distinct permitted values again. An address from the previous chamber isn't a permanent map.
 >-  The chamber has a maintenance console. The backtick key beneath Escape opens it; try help. Look closely at ghost and its warning about phase instability. The direct fly command is disabled.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 </details>
 
 #  
 
 ## PROCEDURE : ##
+
+We are faced with another Godot 4.6.1 web game clearly intended to be a remake of the classic 'Portal' game by Valve.  After playing around at the game levels it quickly becomes evident that most chambers need two players to solve.  There are pressure plates that require one player to stand on in order to open a door that other player can walk through.  If you're playing the game alone - you're stuck!
+Th game has a hidden maintenance console which can be accessed by pressing the back-tick (`) key.  Typing `help` gives us the available commands; `speed`, `jump`, `ghost`, `fly` and `toggle_char`.  Two of these stand out immmediately:
+  - `ghost` _"Extreme ghost values may cause phase instability_
+  - `fly` _"Direct fly control is visible, but disabled.  Phase instability is required"_ 
+
+
 
 The starting point for this objective is not explicitly provided, but it’s quite clearly [the API call we spotted in Santa Vision](OBJECTIVE%2013%20-%20Santa%20Vision.md#santa-vision-c); `api/v1/frostbitadmin/bot/<botuuid>/deactivate, authHeader: X-API-Key`
 
