@@ -70,7 +70,53 @@ That's interesting - there appears to be a sixth device named `Maintenance` that
 
 <img width="891" height="683" alt="image" src="https://github.com/user-attachments/assets/d041e3bc-cc01-4aa1-8b12-38b7f64f84ba" />
 
-Now if we log in to the maintenance portal with these newly-discovered credentials, we have access to Power ON/OFF the printers and to download a _USB Diagnostic Capture_ for each one.  Nevertheless, the only USB Diagnostic link that works is the one for the `MFA` printer - so that' most probably where we should look next.  Clicking the link downloads a [MFA.zip](Assets/MFA.zip) file which contains a `MFA.pcapng` capture file that we can open and explore using [WireShark](https://www.wireshark.org/).
+Now if we log in to the maintenance portal with these newly-discovered credentials, we have access to Power ON/OFF the printers and to download a _USB Diagnostic Capture_ for each one.  Nevertheless, the only USB Diagnostic link that works is the one for the `MFA` printer - so that' most probably where we should look next.  Clicking the link downloads a [MFA.zip](Assets/MFA.zip) file which contains a `MFA.pcapng` capture file that we can open and explore using [WireShark](https://www.wireshark.org/).  This is where things start to get really interesting.
+
+First thing after opening the .pcap file, going to **Statistics > Capture File Properties** we can see that the **Link type** is identified as _USB packets with Linux header and padding_.  So the .pcap file appears to be a capture of USB traffic.  By selecting **Statistics > Conversations** we can see that there appear to be 6 USB devices (`2.2.0`, `2.2.1`, `2.2.10`, `2.2.2`, `2.2.5` and `2.2.6`) communicating with the host.  These "addresses" are in the format `<bus>.<device>.<endpoint>`, so for example, `2.2.1` means bus 2, device 2, endpoint 1.  `host` refers to the computer that these devices are connected to.  An "endpoint" is sort of a port assigned to a device function, so a keyboard, mouse and webcam all get their unique endpoint numbers and a combo-device (eg. webcam with built-in microphone) would get two or more endpoint numbers.  The captured packets all include a `URB transfer type` flag which can help us determine the _type_ of traffic being transmitted in that packet.  An **Interrupt** refers to small, frequent messages (eg. from mice and keyboards) while **Bulk** refers to larger data transfers such as to/from external storage devices, printers, etc..  Now comes the tricky part - we need to try to identify which USB might be a keyboard and see if we can get some useful keypress data from the capture.
+
+A quick Google search suggests that we should filter for `usb.transfer_type == 0x01`.  This whittles down our possible devices of interested to three: `2.2.1`, `2.2.5` and `2.2.10`.  From the same Google search we also learn that keyboard interrupts are **Interrupt** type and have `usb.capdata` value that is 8-bytes long.  Byte `0` indicates a modifier key such as `<Shift>`, byte 1 is reserved and bytes 2 to 7 hold the information of which key was pressed.  When a key is released an all-zero packet is generated.  So if any of our three devices frequently transmits `usb.capdata == 00:00:00:00:00:00:00:00` it's probably our keyboard.  Sure enough, if we apply that filter we can see that the only device that transmits those kinds of packets is `2.2.1`.  To make things a bit easier to follow, we cna now add a column to our WireShark view that displays the contents of `usb.capdata` and we can apply the filter `usb.src==2.2.1 and usb.capdata != ""` to filter only for packets originating from the keyboard which contain keypress information.
+
+<img width="1225" height="349" alt="image" src="https://github.com/user-attachments/assets/e88709a7-3624-4be7-8370-83f8c23bc7a7" />
+
+As expected, we can see an all-zero packet alternating between each value of `usb.capdata` corresponding to the key being released after each press.  We can filter these out to by using: `usb.src==2.2.1 and usb.capdata != "" and usb.capdata != 00:00:00:00:00:00:00:00` which leaves us with just the data collected from 30 key-strokes.  Now to decode the individual key-strokes.  We already know from our previous research, that we should be looking at byte no.2 of each `usb.capdata` field, however these ar enot regular ASCII hex codes, instead they are **HID Usage IDs**.  I found the following Github page which helped me to decode the key-strokes: [https://github.com/tmk/tmk_keyboard/wiki/USB:-HID-Usage-Table](https://github.com/tmk/tmk_keyboard/wiki/USB:-HID-Usage-Table).
+
+| Byte 2 Value | HID Usage ID |
+| :----------: | :----------: |
+| 13 | p |
+| 15 | r |
+| 0c | i |
+| 11 | n |
+| 17 | t | 
+| 04 | a | 
+| 07 | d | 
+| 11 | n | 
+| 0c | i | 
+| 11 | n | 
+| 2a | `BACKSPACE` | 
+| 10 | m | 
+| 2b | `TAB` | 
+| 13 | p | 
+| 22 | 5 | 
+| 21 | 4 | 
+| 16 | s | 
+| 04 | a | 
+| 1f | 2 | 
+| 10 | m | 
+| 19 | v | 
+| 0b | h | 
+| 0f | l | 
+| 14 | q | 
+| 0a | g | 
+| 0e | k | 
+| 1b | x | 
+| 0d | j | 
+| 1e | 1 | 
+| 28 | `ENTER` | 
+
+That is so awesome!  We can  see that somebody typed in `p r i n t a d n i n  <BKSP>  m  <TAB>  p 5 4 s a 2 m v h l q g k x j 1  <ENTER>`  So now we have a **username:** `printadmin` and a corresponding **password:** `p54sa2mvhlqgkxj1`.
+
+
+
 
 
 <img width="1222" height="282" alt="image" src="https://github.com/user-attachments/assets/0f0770a9-f247-4733-b249-4a252bbedc16" />
