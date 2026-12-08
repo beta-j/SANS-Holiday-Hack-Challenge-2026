@@ -121,9 +121,17 @@ The MFA prompt tells us to _Enter the code from the printed hardware token_ and 
 
 <img width="1253" height="491" alt="image" src="https://github.com/user-attachments/assets/5a4b88ec-2698-4af9-b704-4885221a36af" />
 
-This is **G-Code** (or _Geometric Code_) which is commonly used to control CNC machines and 3D printers.  We can see the entire conversation using the Wireshark filter `usb.transfer_type == 0x03  and usb.dst == 2.2.2 and usb.src == host and usb.capdata` but unfortunately Wireshark does not have a "Follow Conversation" function for USB streams
+This is **G-Code** (or _Geometric Code_) which is commonly used to control CNC machines and 3D printers.  We can see the entire conversation using the Wireshark filter `usb.transfer_type == 0x03  and usb.dst == 2.2.2 and usb.src == host and usb.capdata` but unfortunately Wireshark does not have a "Follow Conversation" function for USB streams, so I turned to `tshark` instead:
 
+```powershell
+'C:\Program Files\Wireshark\tshark.exe' -r .\MFA.pcapng -Y "usb.transfer_type == 0x03  and usb.dst == 2.2.2 and usb.src == host and usb.capdata" -T fields -e usb.capdata > gcode_hex.txt
+```
 
+This gave me a text file with the raw hex data from the filtered capture.  I could then upload this to [CyberChef](https://gchq.github.io/CyberChef/) and run the **From Hex** recipe on it.  I saved the output to a file named `printer.gcode` and then uploaded that file to this [Online GCode Viewer](https://gcode.ws/) which rendered it into a 3D model clearly showing the MFA code we were after; `7694-3018`!  Fantastic stuff!
+
+<img width="1033" height="765" alt="image" src="https://github.com/user-attachments/assets/8f08a9f0-85f8-4d2d-8ede-4965c9a300c0" />
+
+Sure enough - HomeForge accepts the code as our MFA token and we are presented with a nice big red button that reads **EMERGENCY STOP** - just click on it to stop the printer and complete the challenge!
 
 
 <img width="1222" height="282" alt="image" src="https://github.com/user-attachments/assets/0f0770a9-f247-4733-b249-4a252bbedc16" />
