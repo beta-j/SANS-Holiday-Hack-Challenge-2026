@@ -1,4 +1,4 @@
-# OBJECTIVE 18 - Prishing #
+# OBJECTIVE 19 - Prishing #
 Difficulty: ❄️❄️❄️
 
 
@@ -10,7 +10,7 @@ Difficulty: ❄️❄️❄️
 
 ## HINTS: ##
 <details>
-  <summary>Hints provided for Objective 18</summary>
+  <summary>Hints provided for Objective 19</summary>
 
 >- nmap through proxychains crawls: a SOCKS proxy can't carry SYN packets, so every probe becomes a full proxied connection. From your attack node, `ssh -p 2222 user@localhost` lands you on the pivot host inside the network, and its nmap can sweep the whole subnet in seconds.
 >- Once you have a foothold, look for devices on the internal network nobody bothers to secure. Their default logins are rarely changed.
