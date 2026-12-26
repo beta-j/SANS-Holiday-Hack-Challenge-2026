@@ -62,7 +62,7 @@ The base of the pyramid also has a really weird property - if you tilt the whole
 
 
  #
-[<<< Previous Objective (09 - Drone Path)](OBJECTIVE%2009%20-%20Drone%20Path.md)|.........................................................| [Next Objective (11 - Snowball Showdown) >>>](OBJECTIVE%2011%20-%20Snowball%20Showdown.md)|
+[<<< Previous Objective (09 - Buffer Overflow)](OBJECTIVE%2009%20-%20Buffer%20Overflow.md)|.........................................................| [Next Objective (11 - 5n4ck3y) >>>](OBJECTIVE%2011%20-%205n4ck3y.md)|
 :-|--|-:
 
 

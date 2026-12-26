@@ -25,5 +25,5 @@ Difficulty: ❄️
 
  
 #
-[<<< Previous Objective (03 - Elf Minder 9000)](OBJECTIVE%2003%20-%20Elf%20Minder%209000.md)|.........................................................| [Next Objective (05 - Frosty Keypad) >>>](OBJECTIVE%2005%20-%20Frosty%20Keypad.md)|
+[<<< Previous Objective (03 - The Shared Responsibility Sorting Game)](OBJECTIVE%2003%20-%20The%20Shared%20Responsibility%20Sorting%20Game.md)|.........................................................| [Next Objective (05 - DTMF) >>>](OBJECTIVE%2005%20-%20DTMF.md)|
 :-|--|-:

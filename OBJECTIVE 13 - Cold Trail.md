@@ -157,7 +157,7 @@ Go back to incident ID102 and find `svc-telemetry` in the incident graph.  Click
 This completes this objective and we are instructed to submit the C2 domain we discovered to close the case: **frostlink-cdn.planetfrost.icu**.
 
  #
-[<<< Previous Objective (12 - Microsoft KC7)](OBJECTIVE%2012%20-%20Microsoft%20KC7.md)|.........................................................| [Next Objective (14 - Elf Stack) >>>](OBJECTIVE%2014%20-%20Elf%20Stack.md)|
+[<<< Previous Objective (12 - Race Condition)](OBJECTIVE%2012%20-%20Race%20Condition.md)|.........................................................| [Next Objective (14 - Santa's Game of Ice) >>>](OBJECTIVE%2014%20-%20Santas%20Game%20of%20Ice.md)|
 :-|--|-:
 
 

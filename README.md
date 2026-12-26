@@ -12,41 +12,51 @@ Write Up tackling the Objectives and Challenges of the [SANS Holiday Hack Challe
 
 [OBJECTIVE 1 - Holiday Hack Orientation](OBJECTIVE%2001%20-%20Holiday%20Hack%20orientation.md)
 
-[OBJECTIVE 2 - Elf Connect](OBJECTIVE%2002%20-%20Elf%20Connect.md)
+[OBJECTIVE 2 - SQL Injection](OBJECTIVE%2002%20-%20SQL%20Injection.md)
 
-[OBJECTIVE 3 - Elf Minder 9000](OBJECTIVE%2003%20-%20Elf%20Minder%209000.md)
+[OBJECTIVE 3 - The Shared Responsibility Sorting Game](OBJECTIVE%2003%20-%20The%20Shared%20Responsibility%20Sorting%20Game.md)
 
-[OBJECTIVE 4 - cURLing](OBJECTIVE%2004-%20cURLing.md)
+[OBJECTIVE 4 - CLI Whetstone](OBJECTIVE%2004-%20CLI%20Whetstone.md)
 
-[OBJECTIVE 5 - Frosty Keypad](OBJECTIVE%2005%20-%20Frosty%20Keypad.md)
+[OBJECTIVE 5 - DTMF](OBJECTIVE%2005%20-%20DTMF.md)
 
-[OBJECTIVE 6 - Hardware Hacking 101 (Part 1)](OBJECTIVE%2006%20-%20Hardware%20Hacking%20101%20(Part%201).md)
+[OBJECTIVE 6 - SARIF](OBJECTIVE%2006%20-%20SARIF.md)
 
-[OBJECTIVE 7 - Hardware Hacking 101 (Part 2)](OBJECTIVE%2007%20-%20Hardware%20Hacking%20101%20(Part%202).md)
+[OBJECTIVE 7 - Holiday Hack Hero](OBJECTIVE%2007%20-%20Holiday%20Hack%20Hero.md)
 
-[OBJECTIVE 8 - Mobile Analysis](OBJECTIVE%2008%20-%20Mobile%20Analysis.md)
+[OBJECTIVE 8 - Reversing Introduction](OBJECTIVE%2008%20-%20%20Reversing%20Introduction.md)
 
-[OBJECTIVE 9 - Drone Path](OBJECTIVE%2009%20-%20Drone%20Path.md)
+[OBJECTIVE 9 - Buffer Overflow](OBJECTIVE%2009%20-%20Buffer%20Overflow.md)
 
-[OBJECTIVE 10 - PowerShell](OBJECTIVE%2010%20-%20PowerShell.md)
+[OBJECTIVE 10 - 3D Jigsaw Pyramid](OBJECTIVE%2010%20-%203D%20Jigsaw%20Pyramid.md)
 
-[OBJECTIVE 11 - Snowball Showdown](OBJECTIVE%2011%20-%20Snowball%20Showdown.md)
+[OBJECTIVE 11 - 5n4ck3y](OBJECTIVE%2011%20-%205n4ck3y.md)
 
-[OBJECTIVE 12 - Microsoft KC7](OBJECTIVE%2012%20-%20Microsoft%20KC7.md)
+[OBJECTIVE 12 - Race Condition](OBJECTIVE%2012%20-%20Race%20Condition.md)
 
-[OBJECTIVE 13 - Santa Vision](OBJECTIVE%2013%20-%20Santa%20Vision.md)
+[OBJECTIVE 13 - Cold Trail](OBJECTIVE%2013%20-%20Cold%20Trail.md)
 
-[OBJECTIVE 14 - Elf Stack](OBJECTIVE%2014%20-%20Elf%20Stack.md)
+[OBJECTIVE 14 - Santa's Game of Ice](OBJECTIVE%2014%20-%20Santas%20Game%20of%20Ice.md)
 
-[OBJECTIVE 15 - Decrypt the Naughty-Nice List](OBJECTIVE%2015%20-%20Decrypt%20the%20Naughty-Nice%20List.md)
+[OBJECTIVE 15 - Holiday Hack Z: Freezer Dream Tournament](OBJECTIVE%2015%20-%20Holiday%20Hack%20Z%20-%20Freezer%20Dream%20Tournament.md)
 
-[OBJECTIVE 16 - Deativate Frostbit Naughty-Nice List Publication](OBJECTIVE%2016%20-%20Deactivate%20Frostbit%20Naughty-Nice%20List%20Publication.md)
+[OBJECTIVE 16 - Holiday Portal](OBJECTIVE%2016%20-%20Holiday%20Portal.md)
+
+[OBJECTIVE 17 - 3D Printer](OBJECTIVE%2017%20-%203D%20Printer.md)
+
+[OBJECTIVE 18 - Kubernetes Introduction](OBJECTIVE%2018%20-%20Kubernetes%20Introduction.md)
+
+[OBJECTIVE 19 - FrostLink Router](OBJECTIVE%2019%20-%20Frostlink%20Router.md)
+
+[OBJECTIVE 20 - Prishing](OBJECTIVE%2020%20-%20Prishing.md)
+
+[OBJECTIVE 21 - FrostLink Sabotage](OBJECTIVE%2021%20-%20Frostlink%20Sabotage.md)
 
 [Ending Epilogue & Thanks](_ENDING%20EPILOGUE%20%26%20THANKS%20.md)
 
-[BONUS OBJECTIVE - Hidden Story](_BONUS%20OBJECTIVE%20-%20Hidden%20Story.md)
+[BONUS OBJECTIVE - NemetwIISt](_BONUS%20OBJECTIVE%20-%20NemetwIISt.md)
 
-[BONUS OBJECTIVE - Finding Jason and the Docks Area](_BONUS%20OBJECTIVE%20-%20Finding%20Jason%20and%20the%20Docks%20Area.md)
+[BONUS OBJECTIVE - NemetwIISt: Security Desk](_BONUS%20OBJECTIVE%20-%20NemetwIISt%20-%20Security%20Desk.md)
 
 
 

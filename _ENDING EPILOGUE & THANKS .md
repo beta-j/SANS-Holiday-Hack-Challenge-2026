@@ -21,5 +21,5 @@ Very special thanks to the following people on Discord who gave up some of their
 
 
  #
-[<<< Previous Objective (16 - Deactivate Frostbit Naughty-Nice List Publication)](OBJECTIVE%2016%20-%20Deactivate%20Frostbit%20Naughty-Nice%20List%20Publication.md)|.........................................................|[Next Objective (BONUS - Hidden Story) >>>](_BONUS%20OBJECTIVE%20-%20Hidden%20Story.md) |
+[<<< Previous Objective (21 - FrostLink Sabotage)](OBJECTIVE%2021%20-%20Frostlink%20Sabotage.md)|.........................................................| [Next Objective (BONUS - NemetwIISt) >>>](_BONUS%20OBJECTIVE%20-%20NemetwIISt.md)|
 :-|--|-:

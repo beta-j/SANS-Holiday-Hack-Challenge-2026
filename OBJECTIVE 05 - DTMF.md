@@ -32,5 +32,5 @@ The final 8=digit PIN retrieved was **41662890**.
 
 
 #
-[<<< Previous Objective (04 - cURLing)](OBJECTIVE%2004-%20cURLing.md)|.........................................................| [Next Objective (06 - Hardware Hacking 101 - Part 1) >>>](OBJECTIVE%2006%20-%20Hardware%20Hacking%20101%20(Part%201).md)|
+[<<< Previous Objective (04 - CLI Whetstone)](OBJECTIVE%2004-%20CLI%20Whetstone.md)|.........................................................| [Next Objective (06 - SARIF) >>>](OBJECTIVE%2006%20-%20SARIF.md)|
 :-|--|-:

@@ -93,6 +93,6 @@ def hmac_equal(a: bytes, b: bytes) -> bool:
 
 
 #
-[<<< Previous Objective (05 - Frosty Keypad)](OBJECTIVE%2005%20-%20Frosty%20Keypad.md)|.........................................................| [Next Objective (07 - Hardware Hacking 101 - Part 2) >>>](OBJECTIVE%2007%20-%20Hardware%20Hacking%20101%20(Part%202).md)|
+[<<< Previous Objective (05 - DTMF)](OBJECTIVE%2005%20-%20DTMF.md)|.........................................................| [Next Objective (07 - Holiday Hack Hero) >>>](OBJECTIVE%2007%20-%20Holiday%20Hack%20Hero.md)|
 :-|--|-:
 

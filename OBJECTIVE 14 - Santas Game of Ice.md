@@ -247,7 +247,7 @@ The Server responds with the message: **"An Official Record now shows a Gold sta
 
 
  #
-[<<< Previous Objective (13 - Santa Vision)](OBJECTIVE%2013%20-%20Santa%20Vision.md)|.........................................................| [Next Objective (15 - Decrypt the Naughty-Nice List) >>>](OBJECTIVE%2015%20-%20Decrypt%20the%20Naughty-Nice%20List.md)|
+[<<< Previous Objective (13 - Cold Trail)](OBJECTIVE%2013%20-%20Cold%20Trail.md)|.........................................................| [Next Objective (15 - Holiday Hack Z: Freezer Dream Tournament) >>>](OBJECTIVE%2015%20-%20Holiday%20Hack%20Z%20-%20Freezer%20Dream%20Tournament.md)|
 :-|--|-:
 
 

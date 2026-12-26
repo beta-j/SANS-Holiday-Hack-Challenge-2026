@@ -11,5 +11,5 @@ Difficulty:❄️
 We're off to a not-so-promising start...I have to admit this took me a few tries, until I actually read the instructions!
 
 #
-.|.................................................................................................................................| [Next Objective (02) >>>](OBJECTIVE%2002%20-%20Elf%20Connect.md)|
+.|.................................................................................................................................| [Next Objective (02 - SQL Injection) >>>](OBJECTIVE%2002%20-%20SQL%20Injection.md)|
 :-|--|-:

@@ -111,5 +111,5 @@ This challenge also shows how left-over developer features can help attackers.  
 
 
  #
-[<<< Previous Objective (15 - Decrypt the Naughty-Nice List)](OBJECTIVE%2015%20-%20Decrypt%20the%20Naughty-Nice%20List.md)|.........................................................|[Next Objective (Ending Epilogue and Thanks) >>>](_ENDING%20EPILOGUE%20%26%20THANKS%20.md) |
+[<<< Previous Objective (15 - Holiday Hack Z: Freezer Dream Tournament)](OBJECTIVE%2015%20-%20Holiday%20Hack%20Z%20-%20Freezer%20Dream%20Tournament.md)|.........................................................| [Next Objective (17 - 3D Printer) >>>](OBJECTIVE%2017%20-%203D%20Printer.md)|
 :-|--|-:

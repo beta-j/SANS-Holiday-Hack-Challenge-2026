@@ -204,6 +204,6 @@ p.interactive() #launch interactive shell prompt
 
 
 #
-[<<< Previous Objective (08 - Mobile Analysis)](OBJECTIVE%2008%20-%20Mobile%20Analysis.md)|.........................................................| [Next Objective (10 - PowerShell) >>>](OBJECTIVE%2010%20-%20PowerShell.md)|
+[<<< Previous Objective (08 - Reversing Introduction)](OBJECTIVE%2008%20-%20%20Reversing%20Introduction.md)|.........................................................| [Next Objective (10 - 3D Jigsaw Pyramid) >>>](OBJECTIVE%2010%20-%203D%20Jigsaw%20Pyramid.md)|
 :-|--|-:
 

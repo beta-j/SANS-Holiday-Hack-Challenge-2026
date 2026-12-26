@@ -175,3 +175,8 @@ Enter it in your badge to close the objective.
   - Disable or tightly scope the OAuth (Open Authorization) device-code grant for tenants that don't need it, and apply conditional-access rules (location, device compliance) to it.
   - Alert on device-code sign-ins and on token use from unexpected locations.
   - Train staff that "scan this QR code to claim a reward" is a classic phishing pattern — treat unexpected QR codes exactly like unexpected links.
+
+
+ #
+[<<< Previous Objective (19 - FrostLink Router)](OBJECTIVE%2019%20-%20Frostlink%20Router.md)|.........................................................| [Next Objective (21 - FrostLink Sabotage) >>>](OBJECTIVE%2021%20-%20Frostlink%20Sabotage.md)|
+:-|--|-:

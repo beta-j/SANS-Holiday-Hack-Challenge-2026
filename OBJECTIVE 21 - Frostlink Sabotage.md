@@ -74,3 +74,8 @@ Then, per Angel's hints:
 - Signing identity trust: `refs/heads/main-*`; OIDC audience `frostlink-sigstore`.
 - Signed-firmware artifact must be exactly `{frostlink.bin, .bin.sig, .bin.cert, oidc-token.jwt}`.
 - eBPF: `fg_status` map key0=FROS aborts / key1=FROST; `fg_tail_calls` slot1 approved=`fg_fs_audit`(234) vs malicious=`ice_hide_fs`(233).
+
+
+ #
+[<<< Previous Objective (20 - Prishing)](OBJECTIVE%2020%20-%20Prishing.md)|.........................................................| [Next Objective (Ending Epilogue and Thanks) >>>](_ENDING%20EPILOGUE%20%26%20THANKS%20.md)|
+:-|--|-:

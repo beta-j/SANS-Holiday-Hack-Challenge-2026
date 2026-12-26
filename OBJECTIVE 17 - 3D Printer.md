@@ -137,5 +137,5 @@ Sure enough - HomeForge accepts the code as our MFA token and we are presented w
 <img width="1222" height="282" alt="image" src="https://github.com/user-attachments/assets/0f0770a9-f247-4733-b249-4a252bbedc16" />
 
  #
-[<<< Previous Objective (15 - Decrypt the Naughty-Nice List)](OBJECTIVE%2015%20-%20Decrypt%20the%20Naughty-Nice%20List.md)|.........................................................|[Next Objective (Ending Epilogue and Thanks) >>>](_ENDING%20EPILOGUE%20%26%20THANKS%20.md) |
+[<<< Previous Objective (16 - Holiday Portal)](OBJECTIVE%2016%20-%20Holiday%20Portal.md)|.........................................................| [Next Objective (18 - Kubernetes Introduction) >>>](OBJECTIVE%2018%20-%20Kubernetes%20Introduction.md)|
 :-|--|-:

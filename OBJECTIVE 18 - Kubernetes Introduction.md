@@ -94,7 +94,8 @@ The flag spells out the moral: a Kubernetes **RBAC misconfiguration is dangerous
 - **Every pod carries a login token by default.** The moment an attacker can run commands in a pod, they inherit that pod's cluster identity. Pods that don't need to talk to Kubernetes should have this turned off (`automountServiceAccountToken: false`).
 - **"Impersonate" is as good as handing over the keys.** Letting one identity impersonate another gives it that other identity's powers. Here, a weak account could become a secret-reading account. These grants should be rare and carefully reviewed.
 - **Kubernetes Secrets are not encrypted by default** — only base64-encoded. The only real protection is making sure the wrong people can't read them, which is exactly what failed here.
- 
+
 
  #
- 
+[<<< Previous Objective (17 - 3D Printer)](OBJECTIVE%2017%20-%203D%20Printer.md)|.........................................................| [Next Objective (19 - FrostLink Router) >>>](OBJECTIVE%2019%20-%20Frostlink%20Router.md)|
+:-|--|-:

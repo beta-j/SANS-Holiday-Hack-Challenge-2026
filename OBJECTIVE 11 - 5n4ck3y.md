@@ -51,5 +51,5 @@ The vulnerability occurs because the application performs an unsafe deep merge o
 Prototype pollution can lead to authorization bypasses when applications trust inherited object properties for security decisions. Dangerous keys such as `__proto__`, `constructor`, and `prototype` should always be rejected during object merging, and explicit, server-controlled authorization checks should be used wherever possible.
 
  #
-[<<< Previous Objective (10 - PowerShell)](OBJECTIVE%2010%20-%20PowerShell.md)|.........................................................| [Next Objective (12 - Microsoft KC7) >>>](OBJECTIVE%2012%20-%20Microsoft%20KC7.md)|
+[<<< Previous Objective (10 - 3D Jigsaw Pyramid)](OBJECTIVE%2010%20-%203D%20Jigsaw%20Pyramid.md)|.........................................................| [Next Objective (12 - Race Condition) >>>](OBJECTIVE%2012%20-%20Race%20Condition.md)|
 :-|--|-:

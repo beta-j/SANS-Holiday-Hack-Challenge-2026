@@ -96,6 +96,6 @@ We already know this from two steps ago: **132 bytes**
 
 
 #
-[<<< Previous Objective (07 - Hardware Hacking 101 - Part 2)](OBJECTIVE%2007%20-%20Hardware%20Hacking%20101%20(Part%202).md)|.........................................................| [Next Objective (09 - Drone Path) >>>](OBJECTIVE%2009%20-%20Drone%20Path.md)|
+[<<< Previous Objective (07 - Holiday Hack Hero)](OBJECTIVE%2007%20-%20Holiday%20Hack%20Hero.md)|.........................................................| [Next Objective (09 - Buffer Overflow) >>>](OBJECTIVE%2009%20-%20Buffer%20Overflow.md)|
 :-|--|-:
 

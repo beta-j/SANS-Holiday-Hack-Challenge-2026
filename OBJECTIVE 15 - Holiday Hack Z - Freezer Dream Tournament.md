@@ -108,5 +108,5 @@ This objective teaches us that **Integrity is not equal to Authority**.  A valid
 
 
  #
-[<<< Previous Objective (14 - Elf Stack)](OBJECTIVE%2014%20-%20Elf%20Stack.md)|.........................................................| [Next Objective (16 - Deactivate the Naughty-Nice List) >>>](OBJECTIVE%2016%20-%20Deactivate%20Frostbit%20Naughty-Nice%20List%20Publication.md)|
+[<<< Previous Objective (14 - Santa's Game of Ice)](OBJECTIVE%2014%20-%20Santas%20Game%20of%20Ice.md)|.........................................................| [Next Objective (16 - Holiday Portal) >>>](OBJECTIVE%2016%20-%20Holiday%20Portal.md)|
 :-|--|-:
