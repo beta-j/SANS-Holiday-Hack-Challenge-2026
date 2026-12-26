@@ -1,9 +1,7 @@
 # SANS-Holiday-Hack-Challenge-2026
-Write Up tackling the Objectives and Challenges of the [SANS Holiday Hack Challenge 2026](https://2026.holidayhackchallenge.com/) which I submitted on the **___________ 202_** and for which I was awarded a **Super Honorable Mention**
+Write Up tackling the Objectives and Challenges of the [SANS Holiday Hack Challenge 2026](https://2026.holidayhackchallenge.com/) which I submitted on the **___________ 202_**.
 
 ### [PDF Version available to View/Download Here](Assets/ne_James%20Baldacchino%20SANS%20HHC%202024%20WriteUp.pdf) ###
-
-![super-honorables](https://github.com/user-attachments/assets/92960e2a-8116-45f3-bc7a-b3d89e00be57)
 
 
 #  
