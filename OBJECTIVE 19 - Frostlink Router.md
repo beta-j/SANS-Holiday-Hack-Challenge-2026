@@ -1,28 +1,34 @@
-# OBJECTIVE – FrostLink Router #
+# OBJECTIVE 19 – FrostLink Router #
 Difficulty: ❄️❄️❄️❄️
-
-[Direct Link](https://router-wsrqurl4o2sw7.gx.holidayhackchallenge.com/)
 
 ## OBJECTIVE : ##
 > Tangle Coalbox is working a case on a strange router in the King's Chamber. Get inside it, find out what it's been broadcasting, and enter the flag in your badge. The router opens after five completed challenges and a full chat with Tangle.
 
-**HINT:** The firmware living on the flash chip is the real router, header and all. Extract it, and look for what it validates before it trusts a new image.
-
-## 🚩 FLAG : `frostlink{c0ld_w4r_in_the_c10uds}` ##
-
----
+## HINT: ##
+<details>
+  <summary>Hint provided for Objective 19</summary>
+>- The firmware living on the flash chip is the real router, header and all. Extract it, and look for what it validates before it trusts a new image.
+</details>
 
 ## PROCEDURE : ##
 
 The challenge is a firmware-update **integrity** problem: the router accepts a new image after checking only a CRC32, so a tampered image can be made to pass. We abuse that to boot a modified firmware that leaks the satellite feed it relays.
 
-### 1. Extract the firmware (Field Extraction Bench) ###
-The bench is a hardware mini-game — dump the flash chip to recover the image:
-- JTAG harness → fails (`TAP has no valid IDCODE`), so that's a dead end.
-- **SOIC-8 clip + CH341A** on the 25Q128 SPI-NOR, **3.3 V**, clip oriented so **pin 1 lines up** (wrong orientation reads back all `0xFF`).
-- `READ FLASH` → `DUMP COMPLETE ✓ 16 MB` → **DOWNLOAD FLASH** gives `frostlink-fw-v2.2.3.bin` (the portal's *Extract Firmware* button yields the same image).
+The bench is a hardware mini-game — dump the flash chip to recover the image.  To extract the firmware follow these steps:
+- Unscrew the four screws on the top cover using the **screwdriver**
+- Connect the **SOIC-8 clip** with the open end of the jaws facing the right hand side
+- Select a target voltage of **3.3V** and click on **Download Flash**  - this gives you a file `frostlink-fw-v2.2.3.bin`
 
-### 2. Reverse the image format (the hint) ###
+
+To gain command-line diagnostic access, follow these steps:
+- Connect the **USB-TTL adapter**
+- Connect jumper wires as follows:
+  - GND to GND  (Voltage ground is always common)
+  - TX to RXD  (The transmitting pin on the chip should connect to the recieving pin on the USB adapter)
+  - RX to TXD  (Vice-versa)
+  - VCC to 3V3  (The board uses a 3.3V supply voltage.  Keep the 5V pin on the USB adapter unconnected)
+
+
 The file is a 16-byte **`FRST`** header followed by a SquashFS root filesystem:
 
 | Off | Len | Field |
@@ -34,7 +40,6 @@ The file is a 16-byte **`FRST`** header followed by a SquashFS root filesystem:
 
 The field at `0x08` is exactly `CRC32(payload)` — confirmed `0xb2716e05`. **That's all the portal validates: a CRC32, not a signature.** Any attacker who extracts the firmware can modify it, recompute the CRC32, and the portal will trust and flash it.
 
-### 3. Understand what it broadcasts ###
 Unpacking the SquashFS (`unsquashfs`) reveals an OpenWrt 24.10 rootfs with `/opt/frostlink/`:
 - `frostlinkd` — a satellite **relay** daemon. Receives **FLNK** packets, decrypts each with a **static AES-256 key**, reads the inner `recipient`, re-encrypts, and forwards to downlink clients.
 - `uplink.key` — the 32-byte AES-256 key, **baked into the firmware**.
@@ -43,8 +48,7 @@ Unpacking the SquashFS (`unsquashfs`) reveals an OpenWrt 24.10 rootfs with `/opt
 
 The beacon content isn't in the firmware — it's **live satellite traffic**, so we need the router running and leaking plaintext.
 
-### 4. Forge a trusted image (CRC bypass) ###
-Patch `frostlinkd` so that, right after it decrypts a packet, it dumps the cleartext JSON to `/dev/console`, syslog, and `/tmp/frostlink_broadcast.json`. Also set a **known root password** in `/etc/shadow` (dropbear already allows `RootPasswordAuth`). Then repackage:
+We need to patch `frostlinkd` so that, right after it decrypts a packet, it dumps the cleartext JSON to `/dev/console`, syslog, and `/tmp/frostlink_broadcast.json`. Also set a **known root password** in `/etc/shadow` (dropbear already allows `RootPasswordAuth`). Then repackage:
 
 ```bash
 mksquashfs build_rootfs new.squashfs -comp xz -b 262144 -noappend -all-root
@@ -54,12 +58,10 @@ open("tamper.bin","wb").write(struct.pack("<4sIII",b"FRST",len(sq),zlib.crc32(sq
 
 The recomputed CRC32 makes the portal accept it.
 
-### 5. Flash, boot, and read the feed ###
+Flash, boot, and read the feed:
 - Portal → **Flash Firmware** → upload `tamper.bin` → **Flash**. Status flips to **CUSTOM / SAT LINK UP / SSH UP**.
 
 <img width="893" height="771" alt="image" src="https://github.com/user-attachments/assets/55d1f313-ec13-4623-a6e5-3a7d6ced6929" />
-
-
 
 - `ssh root@34.61.1.16` (management address) with the planted password.
 
@@ -97,7 +99,7 @@ root@frostlink-gw-0147:~#
 
 The rest of the feed is targeting telemetry: `FL-00147` streaming coordinates at **lat ≈ 89.x° N** (over the North Pole) with `targets` counts in the hundreds/thousands per ping.
 
-> **Note:** The serial console on the extraction bench (U-Boot 2021.07, restricted to `md`/`sf`/`printenv`) only dumps flash — its `bootm` rejects the `FRST` image with *Bad Magic Number* because it isn't a uImage. The tampered firmware boots on the real cloud router, not the bench.
+
 
 ## LESSONS LEARNED : ##
 
