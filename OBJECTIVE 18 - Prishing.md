@@ -139,6 +139,11 @@ curl -s -b /tmp/c50.txt -F "file=@/tmp/certificate.pdf;type=application/pdf" \
 In your browser, open the **Session Monitor**: `http://<landing-host>:5000/admin`.
  
 Within a few seconds the simulated jfrostington session walks through its stages: **Created → QR scanned → Authorized → Token captured**. Once it reads **AUTHORIZED**, it shows the granted scopes (**`Mail.Read User.Read Files.Read`**) and the full access token — a **JWT** (JSON Web Token, the encoded string that proves the login). Click **Copy access token** to grab the complete value (the on-screen preview is truncated). The `:8082/printer-phish` feed echoes the same events live if you want confirmation.
+
+<img width="1408" height="567" alt="1797588452350_image" src="https://github.com/user-attachments/assets/be76bf9f-c940-4119-b638-67ff4586a8a7" />
+
+
+
  
 Open **Snowsoft Graph Explorer** `http://<landing-host>:8083/explorer`, paste the token, and list the mailbox:
  
