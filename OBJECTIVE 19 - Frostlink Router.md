@@ -19,6 +19,7 @@ The bench is a hardware mini-game — dump the flash chip to recover the image. 
 - Connect the **SOIC-8 clip** with the open end of the jaws facing the right hand side
 - Select a target voltage of **3.3V** and click on **Download Flash**  - this gives you a file `frostlink-fw-v2.2.3.bin`
 
+<img width="1154" height="861" alt="image" src="https://github.com/user-attachments/assets/51716d38-d850-4ff5-9038-4a28f7f9ea3e" />
 
 To gain command-line diagnostic access, follow these steps:
 - Connect the **USB-TTL adapter**
@@ -29,7 +30,7 @@ To gain command-line diagnostic access, follow these steps:
   - VCC to 3V3  (The board uses a 3.3V supply voltage.  Keep the 5V pin on the USB adapter unconnected)
 
 
-The file is a 16-byte **`FRST`** header followed by a SquashFS root filesystem:
+[The firmware file](Assets/firmware_arm.1.2.4.bin) carries a 16-byte **`FRST`** header followed by a SquashFS root filesystem:
 
 | Off | Len | Field |
 |-----|-----|-------|
