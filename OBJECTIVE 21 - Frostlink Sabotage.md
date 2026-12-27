@@ -393,8 +393,13 @@ release_candidate_imported -> firmware_verified -> xdp_filter_crashed ->
 tail_call_chain_cleaned -> finale_armed -> finale_route_locked ->
 constellation_emergency_stop -> mission_result_transmitted
 ```
+
+
  
 **The launch is stopped. Angel Candysalt gets her Christmas Eve, and so does everyone under that constellation.** 🎄
+
+
+<img width="922" height="822" alt="image" src="https://github.com/user-attachments/assets/81c4b197-3534-4f1a-ac29-24e6882c9381" />
  
 ---
  
