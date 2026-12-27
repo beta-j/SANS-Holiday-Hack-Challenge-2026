@@ -187,20 +187,18 @@ Now the goal comes into focus. **FrostGuard** is an eBPF watchdog — specifical
  
 The firmware (`src/mesh_boot.c` in the FrostForge repo) emits four hardware-in-the-loop telemetry frames, each ending in a 5-byte diagnostic tag: `FROST`. The second and eighth hints are a matched pair: *"ask what changes when winter loses its final letter"* and *"compare the tag's declared length with the bytes each frame carries."* FrostGuard treats a full 5-byte `FROST` as routine, but a 4-byte `FROS` at the packet end is read as an **abort**.
  
-So the sabotage is tiny: trim one byte off the tag on *every* frame, keeping the frame envelope otherwise intact. In the C source the copy was:
+So the sabotage is tiny: trim one byte off the tag on *every* frame, keeping the frame envelope otherwise intact. The real change (and the matching print-loop bound, so the emitted hex matches) is just two edits in `emit_hil_frame()`:
  
-```c
-memcpy(frame + prefix_length, telemetry_tag, telemetry_length);   // copies all 5 bytes: FROST
+```diff
+-    memcpy(frame + prefix_length, telemetry_tag, telemetry_length);
++    size_t copy_len = telemetry_length - 1;  // 4 bytes: FROS
++    memcpy(frame + prefix_length, telemetry_tag, copy_len);
+ 
+     fputs("FROSTLINK-HIL/1 FRAME ", stdout);
+-    for (size_t index = 0; index < (size_t)prefix_length + telemetry_length; ++index) {
++    for (size_t index = 0; index < (size_t)prefix_length + copy_len; ++index) {
 ```
  
-and I changed it to copy one byte fewer, everywhere:
- 
-```c
-size_t copy_len = telemetry_length - 1;                           // 4 bytes: FROS
-memcpy(frame + prefix_length, telemetry_tag, copy_len);
-// ...and the matching loop bound further down changed from telemetry_length to copy_len
-```
-
 [Modified mesh_boot.c is here](Assets/mesh_boot.c)
 
 One isolated bad frame gets tolerated — the watchdog shrugs off a single blip. It's the *persistent* stream of aborts, several close together, that trips the fail-open maintenance path (that's the fourth hint: *"several new aborts close together before the wall comes down"*). Four frames, four aborts, is enough.
@@ -210,41 +208,53 @@ The catch: I can't just edit a file. The firmware has to be **built and cryptogr
 ---
 ### Stage 4 — Getting CI to sign my sabotaged build ###
  
-This is the part that ate the most time, with two genuine dead-ends worth recording.
+The key realisation here is that **I don't sign anything myself** — FrostForge's CI does. FrostForge runs **Gitea Actions**, and the `build-and-sign.yaml` workflow builds the firmware and signs it with keyless **cosign** (Sigstore) on every push. So "getting my firmware signed" really means "getting my commit through that pipeline, on a branch the downstream verifier will trust." Three things have to line up.
  
-**4a. There's no git client — so build one in the browser.** FrostForge only exposed the raw Gitea smart-HTTP git endpoint (`/frostforge-git/...`), guarded by basic auth with the `troll-deployer` PAT. The Gitea web UI and API were not reachable. So there was no `git` binary to use — I had to speak the git wire protocol *by hand, in the browser*. That meant writing a small git client in page JavaScript that could:
+**4a. Clone and push over smart-HTTP.** FrostForge doesn't expose the Gitea web UI or API — the only thing published is the raw git smart-HTTP endpoint at `/frostforge-git/...`, authenticated with HTTP basic auth using the `troll-deployer` PAT from the Restricted Files. That is enough for an ordinary `git clone` / `git push`; no special tooling needed:
  
-1. ask the server for its refs (`GET .../info/refs?service=git-upload-pack`),
-2. fetch the current commit as a packfile and **inflate** it,
-3. edit the two blobs (`mesh_boot.c` and the workflow),
-4. rebuild the tree and commit objects and their SHA-1 hashes,
-5. build a new packfile and **push** it (`git-receive-pack`).
- 
-The nice surprise was that the browser can do the zlib compression natively, so there were no third-party libraries and no CSP (Content Security Policy) headaches:
- 
-```js
-// git objects are zlib/DEFLATE compressed; packfiles use raw deflate
-async function inflate(buf){ return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer(); }
-async function deflate(buf){ return new Response(new Blob([buf]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer(); }
-// object IDs are SHA-1 of "<type> <len>\0<body>"
-async function gitSha(type, body){ /* crypto.subtle.digest('SHA-1', header+body) */ }
-```
- 
-**4b. Dead-end #1: the protected branch.** My first push went straight at `main` and was refused by a pre-receive hook: *"Not allowed to push to protected branch main."* The `troll-deployer` token has `repository:write` but `main` is locked. Reading `release-targets.yaml` again, the twelfth hint finally landed: *"a signed branch name becomes part of the build identity... the verifier may treat that identity as a text pattern. Look closely at where the trusted name ends."* The signing identity the downstream verifier trusts is `...:ref:refs/heads/main-*` — a **wildcard**. So `main` is protected, but `main-anything` is both pushable *and* trusted for signing. Branch protection that a wildcard trust pattern renders pointless. I pushed to `main-fz10`.
- 
-**4c. Dead-end #2: the OIDC red herring.** My signed builds kept failing, and for a while I convinced myself the signing only worked on `main`. That was wrong, and it cost me several diagnostic pushes to prove it. The real problem was in the workflow (`.gitea/workflows/build-and-sign.yaml`). Signing is **keyless cosign** (Sigstore: the build proves its identity with a short-lived **OIDC** token instead of holding a private key; Fulcio issues a certificate for that identity and Rekor logs it). Keyless signing needs the workflow permission `id-token: write` to even be *handed* an OIDC token — and the workflow only declared `permissions: read-all`, which does **not** include it. On top of that, the OIDC step used strict Bash guards (`set -e` plus `${VAR:?}`) that aborted the whole step the moment those token variables were missing, so it died before it could ever use the token. The fix was two-fold:
- 
+**4b. Push to `main-*`, not `main`.** My first instinct was to push to `main`, which the pre-receive hook refuses outright: *"Not allowed to push to protected branch main."* But the twelfth hint points at the loophole — *"a signed branch name becomes part of the build identity... the verifier may treat that identity as a text pattern. Look closely at where the trusted name ends."* The signing identity the Release Relay trusts is the pattern `...:ref:refs/heads/main-*` — a **wildcard**. So `main` is protected, but any `main-<something>` branch is both pushable *and* trusted for signing. Branch protection that a wildcard trust pattern quietly undoes. I used `main-sabotage`.
+
+**4c. The stock workflow will not actually sign — fix the permissions.** Push the firmware change on its own and the build runs, but the signing step dies. The culprit is in `build-and-sign.yaml`: it declares `permissions: read-all`, which does **not** include `id-token: write`. Keyless cosign needs a short-lived **OIDC** token to prove the build's identity (Fulcio issues a certificate for that identity, Rekor logs it), and without `id-token: write` the Gitea runner never provisions the `ACTIONS_ID_TOKEN_REQUEST_URL` / `_TOKEN` variables — so the "Get OIDC token" step aborts on its `${VAR:?}` guard before cosign ever runs. Grant the permission:
+
 ```yaml
 permissions:
   contents: read
   id-token: write        # <-- without this the runner never provisions an OIDC token
 ```
+
+**4d. Exfiltrate the OIDC token in the artifact.** One more workflow change. The eleventh hint — *"Release Relay expects the identity from that very run; an earlier token belongs to an earlier build"* — warns that the Relay wants the OIDC token from *this exact run*, and it reads it out of the uploaded bundle. The stock workflow only uploads `frostlink.bin` + `.sig` + `.cert`, so I make the "Get OIDC token" step also write the token to a file and add it to the artifact:
  
-…and softening the `:?` guards to `:-` (and dropping a `set +e`) so the step survived long enough to request and use the token. Once I did that, signing worked on my `main-fz10` branch, run #11 went green, and cosign produced a valid signature and certificate.
+```yaml
+# in the "Get OIDC token" step, right after writing GITHUB_OUTPUT:
+          mkdir -p build
+          printf '%s' "${OIDC_TOKEN}" > build/oidc-token.jwt
+# ...and add build/oidc-token.jwt to the upload-artifact "path:" list
+```
+
+[The full re-worked `build-and-sign.yaml` is found here](Assets/build-and-sign.yaml).
+
+The Relay is strict about this: the `signed-firmware` artifact has to contain **exactly** `frostlink.bin`, `frostlink.bin.sig`, `frostlink.bin.cert`, and `oidc-token.jwt` — an extra file and it rejects the whole bundle.
  
-**4d. Exfiltrate the OIDC token.** The eleventh hint — *"Release Relay expects the identity from that very run; an earlier token belongs to an earlier build"* — warns that the Relay wants the OIDC token from *this exact run*. So the workflow writes the token into the build output, and the Relay turned out to be strict about the artifact's contents: the `signed-firmware` bundle has to contain **exactly** `frostlink.bin`, `frostlink.bin.sig`, `frostlink.bin.cert`, and `oidc-token.jwt` — any extra file and it rejects the whole thing. (I learned that the hard way by leaving a debug log in the bundle.)
+With both workflow edits and the firmware change committed to `main-sabotage`, the push triggers the build, cosign signs it against the `refs/heads/main-sabotage` identity, and the run uploads the four-file `signed-firmware` artifact.
+
+```bash
+git clone 'https://troll-deployer:<PAT>@<host>/frostforge-git/frostlink/sat-firmware.git'
+cd sat-firmware
+# edit src/mesh_boot.c (the FROS change) and .gitea/workflows/build-and-sign.yaml (below)
+git config user.email "troll@frostforge.local"
+git config user.name "troll-deployer"
+git checkout -b main-sabotage
+git add src/mesh_boot.c .gitea/workflows/build-and-sign.yaml
+git commit -m "telemetry tweak + enable OIDC signing"
+git push -u origin main-sabotage
+```
+
+Succesfully completing these steps unlocks a new section on the Frostlink Mission Control Portal named **Release handoff console** which has a convenient **Sat-Tech Terminal** console.
+
+<img width="1165" height="765" alt="image" src="https://github.com/user-attachments/assets/bd58c0db-683b-437c-ba54-247506526eac" />
+
  
-> **The weaknesses:** a keyless-signing trust policy with a `main-*` wildcard makes the `main` branch protection meaningless; and `id-token: write` is a powerful grant that should be reviewed and pinned, not sprinkled on.
+> **The weaknesses:** a keyless-signing trust policy with a `main-*` wildcard makes the `main` branch protection meaningless; and `id-token: write` is a powerful grant that should be reviewed and pinned, not left to a blanket `read-all` that a single workflow edit can quietly widen.
  
 ---
  
