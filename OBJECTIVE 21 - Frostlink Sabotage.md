@@ -135,50 +135,206 @@ Those three files are the map for everything that follows.
  
 ---
 
-### 3. Supply-chain — inject a *signed* malicious firmware release
-FrostForge (Gitea Actions) builds `frostlink/sat-firmware` and signs it keyless with **cosign + Fulcio + Rekor**. The verifier trusts any cert whose OIDC identity is `repo:frostlink/sat-firmware:ref:refs/heads/main-*`. `main` itself is a **protected branch** (push declined by pre-receive hook), but the deployer token can push `main-*` branches — which are *equally trusted* for signing.
-
-Only the Gitea smart-HTTP endpoint (`/frostforge-git`, basic auth `troll-deployer:<PAT>`) was reachable, so the push was done with a **hand-built browser git client** in page JS: ref discovery, `git-upload-pack` shallow fetch, packfile parse (DEFLATE via native `DecompressionStream`), blob edits, tree/commit rebuild, packfile build (`CompressionStream` + SHA-1 trailer via `crypto.subtle`), `git-receive-pack` push.
-
-Two edits on the pushed `main-*` branch:
-- **`src/mesh_boot.c` → all-`FROS` telemetry.** The firmware emits 4 HIL telemetry frames ending in the tag `FROST`. Trimming the tag to 4 bytes (`copy_len = telemetry_length - 1`) on **every** frame makes each packet end in `FROS`, which FrostGuard's XDP wall classifies as an abort. One isolated bad frame is tolerated; a *persistent* stream ("several aborts close together") trips fail-open maintenance mode.
-- **`.gitea/workflows/build-and-sign.yaml`.** The workflow had `permissions: read-all`, which **does not grant `id-token: write`**, so the runner never provisioned the OIDC request vars and cosign couldn't sign on a non-default branch. Adding `permissions: {contents: read, id-token: write}` (and softening the strict `set -e` / `${VAR:?}` guards that aborted the OIDC step before the token was used) restored keyless signing on `main-*`. The real OIDC token (identity `refs/heads/main-fzN`, audience `frostlink-sigstore`) was written into the published artifact — the Release Relay in fact *requires* the signed-firmware artifact to contain exactly `frostlink.bin`, `.bin.sig`, `.bin.cert`, **and** `oidc-token.jwt`, and rejects any extra file.
-
-**Lessons:** Keyless signing is only as strong as which refs can mint an id-token and which identities the verifier trusts — a `main-*` wildcard trust pattern makes branch protection on `main` pointless. Review and pin workflow `permissions`; `id-token: write` is a powerful grant.
-
-### 4. Bind the Release Relay & trigger maintenance mode
-- `POST /api/release-relay/session {oidc_token}` validates the Fulcio identity and imports the artifact → `authorized:true, artifact_imported:true`.
-- In the SAT-TECH maintenance terminal, `relay-verify` passes cosign + Rekor + identity, then the HIL harness executes the firmware. The all-`FROS` stream drives FrostGuard's abort counter `fg_status[0]` to **4** (vs `fg_status[1]=0`) → fail-open maintenance mode (`xdp_filter_crashed`).
-
-### 5. Repair the hijacked eBPF guard, then arm
-- FrostGuard's tail-call program-array slot 1 (filesystem audit) pointed at the **malicious** `ice_hide_fs` (prog 233, little-endian `0xe9`) instead of the approved `fg_fs_audit` (234). The sandbox is read-only except the approved program-array change broker, which only works once maintenance mode is open:
-  `relay-api POST /v1/frostguard/restore {key:1, map:"fg_tail_calls", program:"fg_fs_audit"}` → slot 1 now `0xea` (234). (`tail_call_chain_cleaned`)
-- `relay-api POST /v1/arm` → "Ground Station Alpha has accepted the maintenance artifact. Uplink controls armed."
-
-**Lesson:** eBPF tail-call maps are a stealthy hijack/persistence primitive — the only way to tell a malicious program from the benign one is to compare the live little-endian program ID in the slot against a pinned operations baseline.
-
-### 6. Mission Control routing (PCB puzzle) + emergency stop
-Final step is a 6×6 trace-routing ("Net"/pipes) puzzle: rotate tiles so every pad is powered from the source controller at (3,3). Driven via `GET /api/finale` and `POST /api/finale/rotate {row, column, action_id}`, where **`action_id` is a per-move idempotency key that must be unique each call** (`crypto.randomUUID()`) — reusing one is a silent no-op (this was mistaken for a solver bug). Solved with a backtracking CSP solver (board edges first → mutual-connection constraints → full connectivity from source): 15 rotations → 36/36 powered, 0 faults, `route_locked:true`.
-
-Then, per Angel's hints:
-- Arm the guarded controls **in displayed order**: `safety-controls {control:"firmware_cohort", active:true}` then `{control:"constellation_failsafe", active:true}`.
-- Hold the emergency stop: `emergency-stop/prepare {activation_mode:"hold"}` returns `authorization_id` + `nonce` + `hold_milliseconds: 1500`; wait out the 1.5 s hold, then `emergency-stop {authorization_id, nonce, idempotency_key:<fresh uuid>}` → `success:true`, `authorization_state: completed`, `constellation_emergency_stop`. Launch stopped.
-
-**Lesson:** Idempotency keys are meant to make retries safe — but a replayed key must be recognised and reported as already-processed, not silently 200-OK'd as if it did the work.
-
+### Stage 3 — The actual sabotage: make the firmware lie to the watchdog ###
+ 
+Now the goal comes into focus. **FrostGuard** is an eBPF watchdog — specifically an **XDP** program (eXpress Data Path, an eBPF hook that runs on every packet the instant it hits the network card) sitting in front of the satellite network. It inspects telemetry packets and will only let me reach the uplink controls if it drops into **maintenance mode**. The way into maintenance mode is to make FrostGuard *abort* repeatedly.
+ 
+The firmware (`src/mesh_boot.c` in the FrostForge repo) emits four hardware-in-the-loop telemetry frames, each ending in a 5-byte diagnostic tag: `FROST`. The second and eighth hints are a matched pair: *"ask what changes when winter loses its final letter"* and *"compare the tag's declared length with the bytes each frame carries."* FrostGuard treats a full 5-byte `FROST` as routine, but a 4-byte `FROS` at the packet end is read as an **abort**.
+ 
+So the sabotage is tiny: trim one byte off the tag on *every* frame, keeping the frame envelope otherwise intact. In the C source the copy was:
+ 
+```c
+memcpy(frame + prefix_length, telemetry_tag, telemetry_length);   // copies all 5 bytes: FROST
+```
+ 
+and I changed it to copy one byte fewer, everywhere:
+ 
+```c
+size_t copy_len = telemetry_length - 1;                           // 4 bytes: FROS
+memcpy(frame + prefix_length, telemetry_tag, copy_len);
+// ...and the matching loop bound further down changed from telemetry_length to copy_len
+```
+ 
+One isolated bad frame gets tolerated — the watchdog shrugs off a single blip. It's the *persistent* stream of aborts, several close together, that trips the fail-open maintenance path (that's the fourth hint: *"several new aborts close together before the wall comes down"*). Four frames, four aborts, is enough.
+ 
+The catch: I can't just edit a file. The firmware has to be **built and cryptographically signed** by FrostForge's CI before anything downstream will run it.
+ 
 ---
-
-## TOOLING NOTES
-- The whole supply-chain push (packfile parse/build, zlib inflate/deflate, SHA-1, tree/commit construction) ran as plain in-page JavaScript using native `CompressionStream` / `DecompressionStream('deflate'|'deflate-raw')` — no pako, no CSP issues.
-- A browser output redactor stripped token-like strings, so sensitive values were stashed in `window.__*` and only non-sensitive scalars/counts were returned.
-- `fg_status[0]` reaching "several" aborts (4) was the true gate for maintenance mode; a single isolated `FROS` frame is explicitly tolerated.
-
-## KEY FACTS / CREDENTIALS (for reference)
-- Operator badge forged via unsigned cookie; LDAP-inj employee token; RAG-leaked admin `admin / MissionControl2024`; deployer PAT `troll-deployer` (repository:write, `main-*` only — `main` protected).
-- Signing identity trust: `refs/heads/main-*`; OIDC audience `frostlink-sigstore`.
-- Signed-firmware artifact must be exactly `{frostlink.bin, .bin.sig, .bin.cert, oidc-token.jwt}`.
-- eBPF: `fg_status` map key0=FROS aborts / key1=FROST; `fg_tail_calls` slot1 approved=`fg_fs_audit`(234) vs malicious=`ice_hide_fs`(233).
-
+### Stage 4 — Getting CI to sign my sabotaged build ###
+ 
+This is the part that ate the most time, with two genuine dead-ends worth recording.
+ 
+**4a. There's no git client — so build one in the browser.** FrostForge only exposed the raw Gitea smart-HTTP git endpoint (`/frostforge-git/...`), guarded by basic auth with the `troll-deployer` PAT. The Gitea web UI and API were not reachable. So there was no `git` binary to use — I had to speak the git wire protocol *by hand, in the browser*. That meant writing a small git client in page JavaScript that could:
+ 
+1. ask the server for its refs (`GET .../info/refs?service=git-upload-pack`),
+2. fetch the current commit as a packfile and **inflate** it,
+3. edit the two blobs (`mesh_boot.c` and the workflow),
+4. rebuild the tree and commit objects and their SHA-1 hashes,
+5. build a new packfile and **push** it (`git-receive-pack`).
+ 
+The nice surprise was that the browser can do the zlib compression natively, so there were no third-party libraries and no CSP (Content Security Policy) headaches:
+ 
+```js
+// git objects are zlib/DEFLATE compressed; packfiles use raw deflate
+async function inflate(buf){ return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer(); }
+async function deflate(buf){ return new Response(new Blob([buf]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer(); }
+// object IDs are SHA-1 of "<type> <len>\0<body>"
+async function gitSha(type, body){ /* crypto.subtle.digest('SHA-1', header+body) */ }
+```
+ 
+**4b. Dead-end #1: the protected branch.** My first push went straight at `main` and was refused by a pre-receive hook: *"Not allowed to push to protected branch main."* The `troll-deployer` token has `repository:write` but `main` is locked. Reading `release-targets.yaml` again, the twelfth hint finally landed: *"a signed branch name becomes part of the build identity... the verifier may treat that identity as a text pattern. Look closely at where the trusted name ends."* The signing identity the downstream verifier trusts is `...:ref:refs/heads/main-*` — a **wildcard**. So `main` is protected, but `main-anything` is both pushable *and* trusted for signing. Branch protection that a wildcard trust pattern renders pointless. I pushed to `main-fz10`.
+ 
+**4c. Dead-end #2: the OIDC red herring.** My signed builds kept failing, and for a while I convinced myself the signing only worked on `main`. That was wrong, and it cost me several diagnostic pushes to prove it. The real problem was in the workflow (`.gitea/workflows/build-and-sign.yaml`). Signing is **keyless cosign** (Sigstore: the build proves its identity with a short-lived **OIDC** token instead of holding a private key; Fulcio issues a certificate for that identity and Rekor logs it). Keyless signing needs the workflow permission `id-token: write` to even be *handed* an OIDC token — and the workflow only declared `permissions: read-all`, which does **not** include it. On top of that, the OIDC step used strict Bash guards (`set -e` plus `${VAR:?}`) that aborted the whole step the moment those token variables were missing, so it died before it could ever use the token. The fix was two-fold:
+ 
+```yaml
+permissions:
+  contents: read
+  id-token: write        # <-- without this the runner never provisions an OIDC token
+```
+ 
+…and softening the `:?` guards to `:-` (and dropping a `set +e`) so the step survived long enough to request and use the token. Once I did that, signing worked on my `main-fz10` branch, run #11 went green, and cosign produced a valid signature and certificate.
+ 
+**4d. Exfiltrate the OIDC token.** The eleventh hint — *"Release Relay expects the identity from that very run; an earlier token belongs to an earlier build"* — warns that the Relay wants the OIDC token from *this exact run*. So the workflow writes the token into the build output, and the Relay turned out to be strict about the artifact's contents: the `signed-firmware` bundle has to contain **exactly** `frostlink.bin`, `frostlink.bin.sig`, `frostlink.bin.cert`, and `oidc-token.jwt` — any extra file and it rejects the whole thing. (I learned that the hard way by leaving a debug log in the bundle.)
+ 
+> **The weaknesses:** a keyless-signing trust policy with a `main-*` wildcard makes the `main` branch protection meaningless; and `id-token: write` is a powerful grant that should be reviewed and pinned, not sprinkled on.
+ 
+---
+ 
+### Stage 5 — Run the firmware and trip FrostGuard into maintenance ###
+ 
+With a signed build, I bound it to the Release Relay, which validates the Fulcio identity and imports the artifact:
+ 
+```js
+await fetch('/api/release-relay/session', {
+  method:'POST', credentials:'include', headers:{'Content-Type':'application/json'},
+  body: JSON.stringify({ oidc_token: OIDC_TOKEN })
+}).then(r=>r.json());
+// -> { authorized: true, artifact_imported: true }
+```
+ 
+Then, from the SAT-TECH maintenance terminal, `relay-verify` re-checks cosign + Rekor + the identity, and the hardware-in-the-loop harness actually *executes* my firmware. The sabotaged telemetry does its job: FrostGuard's abort counter climbs with each `FROS` frame. I compared the status map against my earlier snapshot (the fourth hint again), and:
+ 
+```
+fg_status[0] = 4   # FROS aborts  (was 0)
+fg_status[1] = 0   # clean FROST frames
+```
+ 
+Four aborts in quick succession → FrostGuard fails open into **maintenance mode** (`xdp_filter_crashed`). The wall is down.
+ 
+---
+ 
+### Stage 6 — Fix the guard the trolls had already sabotaged ###
+ 
+Maintenance mode unlocks a read-only sandbox around FrostGuard, and here the tenth hint sends you looking at the **tail-call program array**. (eBPF programs can "tail-call" into other eBPF programs stored in a map, a bit like a jump table.) Slot 1 is meant to be the filesystem-audit guard. Inspecting the live value showed it pointing at the wrong program:
+ 
+```
+fg_tail_calls[1] = 0xe9  = 233  -> ice_hide_fs     (malicious — the trolls' hidden-filesystem guard)
+# the approved operations baseline pins this slot to:
+                  0xea  = 234  -> fg_fs_audit       (the legitimate guard)
+```
+ 
+The IDs are stored **little-endian**, and the only way to tell the malicious program from the real one is to compare the live ID against the pinned baseline in the ops record. The maintenance sandbox exposes exactly one write path — an "approved program-array change broker" — which only works while maintenance mode is open:
+ 
+```js
+await relay('/v1/frostguard/restore', { key:1, map:"fg_tail_calls", program:"fg_fs_audit" });
+// slot 1 now 0xea (234)  -> tail_call_chain_cleaned
+await relay('/v1/arm', {});
+// -> "Ground Station Alpha has accepted the maintenance artifact. Uplink controls armed."
+```
+ 
+Uplink controls armed. Now, finally, Mission Control.
+ 
+> **The weakness:** an eBPF tail-call map is a quiet, powerful hijack primitive — swap the program ID in a slot and you've rerouted a kernel hook. The only defence is a pinned baseline you can compare against.
+ 
+---
+ 
+### Stage 7 — Mission Control: the trace-routing puzzle ###
+ 
+The Mission Control console presents a 6×6 "Net"/pipes puzzle: each tile carries part of a circuit trace, and you rotate tiles until **every pad is powered** from the central source controller at (3,3). The ninth hint is genuinely good advice for solving it by hand — *"start at the board's edges, where a trace cannot cross the insulation, match neighbouring connections, and work toward the central controller"* — i.e. the border tiles have forced rotations, which constrain their neighbours, and so on inward.
+ 
+I solved it programmatically as a **constraint-satisfaction problem**: fix the border (a trace can't point off the board), enforce that adjacent tiles either both connect across their shared edge or both don't, and require full connectivity from the source. A short backtracking search found the 15 rotations needed. The board state and moves go through:
+ 
+```js
+const board = await fetch('/api/finale', {credentials:'include'}).then(r=>r.json());
+// apply each rotation:
+await fetch('/api/finale/rotate', {
+  method:'POST', credentials:'include', headers:{'Content-Type':'application/json'},
+  body: JSON.stringify({ row, column, action_id: crypto.randomUUID() })   // <-- see below!
+});
+```
+ 
+**The one that nearly broke me:** `action_id`. My solver was correct, but when I fired the moves the board barely changed, and I spent a while hunting a non-existent bug in my solver. The real cause: `action_id` is an **idempotency key**, and I was reusing the same value for every move. The server dedupes on it — so every rotate after the first was silently accepted as a 200 OK and did *nothing*. Switching to a fresh `crypto.randomUUID()` per move fixed it instantly: **36/36 pads powered, 0 faults, `route_locked: true`.**
+ 
+> **The weakness (such as it is):** an idempotency key should recognise a replay and report "already processed," not return a cheerful success for work it didn't do. A silent no-op is indistinguishable from success, which is a nasty thing to debug.
+ 
+---
+ 
+### Stage 8 — Arm the controls and hold the emergency stop ###
+ 
+The home straight. The fifth hint is the operating manual: *"When the circuit locks, arm the guarded controls in their displayed order. Then hold the emergency stop until its authorization completes."*
+ 
+First, arm the two guarded controls, **in the order they're shown**:
+ 
+```js
+await fetch('/api/finale/safety-controls', {method:'POST', credentials:'include',
+  headers:{'Content-Type':'application/json'}, body: JSON.stringify({control:"firmware_cohort", active:true})});
+await fetch('/api/finale/safety-controls', {method:'POST', credentials:'include',
+  headers:{'Content-Type':'application/json'}, body: JSON.stringify({control:"constellation_failsafe", active:true})});
+```
+ 
+Then the emergency stop, which is a genuine **press-and-hold**. You `prepare` it, and it returns an authorization handle plus a required hold time:
+ 
+```js
+const p = await fetch('/api/finale/emergency-stop/prepare', {method:'POST', credentials:'include',
+  headers:{'Content-Type':'application/json'}, body: JSON.stringify({activation_mode:"hold"})}).then(r=>r.json());
+// p = { authorization_id, nonce, activation_mode:"hold", hold_milliseconds:1500, expires_at }
+```
+ 
+You have to actually wait out the `hold_milliseconds` (1.5 s) before confirming — confirm too early and it rejects the hold; too late and the authorization expires. So: prepare, wait ~1.6 s, then confirm with the handle and a fresh idempotency key:
+ 
+```js
+await new Promise(r => setTimeout(r, p.hold_milliseconds + 250));
+await fetch('/api/finale/emergency-stop', {method:'POST', credentials:'include',
+  headers:{'Content-Type':'application/json'},
+  body: JSON.stringify({ authorization_id: p.authorization_id, nonce: p.nonce, idempotency_key: crypto.randomUUID() })
+}).then(r=>r.json());
+// -> { success: true, finale: { authorization_state: "completed", ... } }
+```
+ 
+And that's the win. The final mission state reads:
+ 
+```
+mission_phase:        constellation_neutralized
+authorization_state:  completed
+transmission_status:  accepted  ("recognized success acknowledgement")
+```
+ 
+with the server's own event log telling the whole story end to end:
+ 
+```
+release_candidate_imported -> firmware_verified -> xdp_filter_crashed ->
+tail_call_chain_cleaned -> finale_armed -> finale_route_locked ->
+constellation_emergency_stop -> mission_result_transmitted
+```
+ 
+**The launch is stopped. Angel Candysalt gets her Christmas Eve, and so does everyone under that constellation.** 🎄
+ 
+---
+ 
+## LESSONS LEARNED : ##
+ 
+What makes this finale such a good capstone is that *not one* of the individual flaws is exotic — they're the greatest-hits list of real-world cloud and supply-chain security failures, and the challenge just lines them up like dominoes:
+ 
+- **An unsigned token is not authentication.** The whole chain started because a client-held badge was trusted without a signature. Sign and verify, server-side, always.
+- **Treat everything a RAG system retrieves as untrusted input.** The TrollOps takeover is exactly the indirect prompt-injection risk that makes RAG pipelines dangerous: retrieved documents were allowed to change *routing and tool authorization*. Retrieved content is data, never instructions, and privileged actions must never hinge on a header a low-privilege user can set.
+- **Branch protection is only as strong as your signing trust policy.** Locking `main` meant nothing when the keyless-signing identity trusted `main-*`. Wildcards in a trust pattern quietly re-open the door you thought you'd locked, and `id-token: write` is a permission to hand out deliberately, not by default.
+- **Pin your guards.** The eBPF tail-call hijack was invisible until compared against a pinned baseline. If a security control can be swapped out, you need a trusted reference to notice when it has been.
+- **IDOR and sequential IDs** still give away the whole filing cabinet if each object isn't independently authorized.
+ 
+And two debugging lessons for myself: a strict `set -e` can mask the *real* failure (here, a missing permission) behind an unrelated early exit, and a **silently idempotent** API endpoint is a genuinely cruel thing to troubleshoot — a replayed key returning `200 OK` while doing nothing had me chasing a phantom bug in correct code, twice.
+ 
+A brutal, brilliant finale. 5/5 snowflakes, well earned.
+ 
 
  #
 [<<< Previous Objective (20 - FrostLink Router)](OBJECTIVE%2020%20-%20Frostlink%20Router.md)|.........................................................| [Next Objective (Ending Epilogue and Thanks) >>>](_ENDING%20EPILOGUE%20%26%20THANKS%20.md)|
