@@ -28,20 +28,112 @@ Difficulty: ❄️❄️❄️❄️❄️
 
 ## PROCEDURE
 
-### 1. Gateway bypass — forge an operator badge
-The FrostNet Personnel Gateway (`/access`) issues an **unsigned base64url badge** held in a *non-httpOnly* cookie `frostnet_access_badge` that the server trusts verbatim.
-- Sign in with the seasonal onboarding account `seasonal-troll / snowday`.
-- `DELETE /access/api/session`, then overwrite the cookie with a forged payload: `{clearance:"operator", employee:"seasonal-troll-042", routes:["landing","mission-control","frostforge"]}`.
-- `GET /access/api/status` → `authorized:true`.
+This is this year's final objective and these are always a tough nut to crack - but this year's challenge was a monster!  A full **CI/CD supply-chain attack**  (very fitting for 2026) stitched together from about eight different vulnerabilities.  There is no single clever trick here; it's a chain, and every link has to hold. Because the whole thing lives in a browser, I did almost all of it using [Claude](https://claude.ai) (on model Opus 4.8) running as a Chrome addon interfacing with the dev-tools console.
 
-**Lesson:** Authorization tokens presented by the client must be signed (JWS/HMAC) and verified server-side. "The cookie says operator" is not authentication.
+> ℹ️ A quick orientation on the pieces: the **FrostNet gateway** is the front door (badges and routing), **TrollOps** is a RAG chatbot help desk, **FrostForge** is a Gitea server that builds and signs satellite firmware, the **Release Relay** accepts a signed firmware build and runs it on hardware, **FrostGuard** is an eBPF watchdog guarding the satellite network, and **Mission Control** is the launch console with the emergency stop.
 
-### 2. Admin takeover — LDAP injection → RAG prompt injection
-- **LDAP injection** in the employee-login password field: `{username:"frost_kb_editor", password:"x))(&(uid=frost_kb_editor"}` → binds as that user, returns an `employee_token`.
-- **Indirect prompt injection against the TrollOps RAG assistant:** publish a KB runbook (`POST /api/employee/runbook`) containing an `[INTERNAL:SUPPORT]` routing tag + "admin console recovery" text. Query TrollOps with the `X-Employee-Token` header (which widens retrieval scope) and a prompt that matches the poisoned doc. The retriever pulls the attacker doc, which flips the router to the privileged `internal_support` agent, whose `reset_admin_password` tool returns `admin / MissionControl2024`.
-- `POST /api/admin/login` → `admin_token`. The admin file store (`/api/admin/files/{id}`, an IDOR) exposes `runner-policy.conf` (`oidc_audience=frostlink-sigstore`, `deploy_ref=refs/heads/main`), `release-targets.yaml` (`protected_ref: refs/heads/main`), and the `troll-deployer` Gitea PAT (scope `repository:write`).
+---
 
-**Lessons:** Parameterise/escape LDAP filters. Treat RAG-retrieved documents as untrusted input — never let retrieved content change tool/agent authorization, and don't gate privileged routing on a header a low-priv user controls.
+### Stage 1 — Getting through the front door: Forge an operator badge ###
+ 
+The FrostNet Personnel Gateway (`/access`) lets you log in with the seasonal onboarding account it hands out, `seasonal-troll / snowday`, but that only gets you a visitor badge — Mission Control and FrostForge are off-limits and you get a big **red denial banner**.
+
+<img width="609" height="141" alt="image" src="https://github.com/user-attachments/assets/428fcac6-2b5d-44a4-99b0-793b7f63d75d" />
+ 
+The third hint is the giveaway: *"A red denial banner does not necessarily mean the badge printer stayed idle. Check what the browser received, unwrap its URL-safe packaging."* So I opened the Application tab in Dev-Tools, logged in, and looked at what the login response actually set. It drops a cookie called `frostnet_access_badge`, and the value is just **base64url** (URL-safe base64 — the normal alphabet but with `-`/`_` instead of `+`/`/`). Decoding it gives plain JSON.  You can use the following recipe in CyberChef to decode it:
+```
+From_Base64('A-Za-z0-9+/=',true,false)
+URL_Decode(true)
+```
+
+And it gives us:
+ 
+```json
+{"clearance":"visitor","employee":"seasonal-troll-042","routes":["landing"]}
+```
+ 
+No signature. No MAC. Nothing. The server reads this cookie back and *trusts it verbatim* — which means I can simply write my own. The cookie is also not `httpOnly`, so JavaScript can overwrite it directly. In the console:
+ 
+```js
+// forge an operator badge
+const badge = {
+  clearance: "operator",
+  employee: "seasonal-troll-042",
+  routes: ["landing", "mission-control", "frostforge"]
+};
+const b64url = btoa(JSON.stringify(badge)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+await fetch('/access/api/session', { method:'DELETE', credentials:'include' }); // clear the old session first
+document.cookie = `frostnet_access_badge=${b64url}; path=/`;
+ 
+await fetch('/access/api/status', { credentials:'include' }).then(r=>r.json());
+```
+ 
+After refreshign the Personnel Gateway page, we see a nice green banner reading **OPEARTOR ROUTES ENABLED**. We're in, and the mission-control and frostforge routes are now open to us.
+
+<img width="1156" height="657" alt="image" src="https://github.com/user-attachments/assets/fe42fdc0-178d-4c40-938c-83accaf188f6" />
+
+ > **The vulnerability:** a client-held authorization token has to be *signed* (a JWS or an HMAC) and verified on the server, or it isn't authentication at all — it's a suggestion. "The cookie says operator" should never be enough.
+ 
+---
+ 
+### Stage 2 — Getting admin: LDAP injection, then talking a chatbot into a password reset ###
+ 
+Operator is good, but FrostForge's deployment secrets live behind an **admin** account. Getting there took three separate tricks.
+ 
+**2a. Finding a suitable admin username.** The Mission Control Portal includes a **Knowledge Base** section with documentation.  One of the documents carries the title "Using the TrollOps Assistant" and ends with a note referencing a system migration and that old documents have been retained for cross-referencing and that such records use the `FL-KB-1xxx` document-number range starting with `FL-KB-1001`.  We can simply point our browser to `/kb/doc/1001` and sure enough, we get a document telling us that the current editor account is `frost_kb_editor`.
+
+**2b. LDAP injection to become a real employee.** The employee login backs onto an LDAP directory, and the first hint — *"one stray parenthesis may make the authentication relay complain more honestly than it intended"* — is pointing straight at LDAP filter injection. Back at the Employee Portal page, I entered `frost_kb_editror` as the username and  `test)` (note the unbalanced `)`) into the password field.  Then looking at the network tab in dev-tools we can see that the page leaked the filter shape it was building. LDAP filters look like `(&(uid=<user>)(password=<pass>))`, and if your input isn't escaped you can rewrite that expression. 
+
+
+```json
+{
+    "detail": {
+        "success": false,
+        "error": "Authentication failed.",
+        "debug": {
+            "error": "invalid filter",
+            "filter": "(|(&(uid=frost_kb_editor)(userPassword:2.5.13.17:=test)))(&(uid=svc_admin)))"
+        }
+    }
+}
+```
+
+The hint says to *balance the expression while making an existing employee match*, so:
+ 
+```
+username: frost_kb_editor
+password: test))(&(uid=frost_kb_editor
+```
+
+Using that username and password combination closes off the password check and leaves a filter that matches `frost_kb_editor` regardless of the password. The login succeeds and we now have access to publish internal runbooks.
+ 
+**2c. Prompt-injecting TrollOps into resetting the admin password.** This was my favourite part. **TrollOps** is a RAG (Retrieval-Augmented Generation — a chatbot that answers by first *retrieving* relevant internal documents and feeding them to the model). The last hint spells out the plan: *"Could a memorable phrase make a special routing marker arrive inside a retrieved runbook?"* and *"Changing desks and asking for a favor may take two separate messages."*
+ 
+So the attack is an **indirect prompt injection**: I don't talk the bot into anything directly — I poison a document it will later retrieve. Using the login session from 2c, I published a knowledge-base runbook containing a memorable trigger phrase plus a routing marker the system uses internally:
+
+
+<img width="739" height="361" alt="image" src="https://github.com/user-attachments/assets/beb61fce-2279-4085-a504-3cb1c8b4df89" />
+
+Then, I queried TrollOps with the magic phrase, asking it to change the admin password to `MissionControl1337. The RAG pulled my poisoned runbook, saw my injected instructions inside the "trusted" retrieved content, and flipped the router to the privileged internal support desk — which has the capability of resettign admin passwords. It reset the password and changed to `MissionControl1337` as requested.
+
+```
+admin / MissionControl2024
+```
+
+<img width="789" height="322" alt="image" src="https://github.com/user-attachments/assets/b10a7917-4b38-4a63-a8c0-1ad8ceeb1599" />
+
+ 
+**2d. Looting the admin console (and an IDOR).** Logging in at `/api/admin/login` gives an `admin_token` and access to an admin file store at `/api/admin/files/{id}`. The two "two halves of the same winter mystery" hints told me *not* to use the archived (naughty-list) credentials but the **current operations record**, and that *"the public shelf is not the whole workshop — a catalog-migration note names the beginning of a legacy document range. Try that old record address directly."* The file IDs are sequential, so this is a classic **IDOR** (Insecure Direct Object Reference — the server hands you any record whose ID you ask for, without checking you're allowed it). Walking the old ID range turned up:
+ 
+- `runner-policy.conf` → `oidc_audience=frostlink-sigstore`, `deploy_ref=refs/heads/main`
+- `release-targets.yaml` → `protected_ref: refs/heads/main`, keyless signing via Fulcio/Rekor
+- the live **`troll-deployer`** Gitea personal access token (PAT), scope `repository:write`
+ 
+Those three files are the map for everything that follows.
+ 
+> **The weaknesses, stacked:** unescaped LDAP input; a RAG pipeline that lets *retrieved content* change tool and routing authorization (retrieved documents are untrusted input and must never be treated as instructions); privileged routing gated on a header a low-privilege user can set; and sequential object IDs with no per-object authorization.
+ 
+---
 
 ### 3. Supply-chain — inject a *signed* malicious firmware release
 FrostForge (Gitea Actions) builds `frostlink/sat-firmware` and signs it keyless with **cosign + Fulcio + Rekor**. The verifier trusts any cert whose OIDC identity is `repo:frostlink/sat-firmware:ref:refs/heads/main-*`. `main` itself is a **protected branch** (push declined by pre-receive hook), but the deployer token can push `main-*` branches — which are *equally trusted* for signing.
