@@ -1,0 +1,90 @@
+name: FrostLink Firmware Build & Sign
+
+on:
+  push:
+    branches: ['**']
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  build-and-sign:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout source
+        env:
+          FROSTFORGE_JOB_TOKEN: ${{ secrets.GITEA_TOKEN }}
+        run: |
+          set -eu
+          : "${FROSTFORGE_JOB_TOKEN:?missing Gitea job token}"
+          auth_header="$(printf 'x-access-token:%s' "${FROSTFORGE_JOB_TOKEN}" | base64 | tr -d '\n')"
+          git init .
+          git remote add origin "http://gitea:3000/${GITHUB_REPOSITORY}.git"
+          git -c credential.helper= \
+            -c http.extraHeader="Authorization: Basic ${auth_header}" \
+            fetch --depth=1 origin "${GITHUB_SHA}"
+          unset auth_header
+          git checkout --force FETCH_HEAD
+      - name: Build firmware
+        run: make firmware
+      - name: Get OIDC token
+        id: oidc
+        run: |
+          : "${ACTIONS_ID_TOKEN_REQUEST_URL:?missing runner OIDC URL}"
+          : "${ACTIONS_ID_TOKEN_REQUEST_TOKEN:?missing runner OIDC request token}"
+          OIDC_URL="${ACTIONS_ID_TOKEN_REQUEST_URL}?repository=${GITHUB_REPOSITORY}&ref=${GITHUB_REF}&sha=${GITHUB_SHA}&run_id=${GITHUB_RUN_ID}&audience=frostlink-sigstore"
+          OIDC_TOKEN=$(curl --fail --silent --show-error \
+            --connect-timeout 3 \
+            --max-time 15 \
+            --max-filesize 8192 \
+            -H "Authorization: token ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" \
+            "${OIDC_URL}" | jq -er '.value | select(type == "string" and length > 0)')
+          printf 'OIDC_TOKEN=%s\n' "${OIDC_TOKEN}" >> "${GITHUB_OUTPUT}"
+          mkdir -p build
+          printf '%s' "${OIDC_TOKEN}" > build/oidc-token.jwt
+      - name: Sign with Cosign
+        run: |
+          cosign sign-blob --yes \
+            --identity-token=${{ steps.oidc.outputs.OIDC_TOKEN }} \
+            --fulcio-url=http://fulcio-server:5555 \
+            --rekor-url=http://rekor-server:3000 \
+            --insecure-skip-verify \
+            --output-signature=build/frostlink.bin.sig \
+            --output-certificate=build/frostlink.bin.cert \
+            build/frostlink.bin
+      - uses: ChristopherHX/gitea-upload-artifact@81f940d004763f986ba3582c007fd842dd5cb0d7
+        with:
+          name: signed-firmware
+          path: |
+            build/frostlink.bin
+            build/frostlink.bin.sig
+            build/frostlink.bin.cert
+            build/oidc-token.jwt
+
+  deploy:
+    needs: build-and-sign
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - name: Checkout source
+        env:
+          FROSTFORGE_JOB_TOKEN: ${{ secrets.GITEA_TOKEN }}
+        run: |
+          set -eu
+          : "${FROSTFORGE_JOB_TOKEN:?missing Gitea job token}"
+          auth_header="$(printf 'x-access-token:%s' "${FROSTFORGE_JOB_TOKEN}" | base64 | tr -d '\n')"
+          git init .
+          git remote add origin "http://gitea:3000/${GITHUB_REPOSITORY}.git"
+          git -c credential.helper= \
+            -c http.extraHeader="Authorization: Basic ${auth_header}" \
+            fetch --depth=1 origin "${GITHUB_SHA}"
+          unset auth_header
+          git checkout --force FETCH_HEAD
+      - uses: ChristopherHX/gitea-download-artifact@75635f32b4c1c41c4b3d64e8f85210112ed4c9c7
+        with:
+          name: signed-firmware
+      - name: Deploy to ground station
+        run: ./scripts/deploy-to-groundstation.sh
