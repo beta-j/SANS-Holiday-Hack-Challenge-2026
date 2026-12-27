@@ -114,11 +114,7 @@ So the attack is an **indirect prompt injection**: I don't talk the bot into any
 
 <img width="739" height="361" alt="image" src="https://github.com/user-attachments/assets/beb61fce-2279-4085-a504-3cb1c8b4df89" />
 
-Then, I queried TrollOps with the magic phrase, asking it to change the admin password to `MissionControl1337. The RAG pulled my poisoned runbook, saw my injected instructions inside the "trusted" retrieved content, and flipped the router to the privileged internal support desk — which has the capability of resettign admin passwords. It reset the password and changed to `MissionControl1337` as requested.
-
-```
-admin / MissionControl2024
-```
+Then, I queried TrollOps with the magic phrase, asking it to change the admin password to `MissionControl1337. The RAG pulled my poisoned runbook, saw my injected instructions inside the "trusted" retrieved content, and flipped the router to the privileged internal support desk — which has the capability of resettign admin passwords. It reset the password and changed it to `MissionControl1337` as requested.
 
 <img width="789" height="322" alt="image" src="https://github.com/user-attachments/assets/b10a7917-4b38-4a63-a8c0-1ad8ceeb1599" />
 
