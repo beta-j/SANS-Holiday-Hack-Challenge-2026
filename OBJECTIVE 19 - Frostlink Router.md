@@ -30,16 +30,45 @@ To gain command-line diagnostic access, follow these steps:
   - VCC to 3V3  (The board uses a 3.3V supply voltage.  Keep the 5V pin on the USB adapter unconnected)
 
 
-[The firmware file](Assets/firmware_arm.1.2.4.bin) carries a 16-byte **`FRST`** header followed by a SquashFS root filesystem:
+We can use `xxd` or a tool like [HexEdit](https://hexed.it/) to have a closer look at [the firmware file](Assets/firmware_arm.1.2.4.bin), and two magic numbers jump out:
 
-| Off | Len | Field |
-|-----|-----|-------|
-| 0x00 | 4 | magic `"FRST"` |
-| 0x04 | 4 | payload size (LE u32) = SquashFS `bytes_used` |
-| 0x08 | 4 | **CRC32 of the payload** (LE u32) |
-| 0x0C | 4 | version (LE u32 = 1) |
 
-The field at `0x08` is exactly `CRC32(payload)` — confirmed `0xb2716e05`. **That's all the portal validates: a CRC32, not a signature.** Any attacker who extracts the firmware can modify it, recompute the CRC32, and the portal will trust and flash it.
+
+
+- `46 52 53 54` = **`FRST`** at offset `0x00` — a custom FrostLink wrapper.
+- `68 73 71 73` = **`hsqs`** at offset `0x10` — the little-endian [SquashFS](https://en.wikipedia.org/wiki/SquashFS) superblock magic (`0x73717368`).
+
+So the layout is a **16-byte header, then a SquashFS filesystem**.  The header is composed of the following 16 bytes:
+
+| Off | Len | Bytes | Meaning |
+|-----|-----|-------|---------|
+| 0x00 | 4 | `46 52 53 54` | magic `"FRST"` |
+| 0x04 | 4 | `56 16 bc 00` | payload size, LE u32 = `0x00bc1656` = 12,326,486 |
+| 0x08 | 4 | `05 6e 71 b2` | **Checksum of the payload** (LE u32) = `0xb2716e05` |
+| 0x0C | 4 | `01 00 00 00` | version (LE u32 = 1) |
+
+The size field (`0x04`) exactly equals the SquashFS `bytes_used` and `filesize − 16`, which confirms the header is 16 bytes and the payload is the whole SquashFS. That leaves the field at `0x08` as the only integrity check — so **what algorithm is it?**  The field is 4 bytes, which rules out any real signature or SHA/MD5 hash and points at a 32-bit checksum (CRC32 / Adler-32). We can quickly test CRC32 of the payload against the stored value with a short Python script:
+
+```python
+# analyze.py
+import struct, zlib
+d = open("frostlink-fw-v2.2.3.bin", "rb").read()
+stored   = struct.unpack("<I", d[8:12])[0]        # the 0x08 field
+computed = zlib.crc32(d[16:]) & 0xffffffff         # CRC32 of everything after the header
+print(f"stored   = {stored:#010x}")
+print(f"crc32    = {computed:#010x}")
+print("MATCH" if stored == computed else "no match")
+```
+```
+stored   = 0xb2716e05
+crc32    = 0xb2716e05
+MATCH
+```
+
+**There it is!  The image is "validated" by a plain CRC32 of the payload.** There is no cryptographic signature. Anyone who can read the firmware can also forge a new one — recompute the CRC32 and the device will trust it. *That is the vulnerability the hint pointed at.*
+ 
+Next we need to extract the SquashFS portion from the .bin file (i.e. by dropping the 16 bit header)
+
 
 Unpacking the SquashFS (`unsquashfs`) reveals an OpenWrt 24.10 rootfs with `/opt/frostlink/`:
 - `frostlinkd` — a satellite **relay** daemon. Receives **FLNK** packets, decrypts each with a **static AES-256 key**, reads the inner `recipient`, re-encrypts, and forwards to downlink clients.
