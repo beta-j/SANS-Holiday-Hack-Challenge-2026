@@ -1,4 +1,4 @@
-# OBJECTIVE 20 - Prishing #
+# OBJECTIVE 19 - Prishing #
 Difficulty: ❄️❄️❄️
 
 
@@ -10,7 +10,7 @@ Difficulty: ❄️❄️❄️
 
 ## HINTS: ##
 <details>
-  <summary>Hints provided for Objective 20</summary>
+  <summary>Hints provided for Objective 19</summary>
 
 >- nmap through proxychains crawls: a SOCKS proxy can't carry SYN packets, so every probe becomes a full proxied connection. From your attack node, `ssh -p 2222 user@localhost` lands you on the pivot host inside the network, and its nmap can sweep the whole subnet in seconds.
 >- Once you have a foothold, look for devices on the internal network nobody bothers to secure. Their default logins are rarely changed.
@@ -178,5 +178,5 @@ Enter it in your badge to close the objective.
 
 
  #
-[<<< Previous Objective (19 - FrostLink Router)](OBJECTIVE%2019%20-%20Frostlink%20Router.md)|.........................................................| [Next Objective (21 - FrostLink Sabotage) >>>](OBJECTIVE%2021%20-%20Frostlink%20Sabotage.md)|
+[<<< Previous Objective (18 - Kubernetes Introduction)](OBJECTIVE%2018%20-%20Kubernetes%20Introduction.md)|.........................................................| [Next Objective (20 - FrostLink Router) >>>](OBJECTIVE%2020%20-%20Frostlink%20Router.md)|
 :-|--|-:

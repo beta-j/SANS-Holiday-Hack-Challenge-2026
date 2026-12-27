@@ -1,4 +1,4 @@
-# OBJECTIVE 19 – FrostLink Router #
+# OBJECTIVE 20 – FrostLink Router #
 Difficulty: ❄️❄️❄️❄️
 
 ## OBJECTIVE : ##
@@ -6,7 +6,7 @@ Difficulty: ❄️❄️❄️❄️
 
 ## HINT: ##
 <details>
-  <summary>Hint provided for Objective 19</summary>
+  <summary>Hint provided for Objective 20</summary>
 >- The firmware living on the flash chip is the real router, header and all. Extract it, and look for what it validates before it trusts a new image.
 </details>
 
@@ -298,5 +298,5 @@ One of the messages stands out as our flag:
 
 
  #
-[<<< Previous Objective (18 - Kubernetes Introduction)](OBJECTIVE%2018%20-%20Kubernetes%20Introduction.md)|.........................................................| [Next Objective (20 - Prishing) >>>](OBJECTIVE%2020%20-%20Prishing.md)|
+[<<< Previous Objective (19 - Prishing)](OBJECTIVE%2019%20-%20Prishing.md)|.........................................................| [Next Objective (21 - FrostLink Sabotage) >>>](OBJECTIVE%2021%20-%20Frostlink%20Sabotage.md)|
 :-|--|-:

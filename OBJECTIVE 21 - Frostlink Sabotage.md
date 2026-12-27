@@ -77,5 +77,5 @@ Then, per Angel's hints:
 
 
  #
-[<<< Previous Objective (20 - Prishing)](OBJECTIVE%2020%20-%20Prishing.md)|.........................................................| [Next Objective (Ending Epilogue and Thanks) >>>](_ENDING%20EPILOGUE%20%26%20THANKS%20.md)|
+[<<< Previous Objective (20 - FrostLink Router)](OBJECTIVE%2020%20-%20Frostlink%20Router.md)|.........................................................| [Next Objective (Ending Epilogue and Thanks) >>>](_ENDING%20EPILOGUE%20%26%20THANKS%20.md)|
 :-|--|-:

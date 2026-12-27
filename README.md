@@ -46,9 +46,9 @@ Write Up tackling the Objectives and Challenges of the [SANS Holiday Hack Challe
 
 [OBJECTIVE 18 - Kubernetes Introduction](OBJECTIVE%2018%20-%20Kubernetes%20Introduction.md)
 
-[OBJECTIVE 19 - FrostLink Router](OBJECTIVE%2019%20-%20Frostlink%20Router.md)
+[OBJECTIVE 19 - Prishing](OBJECTIVE%2019%20-%20Prishing.md)
 
-[OBJECTIVE 20 - Prishing](OBJECTIVE%2020%20-%20Prishing.md)
+[OBJECTIVE 20 - FrostLink Router](OBJECTIVE%2020%20-%20Frostlink%20Router.md)
 
 [OBJECTIVE 21 - FrostLink Sabotage](OBJECTIVE%2021%20-%20Frostlink%20Sabotage.md)
 

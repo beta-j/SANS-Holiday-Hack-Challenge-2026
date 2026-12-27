@@ -97,5 +97,5 @@ The flag spells out the moral: a Kubernetes **RBAC misconfiguration is dangerous
 
 
  #
-[<<< Previous Objective (17 - 3D Printer)](OBJECTIVE%2017%20-%203D%20Printer.md)|.........................................................| [Next Objective (19 - FrostLink Router) >>>](OBJECTIVE%2019%20-%20Frostlink%20Router.md)|
+[<<< Previous Objective (17 - 3D Printer)](OBJECTIVE%2017%20-%203D%20Printer.md)|.........................................................| [Next Objective (19 - Prishing) >>>](OBJECTIVE%2019%20-%20Prishing.md)|
 :-|--|-:
