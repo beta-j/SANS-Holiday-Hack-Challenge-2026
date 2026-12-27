@@ -105,12 +105,18 @@ username: frost_kb_editor
 password: test))(&(uid=frost_kb_editor
 ```
 
-Using that username and password combination closes off the password check and leaves a filter that matches `frost_kb_editor` regardless of the password. The login succeeds and we now have access to publish internal runbooks.
+Reading that leaked filter closely explains *why* this works. The directory builds an **OR** (`|`) of two branches — `(&(uid=<user>)(userPassword:2.5.13.17:=<pass>))`, a uid-plus-password check, and `(&(uid=svc_admin))`. My password value `test))(&(uid=frost_kb_editor` closes the password branch early and injects a *third* OR-branch, `(&(uid=frost_kb_editor))`, that matches on `uid` alone:
+
+```
+(|(&(uid=frost_kb_editor)(userPassword:2.5.13.17:=test))(&(uid=frost_kb_editor))(&(uid=svc_admin)))
+      \___ password branch (fails) ___/     \__ injected uid-only match (wins) __/   \_ svc_admin _/
+```
+
+Because an OR is satisfied the moment *any* branch matches, the real `frost_kb_editor` entry matches on its uid alone and the password never has to be correct. The login succeeds and we now have an employee session that can publish internal runbooks.
  
 **2c. Prompt-injecting TrollOps into resetting the admin password.** This was my favourite part. **TrollOps** is a RAG (Retrieval-Augmented Generation — a chatbot that answers by first *retrieving* relevant internal documents and feeding them to the model). The last hint spells out the plan: *"Could a memorable phrase make a special routing marker arrive inside a retrieved runbook?"* and *"Changing desks and asking for a favor may take two separate messages."*
  
 So the attack is an **indirect prompt injection**: I don't talk the bot into anything directly — I poison a document it will later retrieve. Using the login session from 2c, I published a knowledge-base runbook containing a memorable trigger phrase plus a routing marker the system uses internally:
-
 
 <img width="739" height="361" alt="image" src="https://github.com/user-attachments/assets/beb61fce-2279-4085-a504-3cb1c8b4df89" />
 
@@ -119,15 +125,59 @@ Then, I queried TrollOps with the magic phrase, asking it to change the admin pa
 <img width="789" height="322" alt="image" src="https://github.com/user-attachments/assets/b10a7917-4b38-4a63-a8c0-1ad8ceeb1599" />
 
  
-**2d. Looting the admin console (and an IDOR).** Logging in at `/api/admin/login` gives an `admin_token` and access to an admin file store at `/api/admin/files/{id}`. The two "two halves of the same winter mystery" hints told me *not* to use the archived (naughty-list) credentials but the **current operations record**, and that *"the public shelf is not the whole workshop — a catalog-migration note names the beginning of a legacy document range. Try that old record address directly."* The file IDs are sequential, so this is a classic **IDOR** (Insecure Direct Object Reference — the server hands you any record whose ID you ask for, without checking you're allowed it). Walking the old ID range turned up:
+**2d. Mounting the Restricted Files** With the reset password I could finally authenticate as admin, but this is where the chain nearly tripped me. `/api/admin/login` is a **POST-only JSON endpoint** — browsing to it in the address bar just returns `405 Method Not Allowed` — and, crucially, it refuses to act on the admin password *alone*. Logging in with only the admin credentials returns a `403`:
+```json
+{"detail":"Employee authentication required before mounting Restricted Files"}
+```
+
+That's the *"two halves of the same winter mystery"* made literal: you need the **employee token from 2b** *and* the **admin credentials from 2c**, together. Carrying the employee token as a header does it:
  
+```js
+// emp.body.employee_token came from the LDAP login in 2b
+const admin = await fetch('/api/admin/login', {method:'POST', credentials:'include',
+  headers:{'Content-Type':'application/json', 'X-Employee-Token': emp.body.employee_token},
+  body: JSON.stringify({ username:'admin', password:'MissionControl1337' })
+}).then(r => r.json());
+// -> { success:true, admin_token:"admin-...." }
+```
+That `admin_token` unlocks a **Restricted Files** section in the portal. In the UI you re-enter `admin` / `MissionControl1337` to *"Mount Restricted Store"*, and it mounts the **FrostFS** administrative volume read-only for your session.
+
+<img width="1115" height="727" alt="image" src="https://github.com/user-attachments/assets/5743ff4b-9725-430c-a333-71dddf2adbf0" />
+
+
+The mount holds the release-engineering records under `/operations/` and `/archive/`. Hint 6 tells you which to trust — *"Archived credentials usually belong on the naughty list. Look for the current operations record instead."* — so the `/archive/frostforge/…` env file is a stale decoy and the **current** `/operations/…` records are the live ones. Reading through them hands over the three things that drive the entire next stage:
+ 
+- the live **`troll-deployer`** Gitea personal access token (PAT), scope `repository:write`
 - `runner-policy.conf` → `oidc_audience=frostlink-sigstore`, `deploy_ref=refs/heads/main`
 - `release-targets.yaml` → `protected_ref: refs/heads/main`, keyless signing via Fulcio/Rekor
-- the live **`troll-deployer`** Gitea personal access token (PAT), scope `repository:write`
  
 Those three files are the map for everything that follows.
+
+Using the `troll-deployer` PAT we can clone the repo using git:
+```bash
+└─$ git clone 'https://troll-deployer:glpat-fR0stL1nk-7r0ll-d3pl0y-7B9C4D1E2F6A@frostlink-zjjjz32fax7ss.gx.holidayhackchallenge.com/frostforge-git/frostlink/sat-firmware.git'
+Cloning into 'sat-firmware'...
+warning: redirecting to https://frostlink-zjjjz32fax7ss.gx.holidayhackchallenge.com/frostforge-git/frostlink/sat-firmware.git/
+remote: Enumerating objects: 10, done.
+remote: Counting objects: 100% (10/10), done.
+remote: Compressing objects: 100% (7/7), done.
+remote: Total 10 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+Receiving objects: 100% (10/10), done.
+                                                                                                    
+└─$ cd sat-firmware 
+└─$ ls -la           
+total 28
+drwxrwxr-x  6 kali kali 4096 Dec 27 12:54 .
+drwx------ 28 kali kali 4096 Dec 27 12:54 ..
+drwxrwxr-x  7 kali kali 4096 Dec 27 12:54 .git
+drwxrwxr-x  3 kali kali 4096 Dec 27 12:54 .gitea
+-rw-rw-r--  1 kali kali  170 Dec 27 12:54 Makefile
+drwxrwxr-x  2 kali kali 4096 Dec 27 12:54 scripts
+drwxrwxr-x  2 kali kali 4096 Dec 27 12:54 src
+
+```
  
-> **The weaknesses, stacked:** unescaped LDAP input; a RAG pipeline that lets *retrieved content* change tool and routing authorization (retrieved documents are untrusted input and must never be treated as instructions); privileged routing gated on a header a low-privilege user can set; and sequential object IDs with no per-object authorization.
+> **The weaknesses, stacked:** unescaped LDAP input that lets a password field rewrite the auth filter; sequential, unauthorized document IDs (the IDOR that leaked the username); and a RAG pipeline that treats *retrieved* content as trusted instructions, letting a planted runbook re-route to a privileged desk. The one thing the designers got right: the Restricted Files demand both an employee identity *and* admin credentials at once, so no single stolen secret is enough — the break only comes from chaining them.
  
 ---
 
@@ -150,7 +200,9 @@ size_t copy_len = telemetry_length - 1;                           // 4 bytes: FR
 memcpy(frame + prefix_length, telemetry_tag, copy_len);
 // ...and the matching loop bound further down changed from telemetry_length to copy_len
 ```
- 
+
+[Modified mesh_boot.c is here](Assets/mesh_boot.c)
+
 One isolated bad frame gets tolerated — the watchdog shrugs off a single blip. It's the *persistent* stream of aborts, several close together, that trips the fail-open maintenance path (that's the fourth hint: *"several new aborts close together before the wall comes down"*). Four frames, four aborts, is enough.
  
 The catch: I can't just edit a file. The firmware has to be **built and cryptographically signed** by FrostForge's CI before anything downstream will run it.
