@@ -259,6 +259,25 @@ Succesfully completing these steps unlocks a new section on the Frostlink Missio
 ---
  
 ### Stage 5 — Run the firmware and trip FrostGuard into maintenance ###
+
+Inside the **Sat-Tech Terminal** console we find that we have a number of purpouse built tools we can use:
+
+```bash
+sat-tech@release-relay:/home/sat-tech$ ls -la /usr/local/bin/
+total 36
+drwxr-xr-x 1 root root 4096 Aug 27 14:22 .
+drwxr-xr-x 1 root root 4096 Aug 27 13:46 ..
+-rwxr-xr-x 1 root root 2376 Aug 17 16:15 bpftool
+-rwxr-xr-x 1 root root 3209 Aug 17 16:15 relay-api
+-rwxr-xr-x 1 root root   51 Aug 17 16:15 relay-artifact
+-rwxr-xr-x 1 root root   40 Aug 17 16:15 relay-status
+-rwxr-xr-x 1 root root   46 Aug 17 16:15 relay-verify
+-rwxr-xr-x 1 root root 1161 Aug 17 16:15 sat-tech-entrypoint
+-rwxr-xr-x 1 root root  280 Aug 17 16:15 sat-uplink-cli
+lrwxrwxrwx 1 root root   17 Aug 27 14:22 vim -> /usr/bin/vim.tiny
+sat-tech@release-relay:/home/sat-tech$ 
+```
+
  
 With a signed build, I bound it to the Release Relay, which validates the Fulcio identity and imports the artifact:
  
