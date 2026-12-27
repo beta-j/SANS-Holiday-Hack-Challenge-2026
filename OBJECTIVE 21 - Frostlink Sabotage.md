@@ -1,6 +1,6 @@
-# FrostLink Sabotage — Finale Write-up
+# OBJECTIVE 21 - FrostLink Sabotage
 
-Difficulty: ❄️❄️❄️❄️❄️ (5/5)
+Difficulty: ❄️❄️❄️❄️❄️
 
 ## OBJECTIVE
 > Angel Candysalt: Jack is about to launch the FrostLink constellation on Christmas Eve. Reach Mission Control and hold the emergency stop before the countdown finishes.
