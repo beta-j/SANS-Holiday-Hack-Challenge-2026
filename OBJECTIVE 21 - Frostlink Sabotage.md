@@ -5,16 +5,28 @@ Difficulty: ❄️❄️❄️❄️❄️
 ## OBJECTIVE
 > Angel Candysalt: Jack is about to launch the FrostLink constellation on Christmas Eve. Reach Mission Control and hold the emergency stop before the countdown finishes.
 
-**Result:** ✅ Completed. Final state `mission_phase: constellation_neutralized`, `authorization_state: completed`; the Holiday Hack completion service returned a recognized success acknowledgement.
+## HINTS: ##
+<details>
+  <summary>Hints provided for Objective 21</summary>
 
-Server-recorded event trail (proof of the full chain):
-`release_candidate_imported → firmware_verified → xdp_filter_crashed → tail_call_chain_cleaned → finale_armed → finale_route_locked → constellation_emergency_stop → mission_result_transmitted`
-
-This is an end-to-end **CI/CD supply-chain attack**: plant malicious *signed* satellite firmware, abuse an eBPF watchdog's fail-open behaviour to reach maintenance mode, repair the hijacked guard, then drive the physical Mission Control safety panel and hold the emergency stop.
+>- One stray parenthesis may make the authentication relay complain more honestly than it intended. Study the filter it reveals, then see whether you can balance the expression while making an existing employee match.
+>- FrostGuard treats the complete five-letter diagnostic marker as routine. Read the packet-end checks closely and ask what changes when winter loses its final letter. Follow that branch's return value to the status counter that notices it.
+>- A red denial banner does not necessarily mean the badge printer stayed idle. Check what the browser received, unwrap its URL-safe packaging, and let the hidden service cards tell you where an operator may travel.
+>- After the candidate is accepted, compare FrostGuard's abort counter and network attachment with your earlier snapshot. The watchdog needs several new aborts close together before the wall comes down.
+>- When the circuit locks, arm the guarded controls in their displayed order. Then hold the emergency stop until its authorization completes.
+>- Archived credentials usually belong on the naughty list. Look for the current operations record instead. Once inside FrostForge, the policy notes and Release Relay's live inventory provide two halves of the same winter mystery.
+>- The public shelf is not the whole workshop. A catalog-migration note names the beginning of a legacy document range. Try that old record address directly, then look nearby for an employee identity and some unusually specific routing language.
+>- The firmware already sends several well-formed telemetry frames. Compare the tag's declared length with the bytes each frame carries. Keep the frame envelope intact while testing the shorter FrostGuard path.
+>- Start at the board's edges, where a trace cannot cross the insulation. Match neighboring connections and work toward the central controller until every pad is powered.
+>- The program-array entry for filesystem audit holds a little-endian program ID. Resolve the live target and compare it with the approved pinned program in the operations baseline. Restore the expected guard to its slot.
+>- Inspect the successful run for your fresh branch and the bundle it uploaded. Release Relay expects the identity from that very run. An earlier token belongs to an earlier build.
+>- The protected branch is closed, but a signed branch name becomes part of the build identity. The policy notes warn that the verifier may treat that identity as a text pattern. Look closely at where the trusted name ends.
+>- TrollOps chooses a desk according to what it retrieves, and the Employee Portal can publish corrections into that same index. Could a memorable phrase make a special routing marker arrive inside a retrieved runbook? Changing desks and asking for a favor may take two separate messages.
+</details>
 
 ---
 
-## ATTACK CHAIN
+## PROCEDURE
 
 ### 1. Gateway bypass — forge an operator badge
 The FrostNet Personnel Gateway (`/access`) issues an **unsigned base64url badge** held in a *non-httpOnly* cookie `frostnet_access_badge` that the server trusts verbatim.
