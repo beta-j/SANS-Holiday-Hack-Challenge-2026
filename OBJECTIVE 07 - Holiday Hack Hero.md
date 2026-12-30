@@ -1,6 +1,10 @@
 # OBJECTIVE 7 - Holiday Hack Hero #
-Difficulty: ❄️❄️
-
+| | |
+|---|---|
+| **Difficulty** | ❄️❄️ |
+| **Category** | Web — game-logic / anti-automation |
+| **Tools** | Browser dev-tools, ChatGPT (bot script) |
+| **Weakness (CWE)** | [CWE-602 — Client-Side Enforcement](https://cwe.mitre.org/data/definitions/602.html) · report finding [**NP-07**](PENTEST-REPORT.md#np-07) |
 [Direct Link](https://hero.2026.holidayhackchallenge.com/)
 
 ## OBJECTIVE : ##
