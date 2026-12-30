@@ -14,11 +14,12 @@
 ## HINT: ##
 <details>
   <summary>Hint provided for Objective 6</summary>
-  > A SARIF finding doesn't just name a problem. It points at a file, a line, and a rule. Start where it points.
+  
+>- A SARIF finding doesn't just name a problem. It points at a file, a line, and a rule. Start where it points.
 
 </details>
 
-#  
+  
 
 ## PROCEDURE : ##
 
@@ -27,7 +28,7 @@ This about as easy as an objective gets - we're given a vulnerable bit of code, 
 A few copies & pastes later we can submit the final cleaned-up code: 
 
 
-```python
+```diff
 # registry.py – North Pole Gift Registry System
 # ElfScript Runtime v2.4  |  Property of S. Claus Enterprises
 # Last security review: pending (ClausCode AI ran out of tokens)
@@ -38,7 +39,8 @@ import hashlib
 import base64
 
 # ── Configuration ───────────────────────────────────────────────────────────
-SECRET_KEY = os.environ.get('SECRET_KEY')
+- SECRET_KEY = "santaIsReal2024!"
++ SECRET_KEY = os.environ.get('SECRET_KEY')   # Removed the cleartext password and replaced it with an environment variable
 DATABASE   = "gift_registry.db"
 
 
@@ -47,7 +49,8 @@ def find_gifts_for(recipient):
     conn   = sqlite3.connect(DATABASE)
     cursor = conn.cursor()
     results = cursor.execute(
-        "SELECT gift_name, sender FROM gifts WHERE recipient = ?", (recipient,)
+-        f"SELECT gift_name, sender FROM gifts WHERE recipient = '{recipient}'"
++        "SELECT gift_name, sender FROM gifts WHERE recipient = ?", (recipient,) # replaced f-string with paramterized query
     ).fetchall()
     conn.close()
     return results
@@ -66,7 +69,9 @@ def add_to_list(name, status):
 
 def log_delivery(location):
     """Append a delivery location to the sleigh flight log."""
-    open('/var/log/sleigh.log', 'a').write(f'Delivered to: {location}\n')
+-      os.system("echo Delivered to: " + location + " >> /var/log/sleigh.log")
++      open('/var/log/sleigh.log', 'a').write(f'Delivered to: {location}\n')  # replaced os.system() with Python file I/O with arguments supplied as list
+
 
 
 def get_secret_list():
@@ -89,7 +94,6 @@ def get_secret_list():
 def hmac_equal(a: bytes, b: bytes) -> bool:
     """Constant-time comparison to prevent timing attacks."""
     return hashlib.sha256(a).digest() == hashlib.sha256(b).digest()
-
 ```
 
 <img width="537" height="438" alt="image" src="https://github.com/user-attachments/assets/bddf250c-c08c-4d6e-83bf-d9e097e918c9" />
