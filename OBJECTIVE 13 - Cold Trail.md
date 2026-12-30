@@ -1,8 +1,13 @@
 
 # OBJECTIVE 13 - Cold Trail #
-Difficulty: ❄️❄️
-
+| | |
+|---|---|
+| **Difficulty** | ❄️❄️ |
+| **Category** | Blue team — DFIR / Defender XDR |
+| **Tools** | Defender / SOC console |
+| **Reference** | Incident analysis — [report §5](PENTEST-REPORT.md#5-incident-analysis--cold-trail-blue-team-objective) |
 [Direct Link](https://gatexor.2026.holidayhackchallenge.com/)
+
 
 ## OBJECTIVE : ##
 >Bow Ninecandle in the Antechamber has a security console full of red alerts. Sort the real ones from the noise, piece together who did what, and enter your answer in your badge. The console opens after five completed challenges and a full chat with Bow.
