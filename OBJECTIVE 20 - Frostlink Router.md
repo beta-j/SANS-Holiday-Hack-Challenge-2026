@@ -1,14 +1,32 @@
 # OBJECTIVE 20 – FrostLink Router #
-Difficulty: ❄️❄️❄️❄️
+| | |
+|---|---|
+| **Difficulty** | ❄️❄️❄️❄️ |
+| **Category** | Hardware — firmware reverse engineering |
+| **Tools** | `squashfs-tools`, Python, `openssl`, SOIC-8 clip / CH341A |
+| **Weakness (CWE)** | [CWE-347 — Improper Signature Verification](https://cwe.mitre.org/data/definitions/347.html) · report finding [**NP-20**](PENTEST-REPORT.md#np-20) |
 
+[Direct Link](https://router-wsrqurl4o2sw7.gx.holidayhackchallenge.com/)  <!-- instance-specific: use your own -->
 ## OBJECTIVE : ##
 > Tangle Coalbox is working a case on a strange router in the King's Chamber. Get inside it, find out what it's been broadcasting, and enter the flag in your badge. The router opens after five completed challenges and a full chat with Tangle.
 
 ## HINT: ##
 <details>
   <summary>Hint provided for Objective 20</summary>
+  
 >- The firmware living on the flash chip is the real router, header and all. Extract it, and look for what it validates before it trusts a new image.
 </details>
+
+## Attack chain at a glance
+```mermaid
+flowchart TD
+    A[Dump SPI flash via SOIC-8 clip] --> B["Parse FRST header + SquashFS"]
+    B --> C["Confirm integrity = CRC32 only<br/>(no signature)"]
+    C --> D[unsquashfs → find frostlinkd + static uplink.key]
+    D --> E[Patch relay to dump feed + plant root password]
+    E --> F[Repack + recompute CRC32 → portal accepts]
+    F --> G[Flash → SSH root → read ALL beacon → flag]
+```
 
 ## PROCEDURE : ##
 
