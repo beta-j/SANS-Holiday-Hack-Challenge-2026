@@ -50,8 +50,6 @@ security assessment in the report linked below.
 
 📖 [Narrative](_Narrative.md) · 🏁 [Ending Epilogue & Thanks](_ENDING%20EPILOGUE%20%26%20THANKS%20.md)
 
-> [!NOTE]
-> Difficulty ratings are my best transcription from the badge — correct any that don't match.
 
 ---
 
