@@ -12,13 +12,12 @@
 
 #  
 
-## HINTS: ##
+## HINT: ##
 <details>
-  <summary>Hints provided for Objective 3</summary>
-  
->-	Some
->-	Be 
->-	Whe
+  <summary>Hint provided for Objective 3</summary> 
+
+>-	Before you choose an owner, ask where the trouble lives: hardware, platform, or your own app and data. Then ask who controls that layer in the model you picked.
+
 
 </details>
 
@@ -33,7 +32,6 @@ Correct! IAM configuration is ALWAYS the customer's responsibility. The CSP prov
 Responsible party: you (the customer)
 
 Execution: Went smoothly — Good call! You handled it correctly and it went smoothly.
-
 time to market: -5team health: +2
 ```
 ```
@@ -43,7 +41,6 @@ Correct! Configuring authentication policies like MFA is always the customer's r
 Responsible party: you (the customer)
 
 Execution: Went smoothly — Good call! You handled it correctly and it went smoothly.
-
 time to market: -6team health: +0
 ```
 ```
@@ -53,7 +50,6 @@ Correct! User lifecycle management — provisioning and deprovisioning accounts 
 Responsible party: you (the customer)
 
 Execution: Went smoothly — Good call! You handled it correctly and it went smoothly.
-
 time to market: -5team health: -2
 ```
 ```
@@ -63,7 +59,6 @@ Correct! Data classification and deciding where data lives is always the custome
 Responsible party: you (the customer)
 
 Execution: Went smoothly — Good call! You handled it correctly and it went smoothly.
-
 time to market: -6team health: +0
 ```
 ```
@@ -73,7 +68,6 @@ Correct! Secrets management is ALWAYS the customer's responsibility. Never store
 Responsible party: you (the customer)
 
 Execution: Went smoothly — Good call! You handled it correctly and it went smoothly.
-
 time to market: -7team health: -2
 ```
 ```
@@ -83,7 +77,6 @@ Correct! Physical security of data centers is always 100% the CSP's responsibili
 Responsible party: the CSP
 
 Execution: Went smoothly — Good call! You handled it correctly and it went smoothly.
-
 time to market: -4team health: +2
 ```
 ```
@@ -93,7 +86,6 @@ Correct! Endpoint security and client-side device management is always the custo
 Responsible party: you (the customer)
 
 Execution: Went smoothly — Good call! You handled it correctly and it went smoothly.
-
 time to market: -7team health: -2
 ```
 ```
@@ -103,7 +95,6 @@ Correct! You chose which integrations to install and what permissions to grant. 
 Responsible party: you (the customer)
 
 Execution: Went smoothly — Good call! You handled it correctly and it went smoothly.
-
 time to market: -7team health: +0
 ```
 ```
@@ -113,7 +104,6 @@ Correct! Compliance and governance over your data and operations is always the c
 Responsible party: you (the customer)
 
 Execution: Went smoothly — Good call! You handled it correctly and it went smoothly.
-
 time to market: -6team health: +2
 ```
 ```
@@ -123,7 +113,6 @@ Correct! Network-level DDoS mitigation is the CSP's responsibility. They operate
 Responsible party: the CSP
 
 Execution: Went smoothly — Good call! You handled it correctly and it went smoothly.
-
 time to market: -6team health: -2
 ```
 ```
@@ -133,7 +122,6 @@ Correct! Application dependencies are the customer's responsibility in IaaS and 
 Responsible party: you (the customer)
 
 Execution: Went smoothly — Good call! You handled it correctly and it went smoothly.
-
 time to market: -6team health: +0
 ```
 ```
@@ -143,7 +131,6 @@ Correct! In this deployment model, OS/runtime patching falls under the right par
 Responsible party: the CSP
 
 Execution: Went smoothly — Good call! You handled it correctly and it went smoothly.
-
 time to market: -6team health: +2
 ```
 ```
@@ -153,7 +140,6 @@ Correct! In IaaS, OS patching is YOUR job. In PaaS/SaaS, the CSP handles the OS 
 Responsible party: the CSP
 
 Execution: Went smoothly — Good call! You handled it correctly and it went smoothly.
-
 time to market: -6team health: +0
 ```
 ```
@@ -163,7 +149,6 @@ Correct! Data and access configuration is ALWAYS the customer's responsibility, 
 Responsible party: you (the customer)
 
 Execution: Went smoothly — Good call! You handled it correctly and it went smoothly.
-
 time to market: -5team health: -2
 ```
 
@@ -174,7 +159,6 @@ Correct! With managed database services (PaaS), the CSP handles infrastructure p
 Responsible party: the CSP
 
 Execution: Went smoothly — Good call! You handled it correctly and it went smoothly.
-
 time to market: -4team health: +0
 ```
 ```
@@ -184,7 +168,6 @@ Correct! Application-layer security (like SQL injection prevention) is the custo
 Responsible party: you (the customer)
 
 Execution: Went smoothly — Good call! You handled it correctly and it went smoothly.
-
 time to market: -6team health: +0
 ```
 ```
@@ -194,7 +177,6 @@ Correct! Network egress rules and data protection are the customer's responsibil
 Responsible party: you (the customer)
 
 Execution: Hit some bumps — Right idea, but the execution stumbled. Your team is learning.
-
 time to market: -14team health: -14
 ```
 ```
@@ -204,7 +186,6 @@ Correct! In IaaS, you manage the container runtime. In PaaS/SaaS, the CSP manage
 Responsible party: the CSP
 
 Execution: Went smoothly — Good call! You handled it correctly and it went smoothly.
-
 time to market: -7team health: +0
 ```
 
