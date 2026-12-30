@@ -1,5 +1,11 @@
 # OBJECTIVE 15 -  Holiday Hack Z: Freezer Dream Tournament #
-Difficulty: ❄️❄️❄️
+| | |
+|---|---|
+| **Difficulty** | ❄️❄️❄️ |
+| **Category** | Game hacking — reverse engineering |
+| **Tools** | `gdsdecomp`, CyberChef, Python |
+| **Weakness (CWE)** | [CWE-321 — Hard-coded Crypto Key](https://cwe.mitre.org/data/definitions/321.html) · report finding [**NP-15**](PENTEST-REPORT.md#np-15) |
+[Direct Link](https://hhz.2026.holidayhackchallenge.com/)
 
 ## OBJECTIVE : ##
 >Garland Candlesticks is listening by the oasis in front of the pyramid. Tell Garland about your long trek across the Snohara Desert, the nap in a snowdrift, and that extraordinary tournament dream. Play Holiday Hack Z: Freezer Dream Tournament and show how it ends.
@@ -19,9 +25,23 @@ Difficulty: ❄️❄️❄️
 
 #  
 
+```mermaid
+flowchart TD
+    A[Download statemanagers.pck] --> B[Decompile → save_file_manager.gd]
+    B --> C[Recover _SIGNING_KEY + encode format]
+    C --> D[Decode save: base64 → drop 9-byte header → zlib inflate → JSON]
+    D --> E[Edit health values]
+    E --> F[Re-encode + HMAC with recovered key]
+    F --> G[Upload forged .hhz → accepted]
+```
+
+#
+
 ## PROCEDURE : ##
 
-Let's start by switching to Dev Tools in the browser to see what the app is doing.  We can immediately see that the app is loading a number of .js files; `HHZ-Tournament.js`, `HHZ-Tournament.pack-fetch.js`, `HHZ-Tournament.audio.position.worklet.js` and `HHZ-Tournament.audio.worklet.js` - all of these contain several references to the **Godot Game Engine** specifically to **Version 4.6**.  The app also loads a file named `HHZ-Tournament.wasm` which contains web assembly code.  Looking at the 'Network' tab in Dev Tools, we can also see that the app is loading several .pck files such as `HHZ-Tournament.fighter-astrotroll.2ae641f11ac64f7b.pck` and `HHZ-Tournament.pack4-remainder.4fb2f8225f212505.pck` - these 'packs' are loaded gradually at different points throughout the game.  However the initial files that are loaded at the very start are `HHZ-Tournament.pck` and `statemanagers.pck`, so if some kind of save-signature check runs at the start, we can expect it to be in one of these two files.
+Let's start by switching to Dev Tools in the browser to see what the app is doing.  We can immediately see that the app is loading a number of .js files; `HHZ-Tournament.js`, `HHZ-Tournament.pack-fetch.js`, `HHZ-Tournament.audio.position.worklet.js` and `HHZ-Tournament.audio.worklet.js` - all of these contain several references to the **Godot Game Engine** specifically to **Version 4.6**.  The app also loads a file named `HHZ-Tournament.wasm` which contains web assembly code.  
+
+Looking at the **Network** tab in Dev Tools, we can also see that the app is loading several .pck files such as `HHZ-Tournament.fighter-astrotroll.2ae641f11ac64f7b.pck` and `HHZ-Tournament.pack4-remainder.4fb2f8225f212505.pck` - these 'packs' are loaded gradually at different points throughout the game.  However the initial files that are loaded at the very start are `HHZ-Tournament.pck` and `statemanagers.pck`, so if some kind of save-signature check runs at the start, we can expect it to be in one of these two files.
 
 At this point it makes sense to start looking inside `statemanagers.pck` which we can download directly from [https://hhz.2026.holidayhackchallenge.com/statemanagers.pck](https://hhz.2026.holidayhackchallenge.com/statemanagers.pck).  To get to the contents of the file we can use a Godot decompiler such as [gdsdecomp](https://github.com/GDRETools/gdsdecomp) which allows us to run a 'recovery' on the .pck file to extract all its component files and decompile any .gdc scripts.  This gives us a number of files and directories - with the most interesting stuff under the `autoloads` directory where one filename in particular stands out: `save_file_manager.gd`.
 
@@ -70,7 +90,7 @@ func encode_save(data: Dictionary) -> String:								# Take the game-state data 
 ```
 
 
-Trying to decompile `HHZ-Tournament.pck` doesn't lead anywhere as it is encrypted with a 64-hex-char key, but in any case it looks liek we may already ahve everything that we need inside `statemanagers.pck`.
+Trying to decompile `HHZ-Tournament.pck` doesn't lead anywhere as it is encrypted with a 64-hex-char key, but in any case it looks like we may already ahve everything that we need inside `statemanagers.pck`.
 
 At this stage we have enough information to try to decode and manipulate a save file.  We can generate a sample game save by playing the game in tournament mode and then clicking on the 'Save Game' button in the app menu.  This generates a .hhz file which contains a base-64 encoded string (as expected from the function above) similar to the following:
 
