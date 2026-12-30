@@ -1,17 +1,20 @@
 # OBJECTIVE 6 - SARIF #
-Difficulty: ❄️
-
+| | |
+|---|---|
+| **Difficulty** | ❄️ |
+| **Category** | Secure code review (SARIF) |
+| **Tools** | Browser, text editor |
+| **Weakness (CWE)** | CWE-89, CWE-798 (hard-coded secret), insecure logging — remediated |
 [Direct Link](https://sarif.2026.holidayhackchallenge.com)
+
 
 ## OBJECTIVE : ##
 >Help Wunorse Openslae on the Castle Approach clean up the gift registry's security scan: every finding properly fixed, not just hidden.  
 
-## HINTS: ##
+## HINT: ##
 <details>
-  <summary>Hints provided for Objective 6</summary>
->-	A SARIF finding doesn't just name a problem. It points at a file, a line, and a rule. Start where it points.
-
-
+  <summary>Hint provided for Objective 6</summary>
+  > A SARIF finding doesn't just name a problem. It points at a file, a line, and a rule. Start where it points.
 
 </details>
 
