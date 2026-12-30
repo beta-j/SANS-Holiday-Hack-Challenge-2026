@@ -12,9 +12,10 @@
 ## OBJECTIVE : ##
 >Help Fitzy Shortstack in the Grand Gallery get a snack out of 5n4ck3y, a vending machine with opinions. Someone dropped a vend ticket nearby. That's a start.
 
-## HINTS: ##
+## HINT: ##
 <details>
-  <summary>Hints provided for Objective 11</summary>
+  <summary>Hint provided for Objective 11</summary>
+  
 >-	The panel responds to what you enter, just not in words. Watch its lights closely, and think about older ways of sending a message with only on and off.
 </details>
 
