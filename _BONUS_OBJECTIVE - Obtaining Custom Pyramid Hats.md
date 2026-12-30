@@ -3,7 +3,6 @@
 |---|---|
 | **Difficulty** | — _(unlisted easter egg)_ |
 | **Category** | Web — hidden functionality |
-| **Flag / Answer** | `polkadot`, `candycane`, `disco` |
 | **Tools** | Browser dev-tools, Claude (Opus 5.6) |
 | **Weakness (CWE)** | [CWE-602 — Client-Side Enforcement of Server-Side Security](https://cwe.mitre.org/data/definitions/602.html) |
 
@@ -39,7 +38,7 @@ So there are definitely hidden hats - we just need their names.
 
 #### Finding the names in styles.css ####
 
-I first tried guessing with a short list of 16 festive names such as `ice`, `diamond` and `rainbow`, but the server rejected every one of them with `{"error":"invalid color","ok":false}`.
+I first tried guessing with a short list festive names such as `ice`, `diamond` and `rainbow`, but the server rejected every one of them with `{"error":"invalid color","ok":false}`.
 
 The page also needs to know how to draw each hat, so I listed all of the hat styles in the stylesheet by running this in the DevTools console:
 
@@ -61,7 +60,9 @@ A comment in the same file describes them as **"Back-room stock"** that Wombley 
 All that's left is to send the same POST request with one of the hidden names. This can be done from the DevTools console while on the hat stand page:
 
 ```javascript
-const rid = new URLSearchParams(location.search).get('rid');
+const params = new URLSearchParams(location.search);
+const rid = params.get('rid') || params.get('id');
+console.log('ticket found:', !!rid);
 const r = await fetch('/api/hat', {
   method: 'POST',
   headers: {'Content-Type': 'application/json'},
@@ -71,6 +72,12 @@ console.log(await r.text());
 ```
 
 Replace `disco` with `polkadot` or `candycane` to get the other two. The server accepted all three names, and the hats can now be worn in the game! 🎩
+
+<img width="1437" height="748" alt="image" src="https://github.com/user-attachments/assets/5a385d90-7671-4914-a15d-365d34a07587" />
+<img width="353" height="127" alt="image" src="https://github.com/user-attachments/assets/42bd6190-1f0f-4d02-a57c-70de055bf50d" /><img width="361" height="122" alt="image" src="https://github.com/user-attachments/assets/b8033216-dfd0-4743-9c34-72ccbe070cb7" /><img width="360" height="130" alt="image" src="https://github.com/user-attachments/assets/89c6ff53-53ad-419b-a474-6fa1031afcca" />
+
+
+
 
 #### Lessons Learned ####
 
