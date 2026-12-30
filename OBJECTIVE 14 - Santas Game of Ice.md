@@ -43,6 +43,7 @@
 </details>
 
 #  
+## Attack chain at a glance
 
 ```mermaid
 flowchart TD
