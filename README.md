@@ -40,7 +40,7 @@ security assessment in the report linked below.
 | 14 | [Santa's Game of Ice](OBJECTIVE%2014%20-%20Santas%20Game%20of%20Ice.md) | ❄️❄️❄️ | Web — authorisation (BOLA) | ✅ |
 | 15 | [Holiday Hack Z: Freezer Dream Tournament](OBJECTIVE%2015%20-%20Holiday%20Hack%20Z%20-%20Freezer%20Dream%20Tournament.md) | ❄️❄️❄️ | Game hacking — RE | ✅ |
 | 16 | [Holiday Portal](OBJECTIVE%2016%20-%20Holiday%20Portal.md) | ❄️❄️❄️❄️ | Game hacking — memory | ✅ |
-| 17 | [3D Printer](OBJECTIVE%2017%20-%203D%20Printer.md) | ❄️❄️❄️ | IoT — multi-stage | ✅ |
+| 17 | [3D Printer](OBJECTIVE%2017%20-%203D%20Printer.md) | ❄️❄️❄️❄️ | IoT — multi-stage | ✅ |
 | 18 | [Kubernetes Introduction](OBJECTIVE%2018%20-%20Kubernetes%20Introduction.md) | ❄️❄️❄️ | Cloud — container | ✅ |
 | 19 | [Prishing](OBJECTIVE%2019%20-%20Prishing.md) | ❄️❄️❄️ | Red team — phishing | ✅ |
 | 20 | [FrostLink Router](OBJECTIVE%2020%20-%20Frostlink%20Router.md) | ❄️❄️❄️❄️ | Hardware — firmware RE | ✅ |
