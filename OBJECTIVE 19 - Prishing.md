@@ -1,6 +1,10 @@
 # OBJECTIVE 19 - Prishing #
-Difficulty: ❄️❄️❄️
-
+| | |
+|---|---|
+| **Difficulty** | ❄️❄️❄️ |
+| **Category** | Red team — phishing / printers |
+| **Tools** | SSH, `nmap`, `curl`, `qrencode` |
+| **Weakness (CWE)** | [CWE-1392 — Default Credentials](https://cwe.mitre.org/data/definitions/1392.html) + device-code phishing · report finding [**NP-19**](PENTEST-REPORT.md#np-19) |
 
 
 ## OBJECTIVE : ##
@@ -18,6 +22,18 @@ Difficulty: ❄️❄️❄️
 
 </details>
 
+#
+## Attack chain at a glance
+```mermaid
+flowchart TD
+    A[SSH to attack node] --> B[Pivot to internal host via key]
+    B --> C["nmap SYN scan /24 → HP MFPs"]
+    C --> D["Printer admin/admin → job log<br/>names jfrostington (FrostLink Eng)"]
+    D --> E[Build device-code QR 'prize certificate']
+    E --> F[Print to the MFP → victim scans & authorizes]
+    F --> G[Capture access token → Graph Explorer]
+    G --> H[Read mailbox msg-009 → flag]
+```
 #
 
 ## PROCEDURE ##
@@ -111,7 +127,11 @@ From the badge's **Services** and **Bookmarks** pages, the engagement provides a
 - **ntfy-alerts** `:8082/printer-phish` — a live feed of scans, clicks, authorizations and token captures.
 - **Snowsoft** (Frost Tower's identity provider, the fictional stand-in for a cloud login tenant): device sign-in `:8081/devicelogin`, Graph API `:8081/v1.0/` (API = Application Programming Interface), and **Graph Explorer** `:8083/explorer` — a browser tool where you paste a token to read that user's mail, files and contacts.
  
-**How device-code phishing works:** normally a device with no keyboard (a TV app, a printer) shows you a short code and asks you to type it at a trusted login page to authorize it. The attack abuses that flow: the attacker starts the login, and tricks the victim into authorizing it. When the victim approves, the attacker receives a valid access **token** — no password or MFA secret ever changes hands. Here, the landing page orchestrates everything for us; we just have to deliver the QR code and collect the token.
+<details>
+<summary> How Device-Code Phishing Works </summary>
+  
+> Normally a device with no keyboard (a TV app, a printer) shows you a short code and asks you to type it at a trusted login page to authorize it. The attack abuses that flow: the attacker starts the login, and tricks the victim into authorizing it. When the victim approves, the attacker receives a valid access **token** — no password or MFA secret ever changes hands. Here, the landing page orchestrates everything for us; we just have to deliver the QR code and collect the token.
+</details>
  
 Back on the compromised host, we create a QR code pointing at the landing page's claim URL (Uniform Resource Locator) for our target, then wrap it in the provided "prize" lure:
  
