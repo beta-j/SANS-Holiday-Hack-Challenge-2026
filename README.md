@@ -55,8 +55,8 @@ security assessment in the report linked below.
 
 ## 🗂️ Reports & method
 
-- **[PENTEST-REPORT.md](PENTEST-REPORT.md)** — executive summary, 14 findings (CVSS / CWE / ATT&CK), a Cold Trail incident analysis, and an ATT&CK coverage layer.
-- **[AI-ORCHESTRATION.md](AI-ORCHESTRATION.md)** — how AI was used and, more importantly, how its output was validated.
+- **[PENTEST-REPORT.md](PENTEST-REPORT.md)** — executive summary, 14 findings (CVSS / CWE / ATT&CK)
+- **[AI-ORCHESTRATION.md](AI-ORCHESTRATION.md)** — how AI was used and, how its output was validated.
 
 ## ⚙️ Tools used across the challenge
 
