@@ -1,6 +1,10 @@
 # OBJECTIVE 14 - Santa's Game of Ice #
-Difficulty: ❄️❄️❄️
-
+| | |
+|---|---|
+| **Difficulty** | ❄️❄️❄️ |
+| **Category** | Web — broken object-level authorisation |
+| **Tools** | Browser dev-tools, Claude (Opus — _verify version_) |
+| **Weakness (CWE)** | [CWE-639 — BOLA](https://cwe.mitre.org/data/definitions/639.html) · report finding [**NP-14**](PENTEST-REPORT.md#np-14) |
 [Direct Link](https://santas-ice.2026.holidayhackchallenge.com/)
 
 ## OBJECTIVE : ##
@@ -39,6 +43,16 @@ Difficulty: ❄️❄️❄️
 </details>
 
 #  
+
+```mermaid
+flowchart TD
+    A[Complete two attempts:<br/>Gold + Silver] --> B["POST /qualify on Gold<br/>→ signed grade proof"]
+    B --> C{Proof carries grade<br/>but NOT attempt ID}
+    C --> D["POST /official-record on Silver<br/>with the Gold proof"]
+    D --> E[Server pins target to URL<br/>→ Gold written onto Silver]
+```
+
+#
 
 ## PROCEDURE : ##
 
@@ -152,7 +166,7 @@ Difficulty: ❄️❄️❄️
 >The comparison between an attempt’s Activity and the corresponding claim in Official Records. It shows whether the Workshop’s official record agrees with what that attempt actually earned.
 </details>
 
-This objective has two layers. The Ice Field is literally Conway's Game of Life which is solvable, but a red herring for the real objective. The actual challenge is a web/API authorization flaw: the signed "grade proof" the server issues on completion attests what grade but not which attempt earned it. A genuine Gold proof can therefore be stapled onto a different attempt that only earned Silver, producing an Official Record that contradicts the server's own activity history.  Rather than spending hours researching Conway's game of life or randomly trying solutions, I leaned very heavily on OpenAI Claude (Opus 4.8) to come up with the solutions.  I shared the starting grids from the `overview` network request in dev tools and it was able to guide me through the training round and obtaining silver and gold medals.
+This objective has two layers. The Ice Field is literally Conway's Game of Life which is solvable, but a red herring for the real objective. The actual challenge is a web/API authorization flaw: the signed "grade proof" the server issues on completion attests what grade but not which attempt earned it. A genuine Gold proof can therefore be stapled onto a different attempt that only earned Silver, producing an Official Record that contradicts the server's own activity history.  Rather than spending hours researching Conway's game of life or randomly trying solutions, I leaned very heavily on Anthropic Claude (Opus 4.8) to come up with the solutions.  I shared the starting grids from the `overview` network request in dev tools and it was able to guide me through the training round and obtaining silver and gold medals.
 
 For each of the listed solutions the field that the user can manipulate is a 5x5 field with x ranging from 3 to 7 and y ranging from 4 to 8.  So the cell int eh top left corner is addressed by `(3,4)` and the one in the bottom right corner is `(7,8)`.
 
