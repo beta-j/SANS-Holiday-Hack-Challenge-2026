@@ -1,10 +1,15 @@
 # OBJECTIVE 16 - Holiday Portal #
-Difficulty: ❄️❄️❄️❄️
+| | |
+|---|---|
+| **Difficulty** | ❄️❄️❄️❄️ |
+| **Category** | Game hacking — WebAssembly memory |
+| **Tools** | `gdsdecomp`, browser dev-tools (WASM memory) |
+| **Weakness (CWE)** | [CWE-602 — Client-Side Enforcement](https://cwe.mitre.org/data/definitions/602.html) · report finding [**NP-16**](PENTEST-REPORT.md#np-16) |
+[Direct Link](https://portal.2026.holidayhackchallenge.com/)
 
 ## OBJECTIVE : ##
 >Alabaster Snowball in the Passageway needs the rogue AI in the portal chambers put in its place. Clear the final chamber, with a friend or alone, to complete the expedition.
 
-[Direct Link](https://portal.2026.holidayhackchallenge.com/)
 #
 
 ## HINTS: ##
@@ -28,6 +33,17 @@ Difficulty: ❄️❄️❄️❄️
 </details>
 
 #  
+
+```mermaid
+flowchart TD
+    A[Decompile index.pck] --> B["Console caps ghost at 0.35<br/>controller acts on >0.72 each frame"]
+    B --> C[Hook WebAssembly.instantiate<br/>→ capture memory]
+    C --> D["Mark value via 'ghost 0.3337'<br/>find it in Float64 memory"]
+    D --> E["Write >0.72 → fly/noclip ON"]
+    E --> F[Fly to exit, g0 to land, walk through arch]
+```
+
+#
 
 ## PROCEDURE : ##
 
@@ -98,14 +114,14 @@ Game memory is one huge block of bytes. Godot stores decimal numbers as doubles 
 Every level can now be completed by following this set of setps:
 1. Start the level and bring up the maintenance console by hitting the back-tick key. Type in `ghost 0.3337`.
 2. Press the back-tick key again to close the maintenance console and switch to Dev Tools.
-3. Enter `g(0.9)` in the Dev Tools console prompt and the consoel should show `[Player] Fly mode ON (noclip)`.
+3. Enter `g(0.9)` in the Dev Tools console prompt and the console should show `[Player] Fly mode ON (noclip)`.
 4. Find your way to the exit arch (you can now fly, go through walls and are invulnerable to sentry turrets). Use **WASD** for the direction, **SPACE** to go up and **Ctrl** to go down.
 5. When you find the exit arch, position your player so that you are hovering just above the ground in front of it and exit fly mode by typing `g(0)` in the console.  You can now walk through the arch to complete the level.
 
 In one of the levels you will encounter a turret aimed at the exit  which will shoot you the moment you exit fly mode.  The easiest way to deal with this is to fly up to the top right corner of the room (when looking at the turret from above/behind it), grab the frost cube hidden up there and drop it onto the turret to disable it.
 
 
-This challenge demonstrates the importance of enforcing limits where the value is used - not just where it's typed!   In our case, the console checked the input but the code that acted on the value didn't.  As a general rule, assume that anythign on the c;ient side can be changed - this includes game memory and WebAssembly.  Ideally the server should check that the player's movement is physically possible - not just where the player ends up.
+This challenge demonstrates the importance of enforcing limits where the value is used - not just where it's typed!   In our case, the console checked the input but the code that acted on the value didn't.  As a general rule, assume that anything on the client side can be changed - this includes game memory and WebAssembly.  Ideally the server should check that the player's movement is physically possible - not just where the player ends up.
 This challenge also shows how left-over developer features can help attackers.  The game console, inline documentation in the code and the 'Server URL (dev)' box all significantly helped contribute to solving this challenge.
 
 
