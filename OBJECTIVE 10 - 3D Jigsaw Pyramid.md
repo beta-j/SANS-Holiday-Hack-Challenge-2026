@@ -1,16 +1,21 @@
 # OBJECTIVE 10 - 3D Jigsaw Pyramid #
-Difficulty: ❄️❄️
+| | |
+|---|---|
+| **Difficulty** | ❄️❄️ |
+| **Category** | Web — game-logic / anti-cheat |
+| **Tools** | Browser dev-tools |
+| **Weakness (CWE)** | [CWE-807 — Reliance on Untrusted Inputs](https://cwe.mitre.org/data/definitions/807.html) · report finding [**NP-10**](PENTEST-REPORT.md#np-10) |
+[Direct Link](https://jigsaw.2026.holidayhackchallenge.com/)
 
-[Direct Link](https://https://jigsaw.2026.holidayhackchallenge.com)
 
 ## OBJECTIVE : ##
 >Eve Snowshoes in the Subterranean Chamber is building the pyramid's scale model, all nine layers of it. The last layer's timer isn't fair. Help finish it anyway.
 
 
 #
-## HINTS: ##
+## HINT: ##
 <details>
-  <summary>Hints provided for Objective 10</summary>
+  <summary>Hint provided for Objective 10</summary>
   
 >-	If a timer looks impossible, it probably is, by design. Look at what happens after a level ends rather than trying to beat the countdown.
 
@@ -56,9 +61,9 @@ At this point I used Chrome's Dev Tools to set a breakpoint in `game.js` where `
 Maybe I could have spent some time intercepting the HTTP POSTS and trying different values of `elapsedMs` in the payload.  But given two ways of solving something - I always opt for the simpler one! 😁
 
 
-The base of the pyramid also has a really weird property - if you tilt the whole thign up and look underneath the pyramid, you can see **underneath.jpg** - creepy lookign fellow!
+The base of the pyramid also has a really weird property - if you tilt the whole thing up and look underneath the pyramid, you can see **underneath.jpg** - creepy lookign fellow!
 
-![Uploading image.png…]()
+<img width="882" height="820" alt="image" src="https://github.com/user-attachments/assets/bdcf2a68-f8a9-4671-b857-c13ed783d736" />
 
 
  #
