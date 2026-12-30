@@ -1,22 +1,15 @@
 # Ending Epilogue & Thanks #
 
-Having succesfully deactivated the ransomware and decrypted the Naughty/Nice list, we have once again saved the holidays and Santa greets u in his castle with his thanks.
+Having succesfully deactivated the pyramid launch, Santa greets u in his castle with his thanks.
 
-![image](https://github.com/user-attachments/assets/9d9235b4-0dfd-4557-9315-b8b8f1e757ab)
 
-This was another amazing learning experience for me and I came extremely close to throwing in the towel at [Objective 15](OBJECTIVE%2015%20-%20Decrypt%20the%20Naughty-Nice%20List.md).  Luckily the awesome Discord community that has sprung up around this challenge kept me going and they have my most sincere thanks for that.
 
-This was my seventh Holiday Hack Challenge and the fifth time I successfully completed all of the objectives.
-Massive Thanks to all the team at [CounterHack](https://www.counterhack.com/) and [SANS](https://www.sans.org/) for providing such amazing learning opportunities and for being part of my Christmas holidays every year!
+This was my ninth Holiday Hack Challenge and the sixth time I successfully completed all of the objectives.  **But this year felt different**...  rather than spending hours on Google reading through tutorials and forum posts, this year most of my time was spent in the company of AI chatbots and agents.  Rather than focussing on the what sequence of steps I should take to complete a challenge, or what I could try next or where to find the proper syntax for the commands I want to use - I found myself thinking more about ways in which I can give more relevant information to the AI agents and steer them in the right direction.  Sadly I also spent almost no time at all on Discord this year and the usual sanity checks where provided by AI this year.
 
-Very special thanks to the following people on Discord who gave up some of their precious time just to keep me sane, encourage me or nudge me in the right direction whenever needed:
+It's interesting to see what a massive impact AI is having on the way we do things.  It most certainly ahs enhanced my capabilities and has saved me a lot of time and effort that usually goes into trial & error tasks and documentation, however it has also left me feeling like the thrill of a successful exploited has been dulled, because deep-down it feels like it was the AI agent that successfully solved the objective and not me.  
 
--	elakamarcus
--	hideouspenguin
--	joergen
--	legacyboy_
--	mciantar
--	pahtzo
+As always - **Massive Thanks** to all the team at [CounterHack](https://www.counterhack.com/) and [SANS](https://www.sans.org/) for providing such amazing learning opportunities and for being part of my Christmas holidays every year!  
+
 
 
 
