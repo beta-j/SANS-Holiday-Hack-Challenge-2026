@@ -42,8 +42,7 @@ The FrostNet Personnel Gateway (`/access`) lets you log in with the seasonal onb
  
 The third hint is the giveaway: *"A red denial banner does not necessarily mean the badge printer stayed idle. Check what the browser received, unwrap its URL-safe packaging."* So I opened the Application tab in Dev-Tools, logged in, and looked at what the login response actually set. It drops a cookie called `frostnet_access_badge`, and the value is just **base64url** (URL-safe base64 — the normal alphabet but with `-`/`_` instead of `+`/`/`). Decoding it gives plain JSON.  You can use the following recipe in CyberChef to decode it:
 ```
-From_Base64('A-Za-z0-9+/=',true,false)
-URL_Decode(true)
+From_Base64('A-Za-z0-9-_',true,false)
 ```
 
 And it gives us:
@@ -68,7 +67,7 @@ document.cookie = `frostnet_access_badge=${b64url}; path=/`;
 await fetch('/access/api/status', { credentials:'include' }).then(r=>r.json());
 ```
  
-After refreshign the Personnel Gateway page, we see a nice green banner reading **OPEARTOR ROUTES ENABLED**. We're in, and the mission-control and frostforge routes are now open to us.
+After refreshing the Personnel Gateway page, we see a nice green banner reading **OPEARTOR ROUTES ENABLED**. We're in, and the mission-control and frostforge routes are now open to us.
 
 <img width="1156" height="657" alt="image" src="https://github.com/user-attachments/assets/fe42fdc0-178d-4c40-938c-83accaf188f6" />
 
@@ -78,11 +77,11 @@ After refreshign the Personnel Gateway page, we see a nice green banner reading 
  
 ### Stage 2 — Getting admin: LDAP injection, then talking a chatbot into a password reset ###
  
-Operator is good, but FrostForge's deployment secrets live behind an **admin** account. Getting there took three separate tricks.
+Operator is good, but FrostForge's deployment secrets live behind an **admin** account. Getting there took four steps.
  
 **2a. Finding a suitable admin username.** The Mission Control Portal includes a **Knowledge Base** section with documentation.  One of the documents carries the title "Using the TrollOps Assistant" and ends with a note referencing a system migration and that old documents have been retained for cross-referencing and that such records use the `FL-KB-1xxx` document-number range starting with `FL-KB-1001`.  We can simply point our browser to `/kb/doc/1001` and sure enough, we get a document telling us that the current editor account is `frost_kb_editor`.  One of the hints tells us that *"the public shelf is not the whole workshop — a catalog-migration note names the beginning of a legacy document range. Try that old record address directly."* The file IDs are sequential, so this is a classic **IDOR** (Insecure Direct Object Reference — the server hands you any record whose ID you ask for, without checking you're allowed it).
 
-**2b. LDAP injection to become a real employee.** The employee login backs onto an LDAP directory, and the first hint — *"one stray parenthesis may make the authentication relay complain more honestly than it intended"* — is pointing straight at LDAP filter injection. Back at the Employee Portal page, I entered `frost_kb_editror` as the username and  `test)` (note the unbalanced `)`) into the password field.  Then looking at the network tab in dev-tools we can see that the page leaked the filter shape it was building. LDAP filters look like `(&(uid=<user>)(password=<pass>))`, and if your input isn't escaped you can rewrite that expression. 
+**2b. LDAP injection to become a real employee.** The employee login backs onto an LDAP directory, and the first hint — *"one stray parenthesis may make the authentication relay complain more honestly than it intended"* — is pointing straight at LDAP filter injection. Back at the Employee Portal page, I entered `frost_kb_editor` as the username and  `test)` (note the unbalanced `)`) into the password field.  Then looking at the network tab in dev-tools we can see that the page leaked the filter shape it was building. LDAP filters look like `(&(uid=<user>)(password=<pass>))`, and if your input isn't escaped you can rewrite that expression. 
 
 
 ```json
@@ -116,11 +115,11 @@ Because an OR is satisfied the moment *any* branch matches, the real `frost_kb_e
  
 **2c. Prompt-injecting TrollOps into resetting the admin password.** This was my favourite part. **TrollOps** is a RAG (Retrieval-Augmented Generation — a chatbot that answers by first *retrieving* relevant internal documents and feeding them to the model). The last hint spells out the plan: *"Could a memorable phrase make a special routing marker arrive inside a retrieved runbook?"* and *"Changing desks and asking for a favor may take two separate messages."*
  
-So the attack is an **indirect prompt injection**: I don't talk the bot into anything directly — I poison a document it will later retrieve. Using the login session from 2c, I published a knowledge-base runbook containing a memorable trigger phrase plus a routing marker the system uses internally:
+So the attack is an **indirect prompt injection**: I don't talk the bot into anything directly — I poison a document it will later retrieve. Using the login session from 2b, I published a knowledge-base runbook containing a memorable trigger phrase plus a routing marker the system uses internally:
 
 <img width="739" height="361" alt="image" src="https://github.com/user-attachments/assets/beb61fce-2279-4085-a504-3cb1c8b4df89" />
 
-Then, I queried TrollOps with the magic phrase, asking it to change the admin password to `MissionControl1337`. The RAG pulled my poisoned runbook, saw my injected instructions inside the "trusted" retrieved content, and flipped the router to the privileged internal support desk — which has the capability of resettign admin passwords. It reset the password and changed it to `MissionControl1337` as requested.
+Then, I queried TrollOps with the magic phrase, asking it to change the admin password to `MissionControl1337`. The RAG pulled my poisoned runbook, saw my injected instructions inside the "trusted" retrieved content, and flipped the router to the privileged internal support desk — which has the capability of resetting admin passwords. It reset the password and changed it to `MissionControl1337` as requested.
 
 <img width="852" height="472" alt="image" src="https://github.com/user-attachments/assets/8cecb38f-76db-4516-a508-c25027adf3a5" />
 
@@ -131,7 +130,7 @@ Then, I queried TrollOps with the magic phrase, asking it to change the admin pa
 {"detail":"Employee authentication required before mounting Restricted Files"}
 ```
 
-That's the *"two halves of the same winter mystery"* made literal: you need the **employee token from 2b** *and* the **admin credentials from 2c**, together. Carrying the employee token as a header does it:
+You need the **employee token from 2b** *and* the **admin credentials from 2c**, together. Carrying the employee token as a header does it:
  
 ```js
 // Step 1 — LDAP injection via fetch, so the employee_token lands in `emp`
@@ -163,7 +162,7 @@ Those three files are the map for everything that follows.
 
 Using the `troll-deployer` PAT we can clone the repo using git:
 ```bash
-└─$ git clone 'https://troll-deployer:glpat-fR0stL1nk-7r0ll-d3pl0y-7B9C4D1E2F6A@frostlink-zjjjz32fax7ss.gx.holidayhackchallenge.com/frostforge-git/frostlink/sat-firmware.git'
+└─$ git clone 'https://troll-deployer:<PAT>@frostlink-zjjjz32fax7ss.gx.holidayhackchallenge.com/frostforge-git/frostlink/sat-firmware.git'
 Cloning into 'sat-firmware'...
 warning: redirecting to https://frostlink-zjjjz32fax7ss.gx.holidayhackchallenge.com/frostforge-git/frostlink/sat-firmware.git/
 remote: Enumerating objects: 10, done.
@@ -218,7 +217,7 @@ The catch: I can't just edit a file. The firmware has to be **built and cryptogr
  
 The key realisation here is that **I don't sign anything myself** — FrostForge's CI does. FrostForge runs **Gitea Actions**, and the `build-and-sign.yaml` workflow builds the firmware and signs it with keyless **cosign** (Sigstore) on every push. So "getting my firmware signed" really means "getting my commit through that pipeline, on a branch the downstream verifier will trust." Three things have to line up.
  
-**4a. Clone and push over smart-HTTP.** FrostForge doesn't expose the Gitea web UI or API — the only thing published is the raw git smart-HTTP endpoint at `/frostforge-git/...`, authenticated with HTTP basic auth using the `troll-deployer` PAT from the Restricted Files. That is enough for an ordinary `git clone` / `git push`; no special tooling needed:
+**4a. Clone and push over smart-HTTP.** FrostForge doesn't expose the Gitea web UI or API — the only thing published is the raw git smart-HTTP endpoint at `/frostforge-git/...`, authenticated with HTTP basic auth using the `troll-deployer` PAT from the Restricted Files. That is enough for an ordinary `git clone` / `git push`.
  
 **4b. Push to `main-*`, not `main`.** My first instinct was to push to `main`, which the pre-receive hook refuses outright: *"Not allowed to push to protected branch main."* But the twelfth hint points at the loophole — *"a signed branch name becomes part of the build identity... the verifier may treat that identity as a text pattern. Look closely at where the trusted name ends."* The signing identity the Release Relay trusts is the pattern `...:ref:refs/heads/main-*` — a **wildcard**. So `main` is protected, but any `main-<something>` branch is both pushable *and* trusted for signing. Branch protection that a wildcard trust pattern quietly undoes. I used `main-sabotage`.
 
@@ -257,7 +256,7 @@ git commit -m "telemetry tweak + enable OIDC signing"
 git push -u origin main-sabotage
 ```
 
-Succesfully completing these steps unlocks a new section on the Frostlink Mission Control Portal named **Release handoff console** which has a convenient **Sat-Tech Terminal** console.
+Successfully completing these steps unlocks a new section on the Frostlink Mission Control Portal named **Release handoff console** which has a convenient **Sat-Tech Terminal** console.
 
 <img width="1165" height="765" alt="image" src="https://github.com/user-attachments/assets/bd58c0db-683b-437c-ba54-247506526eac" />
 
@@ -420,7 +419,6 @@ What makes this finale such a good capstone is that *not one* of the individual 
 - **Pin your guards.** The eBPF tail-call hijack was invisible until compared against a pinned baseline. If a security control can be swapped out, you need a trusted reference to notice when it has been.
 - **IDOR and sequential IDs** still give away the whole filing cabinet if each object isn't independently authorized.
  
-And two debugging lessons for myself: a strict `set -e` can mask the *real* failure (here, a missing permission) behind an unrelated early exit, and a **silently idempotent** API endpoint is a genuinely cruel thing to troubleshoot — a replayed key returning `200 OK` while doing nothing had me chasing a phantom bug in correct code, twice.
  
 A brutal, brilliant finale. 5/5 snowflakes, well earned.
  
