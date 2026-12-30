@@ -1,12 +1,6 @@
-# AI Orchestration — How This Challenge Was Solved With AI
+# AI Orchestration — How This Year's Challenge Was Solved With AI
 
 ### SANS Holiday Hack Challenge 2026 — methodology, tooling, validation & human–AI collaboration
-
-> [!NOTE]
-> **Please verify the model attributions below.** I've pre-filled the per-objective table
-> from what each write-up states and from which objectives were drafted with Claude; correct
-> any model names (e.g. the ChatGPT-vs-Claude and Opus-version details) and add or remove
-> rows where my recollection is wrong. Everything else is written in my own voice for me to edit.
 
 ---
 
@@ -35,7 +29,7 @@ This was an **authorised** engagement (the Holiday Hack Challenge rules explicit
 | I did (human) | The AI did |
 |---|---|
 | All live interaction: browsers, dev-tools consoles, SSH, flashing firmware, playing the games | Wrote self-contained scripts (bots, encoders, solvers, firmware builders) |
-| The physical hardware mini-games (SOIC-8 clip orientation, voltage) | Interpreted decompiled code, `strings` output and protocol formats |
+| The physical hardware mini-games | Interpreted decompiled code, `strings` output and protocol formats |
 | Strategy: which surface to attack, when a path was a dead end | Reasoned about offsets, checksums, and De Bruijn patterns |
 | Final judgement and all validation against primary sources | Drafted and structured the write-ups and this report |
 | Running every command and pasting raw output back for the next step | Turned that raw output into the next concrete step |
@@ -71,7 +65,7 @@ The honest record of what *didn't* work first time — and how I noticed:
 
 - **Ground the model in the real artifact.** I pasted the actual client JavaScript, the decompiled `.gd` scripts, the `strings`/hex output or the captured grids — not a description. The quality of the AI's help scaled directly with how much primary material I gave it.
 - **Ask for small, self-contained scripts** I could read and run myself, rather than large opaque tooling.
-- **Keep a human in the loop every step.** I ran each command and pasted the raw output back; the AI interpreted it and proposed the next single step. That tight loop caught errors early and kept me in control of the live target.
+- **Keep a human in the loop every step.** I ran each command and pasted the raw output back; the AI interpreted it and proposed the next single step. That tight loop caught errors early and kept me in control of the live target.  It also made it easier for me to draft the write-up and take screenshots as I progressed through each objective.
 - **Use AI for the tedious and the mechanical** (decoding HID keystrokes, reasoning about a `jmp esp` gadget offset, writing a backtracking CSP solver for the routing puzzle) and keep human judgement for strategy and anything touching the live system.
 
 ---
