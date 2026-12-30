@@ -220,7 +220,7 @@ So the sabotage is tiny: trim one byte off the tag on *every* frame, keeping the
 +    for (size_t index = 0; index < (size_t)prefix_length + copy_len; ++index) {
 ```
  
-[Modified mesh_boot.c is here](Assets/mesh_boot.c)
+[Modified `mesh_boot.c` is here](Assets/mesh_boot.c)
 
 One isolated bad frame gets tolerated — the watchdog shrugs off a single blip. It's the *persistent* stream of aborts, several close together, that trips the fail-open maintenance path (that's the fourth hint: *"several new aborts close together before the wall comes down"*). Four frames, four aborts, is enough.
  
