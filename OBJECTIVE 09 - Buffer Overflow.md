@@ -1,19 +1,25 @@
 # OBJECTIVE 9 - Buffer Overflow #
-Difficulty: ❄️❄️❄️
-
+| | |
+|---|---|
+| **Difficulty** | ❄️❄️❄️ |
+| **Category** | Binary exploitation (stack overflow) |
+| **Tools** | pwntools, GDB |
+| **Weakness (CWE)** | [CWE-121 — Stack Buffer Overflow](https://cwe.mitre.org/data/definitions/121.html) · report finding [**NP-09**](PENTEST-REPORT.md#np-09) |
 [Direct Link](https://buffer-overflow.2026.holidayhackchallenge.com/)
+
 
 ## OBJECTIVE : ##
 >Ginger Breddie in the Subterranean Chamber has the same program in a test harness, and it takes more input than it should. Finish Poinsettia's Reversing Introduction first, then ride the overflow.
 
 #
-## HINTS: ##
+## HINT: ##
 <details>
-  <summary>Hints provided for Objective 8</summary>
+  <summary>Hint provided for Objective 8</summary>
  
 >-	Answer the program's setup prompts the same way that unlocked Poinsettia's debug path. Then find exactly how many bytes reach the saved return address: a cyclic pattern turns the crash address into an exact offset.
 
 </details>
+
 #
 
 ## PROCEDURE : ##
