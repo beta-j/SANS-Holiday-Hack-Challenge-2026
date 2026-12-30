@@ -2,7 +2,7 @@
 
 ![Challenge](https://img.shields.io/badge/SANS-Holiday_Hack_2026-c8102e)
 ![Objectives](https://img.shields.io/badge/Objectives-21%2F21-2ea44f)
-![Bonus](https://img.shields.io/badge/Bonus-0%2F2-lightgrey)
+![Bonus](https://img.shields.io/badge/Bonus-1%2F3-lightgrey)
 ![Made with](https://img.shields.io/badge/Human%20%2B%20AI-orchestrated-5b2d8e)
 
 My write-ups for the [SANS Holiday Hack Challenge 2026](https://2026.holidayhackchallenge.com/).
@@ -47,6 +47,7 @@ security assessment in the report linked below.
 | 21 | [FrostLink Sabotage](OBJECTIVE%2021%20-%20Frostlink%20Sabotage.md) | ❄️❄️❄️❄️❄️ | Supply chain — finale | ✅ |
 | ★ | [Bonus — NemetwIISt](_BONUS%20OBJECTIVE%20-%20NemetwIISt.md) | — | Web | ⬜ |
 | ★ | [Bonus — NemetwIISt: Security Desk](_BONUS%20OBJECTIVE%20-%20NemetwIISt%20-%20Security%20Desk.md) | — | Web | ⬜ |
+| ★ | [Bonus — Obtaining Custom Pyramid Hats](_BONUS_OBJECTIVE%20-%20Obtaining%20Custom%20Pyramid%20Hats.md) | — | Web — hidden functionality | ✅ |
 
 📖 [Narrative](_Narrative.md) · 🏁 [Ending Epilogue & Thanks](_ENDING%20EPILOGUE%20%26%20THANKS%20.md)
 
