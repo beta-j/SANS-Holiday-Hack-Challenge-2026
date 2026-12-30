@@ -181,7 +181,7 @@ The script returns: `134517280` which wen converted to hex give us the address w
 ### Step 9: Craft a Final Exploit Payload ###
 >Now that you know the offset to EIP and have a useful gadget address, craft a final payload that overwrites EIP with the address of `jmp esp` and then places some shellcode on the stack after it. Use pwntools' `asm(shellcraft.sh())` to generate your shellcode. Remember to add `p.interactive()` at the end of your script when you run your final exploit. If it runs it should spawn a shell (you'll see a new prompt in the output).
 
->💡 **Hint:** Your payload should look like: `b'A' * 140 + p32(0x8049220) + asm(shellcraft.sh())`. Make sure to define `elf` as `ELF('/opt/target_binary')` at the top of your script, and add `p.interactive()` at the end. p.recevall(timeout=2) is not needed if you use p.interactive(), as it will give you an interactive shell session.
+>💡 **Hint:** Your payload should look like: `b'A' * 140 + p32(0x8049220) + asm(shellcraft.sh())`. Make sure to define `elf` as `ELF('/opt/target_binary')` at the top of your script, and add `p.interactive()` at the end. p.recvall(timeout=2) is not needed if you use p.interactive(), as it will give you an interactive shell session.
 
 
 Now it's time to put everything together to construct our payload in pwntools:
