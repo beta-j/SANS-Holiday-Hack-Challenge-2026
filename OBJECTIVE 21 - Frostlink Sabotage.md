@@ -1,6 +1,10 @@
 # OBJECTIVE 21 - FrostLink Sabotage
-
-Difficulty: ❄️❄️❄️❄️❄️
+| | |
+|---|---|
+| **Difficulty** | ❄️❄️❄️❄️❄️ |
+| **Category** | Supply chain — CI/CD → satellite control |
+| **Tools** | Browser (in-page JS), git over smart-HTTP, cosign/Fulcio/Rekor, eBPF |
+| **Weakness (CWE)** | [CWE-347](https://cwe.mitre.org/data/definitions/347.html) + chain · report finding [**NP-21**](PENTEST-REPORT.md#np-21) |
 
 ## OBJECTIVE
 > Angel Candysalt: Jack is about to launch the FrostLink constellation on Christmas Eve. Reach Mission Control and hold the emergency stop before the countdown finishes.
@@ -24,7 +28,17 @@ Difficulty: ❄️❄️❄️❄️❄️
 >- TrollOps chooses a desk according to what it retrieves, and the Employee Portal can publish corrections into that same index. Could a memorable phrase make a special routing marker arrive inside a retrieved runbook? Changing desks and asking for a favor may take two separate messages.
 </details>
 
----
+## Attack chain at a glance
+```mermaid
+flowchart TD
+    A[Forge unsigned operator badge] --> B[LDAP injection → employee token]
+    B --> C[RAG prompt injection → admin creds]
+    C --> D[IDOR → deployer Gitea PAT]
+    D --> E["Push signed malware on main-* branch<br/>(trusted by verifier)"]
+    E --> F[Fail-open watchdog → maintenance mode]
+    F --> G[Repair eBPF tail-call guard → arm]
+    G --> H[Solve routing puzzle → hold EMERGENCY STOP]
+```
 
 ## PROCEDURE
 
