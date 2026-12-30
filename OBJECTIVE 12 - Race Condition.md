@@ -1,16 +1,22 @@
 # OBJECTIVE 12 - Race Condition #
-Difficulty: ❄️❄️
-
+| | |
+|---|---|
+| **Difficulty** | ❄️❄️ |
+| **Category** | Linux — TOCTOU race |
+| **Tools** | Bash, `sha256sum` |
+| **Weakness (CWE)** | [CWE-367 — TOCTOU](https://cwe.mitre.org/data/definitions/367.html) · report finding [**NP-12**](PENTEST-REPORT.md#np-12) |
 [Direct Link](https://race.2026.holidayhackchallenge.com)
+
 
 ## OBJECTIVE : ##
 >Rose Mold in the King's Chamber found a decryptor that opens four files and refuses the fifth. Make it open the fifth, and enter the secret word inside in your badge.
 
 
 
-## HINTS: ##
+## HINT: ##
 <details>
-  <summary>Hints provided for Objective 5</summary>
+  <summary>Hint provided for Objective 12</summary>
+  
 >- Run the decryptor on one of the allowed files. While it's "Decrypting...", check what new files appear in the directory.
 </details>
 
