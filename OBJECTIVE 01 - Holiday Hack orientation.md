@@ -1,5 +1,10 @@
 # OBJECTIVE 1 - Holiday Hack Orientation #
-Difficulty:❄️
+| | |
+|---|---|
+| **Difficulty** | ❄️ |
+| **Category** | Onboarding |
+| **Answer** | Passed the human-check prompt |
+| **Tools** | Browser |
 
 ## OBJECTIVE : ##
 >Jingle Ringford has one tiny security check before your adventure begins: prove you're human on the terminal right next to Jingle. It's extremely advanced. Robots promised not to pass it.
