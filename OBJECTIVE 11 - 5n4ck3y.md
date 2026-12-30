@@ -1,7 +1,13 @@
 # OBJECTIVE 11 - 5n4ck3y #
-Difficulty: ❄️❄️
-
+| | |
+|---|---|
+| **Difficulty** | ❄️❄️ |
+| **Category** | Web — prototype pollution |
+| **Flag / Answer** | _(vending code from the Badge Vault)_ |
+| **Tools** | Browser dev-tools |
+| **Weakness (CWE)** | [CWE-1321 — Prototype Pollution](https://cwe.mitre.org/data/definitions/1321.html) · report finding [**NP-11**](PENTEST-REPORT.md#np-11) |
 [Direct Link](https://snackey.2026.holidayhackchallenge.com/)
+
 
 ## OBJECTIVE : ##
 >Help Fitzy Shortstack in the Grand Gallery get a snack out of 5n4ck3y, a vending machine with opinions. Someone dropped a vend ticket nearby. That's a start.
