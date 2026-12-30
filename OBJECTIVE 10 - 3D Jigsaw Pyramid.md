@@ -61,7 +61,7 @@ At this point I used Chrome's Dev Tools to set a breakpoint in `game.js` where `
 Maybe I could have spent some time intercepting the HTTP POSTS and trying different values of `elapsedMs` in the payload.  But given two ways of solving something - I always opt for the simpler one! 😁
 
 
-The base of the pyramid also has a really weird property - if you tilt the whole thing up and look underneath the pyramid, you can see **underneath.jpg** - creepy lookign fellow!
+The base of the pyramid also has a really weird property - if you tilt the whole thing up and look underneath the pyramid, you can see **underneath.jpg** - creepy looking fellow!
 
 <img width="882" height="820" alt="image" src="https://github.com/user-attachments/assets/bdcf2a68-f8a9-4671-b857-c13ed783d736" />
 
