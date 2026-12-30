@@ -32,6 +32,8 @@
 >
 >Santa is waiting at the castle to hear all about it.
 
-Home for Cocoa
-
-Somewhere out on the ice, the pyramid has stopped growing. Wombley would like it noted that he is still counting.
+## Home for Cocoa ##
+>
+>Somewhere out on the ice, the pyramid has stopped growing.
+>
+>Wombley would like it noted that he is still counting.
