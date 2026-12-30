@@ -6,7 +6,6 @@
 | **Flag / Answer** | _(flag recovered from the to-do lists)_ |
 | **Tools** | Browser |
 | **Weakness (CWE)** | [CWE-89 — SQL Injection](https://cwe.mitre.org/data/definitions/89.html) · report finding [**NP-02**](PENTEST-REPORT.md#np-02) |
-
 [Direct Link](https://sqli.2026.holidayhackchallenge.com/)
 
 ## OBJECTIVE : ##
