@@ -24,7 +24,7 @@ Back in the Login page, entering a `'` as a password returns an error saying `Da
 
 <img width="940" height="458" alt="image" src="https://github.com/user-attachments/assets/a4cb8a98-4412-43bc-90c4-8c2980f67573" />
 
-With these two error messages we can figure out the correct SQLi string we can use to make the search query always return true.  The second error shows that the first `'` in our password is not considered as part of the search query and is most likely closing off a previous `'`.  The first error also returns a closing elipse `)` which indicates that the password string is inside ellipses which we need to close.
+With these two error messages we can figure out the correct SQLi string we can use to make the search query always return true.  The second error shows that the first `'` in our password is not considered as part of the search query and is most likely closing off a previous `'`.  The first error also returns a closing parenthesis `)` which indicates that the password string is inside ellipses which we need to close.
 
 Armed with the above we can pass on the following SQLi string: `') OR 1=1 --`
 
@@ -40,7 +40,7 @@ SELECT * FROM users WHERE username = ('angel') AND password = ('') OR 1=1 --);
 
 This always returns TRUE and the system lets us in :)
 
-Retrieving the To-Do Lists for all users is pretty-much the same drill now, only this time around it's `'OR 1=1 --` (without the closing elipse).  This returns evereyone's to-do list entries - including an interesting one that contains a flag :)
+Retrieving the To-Do Lists for all users is pretty-much the same drill now, only this time around it's `'OR 1=1 --` (without the closing elipse).  This returns everyone's to-do list entries - including an interesting one that contains a flag :)
 
 <img width="947" height="852" alt="image" src="https://github.com/user-attachments/assets/2f302315-edee-422b-939a-deecf4f7095a" />
 
