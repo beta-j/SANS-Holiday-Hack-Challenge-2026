@@ -1,6 +1,10 @@
 # OBJECTIVE 2 - SQL Injection #
-Difficulty: ❄️
-
+| | |
+|---|---|
+| **Difficulty** | ❄️ |
+| **Category** | Web — SQL injection |
+| **Tools** | Browser |
+| **Weakness (CWE)** | [CWE-89 — SQL Injection](https://cwe.mitre.org/data/definitions/89.html) (report finding **NP-02**) |
 [Direct Link](https://sqli.2026.holidayhackchallenge.com/)
 
 ## OBJECTIVE : ##
