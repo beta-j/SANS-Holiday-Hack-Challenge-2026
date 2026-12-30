@@ -1,15 +1,18 @@
 # OBJECTIVE 8 -  Reversing Introduction #
-Difficulty: ❄️❄️
-
+| | |
+|---|---|
+| **Difficulty** | ❄️❄️ |
+| **Category** | Reverse engineering (Ghidra) |
+| **Tools** | Ghidra |
 [Direct Link](https://reversing.2026.holidayhackchallenge.com/)
 
 ## OBJECTIVE : ##
 >Poinsettia McMittens in the Grand Gallery is guarding a diagnostic program the dig crew pulled off a console. Find out what it's really checking, and what it's hiding.
 
 #
-## HINTS: ##
+## HINT: ##
 <details>
-  <summary>Hints provided for Objective 8</summary>
+  <summary>Hint provided for Objective 8</summary>
   
 >-	Start where the program reads your input, then follow what it does with it. A hidden path usually sits behind a small piece of math: work out what happens to your number and what the result is compared against.
 
@@ -30,7 +33,7 @@ The Strings tab shows us a lot of strings extracted from the binary.  One of the
 ### Step 2: Find the Entry Point ###
 >In the 'Decompilation' tab, select and load the 'main' function. This is the program's entry point. Look at the decompiled code and identify which function handles the user's menu choice. What is the name of the function called from main that processes the user input? (Enter just the function name without parentheses)
 
-Following the instructions, we can navigate to the 'Decompilation' tab and select `main` in the dropdown menu.  This loads the decompiled code for that function.  It's apparent that the `main` function displays a menu and waits for the user's input.  At the end of this function we see a linel `func_choice(local_14);` - this appears to be calling a function `func_choice` to get the user's input.
+Following the instructions, we can navigate to the 'Decompilation' tab and select `main` in the dropdown menu.  This loads the decompiled code for that function.  It's apparent that the `main` function displays a menu and waits for the user's input.  At the end of this function we see a line `func_choice(local_14);` - this appears to be calling a function `func_choice` to get the user's input.
 
 ### Step 3: Trace the Control Flow ###
 >Now decompile the 'func_choice' function. Notice it performs a mathematical operation on the input. What mathematical operation is used? Look for the helper function it calls and examine what operation is performed.
@@ -58,7 +61,7 @@ From this it's quite clear that if `iVar1 == 0` (i.e. if the user input is `42`)
 ### Step 6: Find the Vulnerable Function ###
 >Decompile the func_debug function and examine the menu options. One of the options leads to a 'Block Verification' feature. What function is called when option 2 is selected? (Enter just the function name without parentheses)
 
-Next we're looking at the decompiled pseudocode for `func_debug`.  It's very easy to sput the line that says `else if (local_10 == 2) { func_block_verification();}`.  SO the name of fucntion that is called when option 2 is selected is `func_block_verification`.
+Next we're looking at the decompiled pseudocode for `func_debug`.  It's very easy to spot the line that says `else if (local_10 == 2) { func_block_verification();}`.  SO the name of function that is called when option 2 is selected is `func_block_verification`.
 
 ### Step 7: Identify Buffer Sizes ###
 >Now decompile func_block_verification. This function declares two character buffers. What is the size of the BIGGEST buffer? Enter just the number.
