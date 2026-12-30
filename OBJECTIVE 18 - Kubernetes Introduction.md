@@ -1,5 +1,11 @@
 # OBJECTIVE 18 – Kubernetes Introduction #
-Difficulty: ❄️❄️❄️
+| | |
+|---|---|
+| **Difficulty** | ❄️❄️❄️ |
+| **Category** | Cloud — Kubernetes / containers |
+| **Tools** | Browser, `curl` |
+| **Weakness (CWE)** | [CWE-862 — Missing Authorization](https://cwe.mitre.org/data/definitions/862.html) + [CWE-78](https://cwe.mitre.org/data/definitions/78.html) · report finding [**NP-18**](PENTEST-REPORT.md#np-18) |
+[Direct Link](https://kubechall-hryddrddhe4sy.gx.holidayhackchallenge.com/)  <!-- instance-specific: use your own -->
 
 ## OBJECTIVE : ##
 > Morcel Nougat in Constellation Command found a door with a party behind it: a FrostLink satellite pinger. Find out who's invited, and enter the secret you uncover in your badge. The door opens after five completed challenges and a full chat with Morcel.
@@ -11,6 +17,17 @@ Difficulty: ❄️❄️❄️
 >- Once you're inside, look for the credentials the pod itself was given. Ask what that identity can do, and whether it can pretend to be someone with more access.
 >- The pinger passes your selection somewhere it probably shouldn't. Try making it run something other than a ping.
 </details>
+
+## Attack chain at a glance
+```mermaid
+flowchart TD
+    A["Ping tool: satellite=127.0.0.1 | id<br/>→ command injection in pod"] --> B[Read service-account token]
+    B --> C[List secrets → 403 Forbidden]
+    C --> D["SelfSubjectRulesReview<br/>→ may 'impersonate' secrets-viewer"]
+    D --> E["Re-request with Impersonate-User header<br/>→ read ctf-flag secret"]
+    E --> F[base64 decode → flag + admin password]
+```
+#
 
 ## PROCEDURE : ##
 
