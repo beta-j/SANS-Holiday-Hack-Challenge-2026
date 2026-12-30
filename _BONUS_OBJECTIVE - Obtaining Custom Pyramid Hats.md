@@ -58,10 +58,11 @@ A comment in the same file describes them as **"Back-room stock"** that Wombley 
 
 #### Asking for a hat by name ####
 
-All that's left is to send the same POST request with one of the hidden names. This can be done from the DevTools console while on the hat stand page:
+All that's left is to send the same POST request with one of the hidden names. This can be done from the DevTools console, but the hat stand must be opened from inside the game. That adds your session ticket to the page URL as either `rid` or `id`; without it the server responds with `{"error":"missing rid","ok":false}`.
 
 ```javascript
-const rid = new URLSearchParams(location.search).get('rid');
+const params = new URLSearchParams(location.search);
+const rid = params.get('rid') || params.get('id');
 const r = await fetch('/api/hat', {
   method: 'POST',
   headers: {'Content-Type': 'application/json'},
