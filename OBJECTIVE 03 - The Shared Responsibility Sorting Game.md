@@ -1,6 +1,9 @@
 # OBJECTIVE 3 -  The Shared Responsibility Sorting Game #
-Difficulty: ❄️
-
+| | |
+|---|---|
+| **Difficulty** | ❄️ |
+| **Category** | Cloud — shared-responsibility model |
+| **Tools** | Browser |
 [Direct Link](https://sorting.2026.holidayhackchallenge.com/)
 
 ## OBJECTIVE : ##
