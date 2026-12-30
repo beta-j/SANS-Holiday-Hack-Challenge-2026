@@ -1,10 +1,15 @@
 # OBJECTIVE 17 - 3D Printer #
-Difficulty: ❄️❄️❄️❄️
+| | |
+|---|---|
+| **Difficulty** | ❄️❄️❄️ |
+| **Category** | IoT / Web — multi-stage credential chain |
+| **Tools** | Browser, `strings`, Wireshark, G-code viewer |
+| **Weakness (CWE)** | [CWE-306 — Missing Authentication](https://cwe.mitre.org/data/definitions/306.html) (chain — see report finding [**NP-17**](PENTEST-REPORT.md#np-17)) |
+[Direct Link](https://printer.2026.holidayhackchallenge.com/)
 
 ## OBJECTIVE : ##
 >Help Piney Sappington in the Subterranean Chamber stop a print farm that won't stop printing. Its admin panel is locked behind two-factor, and the emergency stop is behind that.
 
-[Direct Link](https://printer.2026.holidayhackchallenge.com/)
 #
 
 ## HINTS: ##
@@ -19,14 +24,35 @@ Difficulty: ❄️❄️❄️❄️
 
 #  
 
+## Attack chain at a glance
+ 
+```mermaid
+flowchart TD
+    A[Public dashboard] --> B[Download firmware from Changelog]
+    B --> C["strings → hidden /api endpoints"]
+    C --> D["/api/devicelist → hidden 'Maintenance' device"]
+    D --> E["/static/Maintenance.mp4 camera feed → maintenance login"]
+    E --> F[Maintenance Center → download USB capture]
+    F --> G[Decode HID keystrokes → admin credentials]
+    F --> H[Reassemble G-code → read printed 2FA token 7694-3018]
+    G --> I[Admin login]
+    H --> I
+    I --> J[Pass 2FA → EMERGENCY STOP]
+```
+
+#
+
 ## PROCEDURE : ##
 
-For this challenge we are pointed towards a 'HomeForge' 3D-Printer management portal.  The home page has links to three other pages: **Changelog**, **Maintenance** and **Admin**.  The admin and maintenance portals are both password protected - so we'll put those aside for now.  The Home page includes link to 'live feeds' of the 3D-Printers going about their job - although they appear to all be static MP4 files on a loop.  The Home page also shows us that there are four printers named `Printer1`, `Printer2`, `Printer3` and `Printer4` running Firmware Version 1.2.4 and one printer named `MFA` that is on an older firmware version; 1.2.2 which also happens to be in a _Stalled_ status.  Interestingly, if you try to watch the 'live feed' for the `MFA` printer the dashboard throws an error citing _"Hidden for security reasons - Security policy SEC-448 prevents remote monitoring_.
+For this challenge we are pointed towards a 'HomeForge' 3D-Printer management portal.  The home page has links to three other pages: **Changelog**, **Maintenance** and **Admin**.  The admin and maintenance portals are both password protected - so we'll put those aside for now.  
+
+The Home page includes link to 'live feeds' of the 3D-Printers going about their job - although they appear to all be static MP4 files on a loop.  The Home page also shows us that there are four printers named `Printer1`, `Printer2`, `Printer3` and `Printer4` running Firmware Version 1.2.4 and one printer named `MFA` that is on an older firmware version; 1.2.2 which also happens to be in a _Stalled_ status.
+
+Interestingly, if you try to watch the 'live feed' for the `MFA` printer the dashboard throws an error citing _"Hidden for security reasons - Security policy SEC-448 prevents remote monitoring_.
 
 Looking at the **Changelog** page it lists three firmware versions, each with a download link, but the only link that works is the one for [firmware_arm.1.2.4.bin](Assets/firmware_arm.1.2.4.bin).  If we run `strings` on this firmware file two things stand out right away.  Somewhere near the top of the `strings` output there's a list of API endpoints:
 
-```
-┌──(kali㉿kali)-[~/Downloads]
+```bash
 └─$ strings firmware_arm.1.2.4.bin | grep api
 /api/devicelist
 /api/pause
@@ -38,7 +64,7 @@ Looking at the **Changelog** page it lists three firmware versions, each with a 
 
 and almost towards the very end of the list we can see some interesting IPs and a string that looks suspiciously like a password:
 
-```
+```bash
 glibc.rtld.optional_static_tls
 Printer-A
 192.168.1.10
@@ -51,7 +77,11 @@ CAk[S
 GCC: (Debian 14.2.0-19) 14.2.0
 ```
 
-The dashboard only ever uses `/api/status`, `/api/info` and `/api/feed`. The firmware reveals three control endpoints the UI never shows: `/api/abort`, `/api/pause`, `/api/print` and `/api/devicelist`. The API pattern is `/api/<endpoint>/<device>`.  Let's start by exploring the `/api/devicelist` API endpoint by pointing our browser towards `https://printer.2026.holidayhackchallenge.com/api/devicelist`.  The API returns the following JSON:
+The dashboard only ever uses `/api/status`, `/api/info` and `/api/feed`. 
+
+The firmware reveals three control endpoints the UI never shows: `/api/abort`, `/api/pause`, `/api/print` and `/api/devicelist`. 
+
+The API pattern is `/api/<endpoint>/<device>`.  Let's start by exploring the `/api/devicelist` API endpoint by pointing our browser towards `https://printer.2026.holidayhackchallenge.com/api/devicelist`.  The API returns the following JSON:
 
 ```json
 {
@@ -66,11 +96,16 @@ The dashboard only ever uses `/api/status`, `/api/info` and `/api/feed`. The fir
 }
 ```
 
-That's interesting - there appears to be a sixth device named `Maintenance` that is not exposed on the dashboard.  Since the functioning printers' live feeds are all accessible at `/static/<DeviceName>.mp4`, let's see if the same exists for the `Maintenance` device at `https://printer.2026.holidayhackchallenge.com/static/Maintenance.mp4`.  Bingo!  That points to a camera feed showing an elf holding a sticky-note with a username and password, presumably for the maintenance portal:
+That's interesting - there appears to be a sixth device named `Maintenance` that is not exposed on the dashboard.  Since the functioning printers' live feeds are all accessible at `/static/<DeviceName>.mp4`, let's see if the same exists for the `Maintenance` device at `https://printer.2026.holidayhackchallenge.com/static/Maintenance.mp4`.  
+
+Bingo!  That points to a camera feed showing an elf holding a sticky-note with a username and password, presumably for the maintenance portal:
 
 <img width="891" height="683" alt="image" src="https://github.com/user-attachments/assets/d041e3bc-cc01-4aa1-8b12-38b7f64f84ba" />
 
-Now if we log in to the maintenance portal with these newly-discovered credentials, we have access to Power ON/OFF the printers and to download a _USB Diagnostic Capture_ for each one.  Nevertheless, the only USB Diagnostic link that works is the one for the `MFA` printer - so that' most probably where we should look next.  Clicking the link downloads a [MFA.zip](Assets/MFA.zip) file which contains a `MFA.pcapng` capture file that we can open and explore using [WireShark](https://www.wireshark.org/).  This is where things start to get really interesting.
+
+Now if we log in to the maintenance portal with these newly-discovered credentials, we have access to Power ON/OFF the printers and to download a _USB Diagnostic Capture_ for each one.  Nevertheless, the only USB Diagnostic link that works is the one for the `MFA` printer - so that' most probably where we should look next.  
+
+Clicking the link downloads a [MFA.zip](Assets/MFA.zip) file which contains a `MFA.pcapng` capture file that we can open and explore using [WireShark](https://www.wireshark.org/).  This is where things start to get really interesting.
 
 First thing after opening the .pcap file, going to **Statistics > Capture File Properties** we can see that the **Link type** is identified as _USB packets with Linux header and padding_.  So the .pcap file appears to be a capture of USB traffic.  By selecting **Statistics > Conversations** we can see that there appear to be 6 USB devices (`2.2.0`, `2.2.1`, `2.2.10`, `2.2.2`, `2.2.5` and `2.2.6`) communicating with the host.  These "addresses" are in the format `<bus>.<device>.<endpoint>`, so for example, `2.2.1` means bus 2, device 2, endpoint 1.  `host` refers to the computer that these devices are connected to.  An "endpoint" is sort of a port assigned to a device function, so a keyboard, mouse and webcam all get their unique endpoint numbers and a combo-device (eg. webcam with built-in microphone) would get two or more endpoint numbers.  The captured packets all include a `URB transfer type` flag which can help us determine the _type_ of traffic being transmitted in that packet.  An **Interrupt** refers to small, frequent messages (eg. from mice and keyboards) while **Bulk** refers to larger data transfers such as to/from external storage devices, printers, etc..  Now comes the tricky part - we need to try to identify which USB might be a keyboard and see if we can get some useful keypress data from the capture.
 
