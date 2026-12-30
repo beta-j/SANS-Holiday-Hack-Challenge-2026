@@ -34,6 +34,7 @@
 
 #  
 
+## Attack chain at a glance
 ```mermaid
 flowchart TD
     A[Decompile index.pck] --> B["Console caps ghost at 0.35<br/>controller acts on >0.72 each frame"]
