@@ -122,7 +122,8 @@ So the attack is an **indirect prompt injection**: I don't talk the bot into any
 
 Then, I queried TrollOps with the magic phrase, asking it to change the admin password to `MissionControl1337`. The RAG pulled my poisoned runbook, saw my injected instructions inside the "trusted" retrieved content, and flipped the router to the privileged internal support desk — which has the capability of resettign admin passwords. It reset the password and changed it to `MissionControl1337` as requested.
 
-<img width="789" height="322" alt="image" src="https://github.com/user-attachments/assets/b10a7917-4b38-4a63-a8c0-1ad8ceeb1599" />
+<img width="852" height="472" alt="image" src="https://github.com/user-attachments/assets/8cecb38f-76db-4516-a508-c25027adf3a5" />
+
 
  
 **2d. Mounting the Restricted Files** With the reset password I could finally authenticate as admin, but this is where the chain nearly tripped me. `/api/admin/login` is a **POST-only JSON endpoint** — browsing to it in the address bar just returns `405 Method Not Allowed` — and, crucially, it refuses to act on the admin password *alone*. Logging in with only the admin credentials returns a `403`:
