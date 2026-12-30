@@ -296,7 +296,7 @@ BADGE='eyJjbGVhcmFuY2UiOiJvcGVyYXRvciIsImVtcGxveWVlIjoic2Vhc29uYWwtdHJvbGwtMDQyI
 # 1) find your main-sabotage run and its id
 curl -s -H "Cookie: frostnet_access_badge=$BADGE" http://localhost:8088/frostforge/api/runs | jq .
 
-# 2) inspect that run to get the signed-firmware artifact id
+# 2) inspect that run to get the signed-firmware artifact id.  <RUN ID> shopuld be replaced with the actual run ID for the run in 'main-sabotage' branch that carries your latest commit comment
 curl -s -H "Cookie: frostnet_access_badge=$BADGE" http://localhost:8088/frostforge/api/runs/<RUN_ID> | jq .
 
 # 3) download the artifact and extract the workflow OIDC token
@@ -315,9 +315,8 @@ Step 1 confirms your run (`"branch": "main-sabotage"`, `"conclusion": "success"`
 
 Copy the token printed by `cat /tmp/oidc.jwt`, paste it into the **Bind a release candidate** box on the Release handoff console, and click **IMPORT EXACT-RUN CANDIDATE**. (The console `POST`s it to `/api/release-relay/session` as `{"oidc_token":"<jwt>"}`.) On success:
 
-```
-Release artifact imported. Maintenance access established.
-```
+<img width="896" height="637" alt="image" src="https://github.com/user-attachments/assets/66ac162b-ba2f-4965-b99b-8f40b78d2601" />
+
 
 The console then shows an **IMPORTED CANDIDATE** panel (RUN / COMMIT / FILES) and *"Inspection and candidate verification are available in SAT-TECH."*
 
