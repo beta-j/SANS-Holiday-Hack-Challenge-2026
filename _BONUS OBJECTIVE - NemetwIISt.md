@@ -5,7 +5,6 @@
 | **Category** | Web - RCE |
 | **Tools** | Browser, [IISniper](https://github.com/ynsmroztas/iisniper)  |
 | **Weakness (CWE)** | [CWE-94: Improper Control of Generation of Code ('Code Injection')](https://cwe.mitre.org/data/definitions/94.html), ([CWE-540: Inclusion of Sensitive Information in Source Code](https://cwe.mitre.org/data/definitions/540.html)). |
-[Direct Link](https://nemetwiist-soc.2026.holidayhackchallenge.com/)
 
 
 ## OBJECTIVE : ##
