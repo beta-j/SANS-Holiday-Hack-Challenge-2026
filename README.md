@@ -6,7 +6,7 @@
 ![Made with](https://img.shields.io/badge/Human%20%2B%20AI-orchestrated-5b2d8e)
 
 My write-ups for the [SANS Holiday Hack Challenge 2026](https://2026.holidayhackchallenge.com/).
-Submitted on **______ 202_**.
+Submitted on the **31st December 2026**.
 
 This is my **9th Holiday Hack Challenge** and the **6th** time I've completed every objective.
 Each page is a first-person walkthrough; the solutions are also restated as a professional
@@ -61,7 +61,7 @@ security assessment in the report linked below.
 
 ## ⚙️ Tools used across the challenge
 
-Browser dev-tools · curl · nmap · Audacity · CyberChef · Ghidra · pwntools · Wireshark · `gdsdecomp` · ReClass.NET · `squashfs-tools` · openssl · qrencode
+Browser dev-tools · curl · nmap · Audacity · CyberChef · Ghidra · pwntools · Wireshark · `gdsdecomp` · ReClass.NET · `squashfs-tools` · openssl · qrencode · `iisniper`
 
 ---
 
