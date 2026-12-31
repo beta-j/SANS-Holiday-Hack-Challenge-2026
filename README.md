@@ -1,4 +1,4 @@
-# 🎄 SANS Holiday Hack Challenge 2026 — Write-Ups
+# 🎄 SANS Holiday Hack Challenge 2026 — Write-Up
 
 ![Challenge](https://img.shields.io/badge/SANS-Holiday_Hack_2026-c8102e)
 ![Objectives](https://img.shields.io/badge/Objectives-21%2F21-2ea44f)
