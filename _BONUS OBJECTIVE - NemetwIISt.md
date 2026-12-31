@@ -226,12 +226,8 @@ Add somethign to your shopping cart, go to checkout and apply the coupon you jus
 <img width="452" height="628" alt="image" src="https://github.com/user-attachments/assets/82293cd4-60be-4565-92d4-67046ff6fa8d" />
 
 
-Objective complete. ✅ .... **Or is it??**
+Objective complete. ✅
 
-
-If we go to the 'My Orders' page we see an interesting message which implies that there may just be a **100% off** coupon hiding somewhere!
-
-<img width="787" height="895" alt="image" src="https://github.com/user-attachments/assets/a21bddf0-88b3-4b07-ba05-fb5b42326e9f" />
 
  
 ---
