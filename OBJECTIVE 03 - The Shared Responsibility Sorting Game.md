@@ -250,5 +250,9 @@ time to market: -7team health: +0
 
 
 #
-[<<< Previous Objective (02 - SQL Injection)](OBJECTIVE%2002%20-%20SQL%20Injection.md)|.........................................................| [Next Objective (04 - CLI Whetstone) >>>](OBJECTIVE%2004-%20CLI%20Whetstone.md)|
-:-|--|-:
+---
+<div align="center">
+
+[⬅ Prev: SQL Injection](OBJECTIVE%2002%20-%20SQL%20Injection.md) · [🏠 Home](README.md) · [Next: CLI Whetstone ➡](OBJECTIVE%2004-%20CLI%20Whetstone.md)
+
+</div>
