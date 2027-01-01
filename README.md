@@ -2,7 +2,7 @@
 
 ![Challenge](https://img.shields.io/badge/SANS-Holiday_Hack_2026-c8102e)
 ![Objectives](https://img.shields.io/badge/Objectives-21%2F21-2ea44f)
-![Bonus](https://img.shields.io/badge/Bonus-3%2F3-lightgrey)
+![Bonus](https://img.shields.io/badge/Bonus%20Objectives-3-lightgrey)
 ![Made with](https://img.shields.io/badge/Human%20%2B%20AI-orchestrated-5b2d8e)
 
 My write-ups for the [SANS Holiday Hack Challenge 2026](https://2026.holidayhackchallenge.com/).
