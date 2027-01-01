@@ -20,5 +20,9 @@ We're off to a not-so-promising start...I have to admit this took me a few tries
 
 
 #
-.|.................................................................................................................................| [Next Objective (02 - SQL Injection) >>>](OBJECTIVE%2002%20-%20SQL%20Injection.md)|
-:-|--|-:
+---
+<div align="center">
+
+[🏠 Home](README.md) · [Next: Holiday Hack Orientation ➡](OBJECTIVE%2001%20-%20Holiday%20Hack%20orientation.md)
+
+</div>
