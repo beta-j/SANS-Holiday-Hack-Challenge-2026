@@ -49,7 +49,7 @@ flowchart TD
 ## PROCEDURE : ##
 
 We are faced with another Godot 4.6.1 web game clearly intended to be a remake of the classic 'Portal' game by Valve.  After playing around at the game levels it quickly becomes evident that most chambers need two players to solve.  There are pressure plates that require one player to stand on in order to open a door that other player can walk through.  If you're playing the game alone - you're stuck!
-Th game has a hidden maintenance console which can be accessed by pressing the back-tick (`) key.  Typing `help` gives us the available commands; `speed`, `jump`, `ghost`, `fly` and `toggle_char`.  Two of these stand out immmediately:
+Th game has a hidden maintenance console which can be accessed by pressing the back-tick (```) key.  Typing `help` gives us the available commands; `speed`, `jump`, `ghost`, `fly` and `toggle_char`.  Two of these stand out immmediately:
   - `ghost` _"Extreme ghost values may cause phase instability_
   - `fly` _"Direct fly control is visible, but disabled.  Phase instability is required"_ 
 
