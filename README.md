@@ -45,8 +45,8 @@ security assessment in the report linked below.
 | 19 | [Prishing](OBJECTIVE%2019%20-%20Prishing.md) | ❄️❄️❄️ | Red team — phishing | ✅ |
 | 20 | [FrostLink Router](OBJECTIVE%2020%20-%20Frostlink%20Router.md) | ❄️❄️❄️❄️ | Hardware — firmware RE | ✅ |
 | 21 | [FrostLink Sabotage](OBJECTIVE%2021%20-%20Frostlink%20Sabotage.md) | ❄️❄️❄️❄️❄️ | Supply chain — finale | ✅ |
-| ★ | [Bonus — NemetwIISt](_BONUS%20OBJECTIVE%20-%20NemetwIISt.md) | — | Web | ⬜ |
-| ★ | [Bonus — NemetwIISt: Security Desk](_BONUS%20OBJECTIVE%20-%20NemetwIISt%20-%20Security%20Desk.md) | — | Web | ⬜ |
+| ★ | [Bonus — NemetwIISt](_BONUS%20OBJECTIVE%20-%20NemetwIISt.md) | — | Web - RCE | ✅ |
+| ★ | [Bonus — NemetwIISt: Security Desk](_BONUS%20OBJECTIVE%20-%20NemetwIISt%20-%20Security%20Desk.md) | — | Web - SecOps | ✅ |
 | ★ | [Bonus — Obtaining Custom Pyramid Hats](_BONUS_OBJECTIVE%20-%20Obtaining%20Custom%20Pyramid%20Hats.md) | — | Web — hidden functionality | ✅ |
 
 📖 [Narrative](_Narrative.md) · 🏁 [Ending Epilogue & Thanks](_ENDING%20EPILOGUE%20%26%20THANKS%20.md)
