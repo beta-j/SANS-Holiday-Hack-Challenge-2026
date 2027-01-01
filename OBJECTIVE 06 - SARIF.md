@@ -98,8 +98,9 @@ def hmac_equal(a: bytes, b: bytes) -> bool:
 
 <img width="537" height="438" alt="image" src="https://github.com/user-attachments/assets/bddf250c-c08c-4d6e-83bf-d9e097e918c9" />
 
+---
+<div align="center">
 
-#
-[<<< Previous Objective (05 - DTMF)](OBJECTIVE%2005%20-%20DTMF.md)|.........................................................| [Next Objective (07 - Holiday Hack Hero) >>>](OBJECTIVE%2007%20-%20Holiday%20Hack%20Hero.md)|
-:-|--|-:
+[⬅ Prev: DTMF](OBJECTIVE%2005%20-%20DTMF.md) · [🏠 Home](README.md) · [Next: Holiday Hack Hero ➡](OBJECTIVE%2007%20-%20Holiday%20Hack%20Hero.md)
 
+</div>

@@ -106,9 +106,9 @@ The server returned the following response indicating a successful run:
 
 <img width="724" height="683" alt="image" src="https://github.com/user-attachments/assets/79354575-25bc-46b8-bc5d-a7c7942265da" />
 
+---
+<div align="center">
 
+[⬅ Prev: SARIF](OBJECTIVE%2006%20-%20SARIF.md) · [🏠 Home](README.md) · [Next: Reversing Introduction ➡](OBJECTIVE%2008%20-%20%20Reversing%20Introduction.md)
 
-#
-[<<< Previous Objective (06 - SARIF)](OBJECTIVE%2006%20-%20SARIF.md)|.........................................................| [Next Objective (08 - Reversing Introduction) >>>](OBJECTIVE%2008%20-%20%20Reversing%20Introduction.md)|
-:-|--|-:
-
+</div>

@@ -112,7 +112,9 @@ The flag spells out the moral: a Kubernetes **RBAC misconfiguration is dangerous
 - **"Impersonate" is as good as handing over the keys.** Letting one identity impersonate another gives it that other identity's powers. Here, a weak account could become a secret-reading account. These grants should be rare and carefully reviewed.
 - **Kubernetes Secrets are not encrypted by default** — only base64-encoded. The only real protection is making sure the wrong people can't read them, which is exactly what failed here.
 
+---
+<div align="center">
 
- #
-[<<< Previous Objective (17 - 3D Printer)](OBJECTIVE%2017%20-%203D%20Printer.md)|.........................................................| [Next Objective (19 - Prishing) >>>](OBJECTIVE%2019%20-%20Prishing.md)|
-:-|--|-:
+[⬅ Prev: 3D Printer](OBJECTIVE%2017%20-%203D%20Printer.md) · [🏠 Home](README.md) · [Next: Prishing ➡](OBJECTIVE%2019%20-%20Prishing.md)
+
+</div>

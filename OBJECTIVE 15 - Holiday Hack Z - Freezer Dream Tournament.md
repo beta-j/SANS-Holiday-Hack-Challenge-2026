@@ -127,7 +127,9 @@ From here on, it's quite straightforward, just load the save file we just create
 
 This objective teaches us that **Integrity is not equal to Authority**.  A valid signature only proves that a given piece of data was produced by somebody who holds the key - but that does not necessarily mean that the data itself is legitimate.  Signing/validation keys should always be kept server-side and validations should be done somewhere that the client can't inspect.
 
+---
+<div align="center">
 
- #
-[<<< Previous Objective (14 - Santa's Game of Ice)](OBJECTIVE%2014%20-%20Santas%20Game%20of%20Ice.md)|.........................................................| [Next Objective (16 - Holiday Portal) >>>](OBJECTIVE%2016%20-%20Holiday%20Portal.md)|
-:-|--|-:
+[⬅ Prev: Santa's Game of Ice](OBJECTIVE%2014%20-%20Santas%20Game%20of%20Ice.md) · [🏠 Home](README.md) · [Next: Holiday Portal ➡](OBJECTIVE%2016%20-%20Holiday%20Portal.md)
+
+</div>

@@ -171,6 +171,9 @@ Sure enough - HomeForge accepts the code as our MFA token and we are presented w
 
 <img width="1222" height="282" alt="image" src="https://github.com/user-attachments/assets/0f0770a9-f247-4733-b249-4a252bbedc16" />
 
- #
-[<<< Previous Objective (16 - Holiday Portal)](OBJECTIVE%2016%20-%20Holiday%20Portal.md)|.........................................................| [Next Objective (18 - Kubernetes Introduction) >>>](OBJECTIVE%2018%20-%20Kubernetes%20Introduction.md)|
-:-|--|-:
+---
+<div align="center">
+
+[⬅ Prev: Holiday Portal](OBJECTIVE%2016%20-%20Holiday%20Portal.md) · [🏠 Home](README.md) · [Next: Kubernetes Introduction ➡](OBJECTIVE%2018%20-%20Kubernetes%20Introduction.md)
+
+</div>

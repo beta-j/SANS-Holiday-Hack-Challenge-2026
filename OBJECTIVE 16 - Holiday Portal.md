@@ -125,8 +125,9 @@ In one of the levels you will encounter a turret aimed at the exit  which will s
 This challenge demonstrates the importance of enforcing limits where the value is used - not just where it's typed!   In our case, the console checked the input but the code that acted on the value didn't.  As a general rule, assume that anything on the client side can be changed - this includes game memory and WebAssembly.  Ideally the server should check that the player's movement is physically possible - not just where the player ends up.
 This challenge also shows how left-over developer features can help attackers.  The game console, inline documentation in the code and the 'Server URL (dev)' box all significantly helped contribute to solving this challenge.
 
+---
+<div align="center">
 
+[⬅ Prev: Holiday Hack Z](OBJECTIVE%2015%20-%20Holiday%20Hack%20Z%20-%20Freezer%20Dream%20Tournament.md) · [🏠 Home](README.md) · [Next: 3D Printer ➡](OBJECTIVE%2017%20-%203D%20Printer.md)
 
- #
-[<<< Previous Objective (15 - Holiday Hack Z: Freezer Dream Tournament)](OBJECTIVE%2015%20-%20Holiday%20Hack%20Z%20-%20Freezer%20Dream%20Tournament.md)|.........................................................| [Next Objective (17 - 3D Printer) >>>](OBJECTIVE%2017%20-%203D%20Printer.md)|
-:-|--|-:
+</div>

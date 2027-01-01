@@ -85,7 +85,9 @@ Leaving an option out of the user interface doesn't stop anyone from requesting 
 
 It's also a good reminder to read a page's own files before guessing. The stylesheet and a couple of left-over comments gave away all three names, while 16 guesses found none.
 
+---
+<div align="center">
 
- #
-[<<< Previous Objective (BONUS - NemetwIISt: Security Desk)](_BONUS%20OBJECTIVE%20-%20NemetwIISt%20-%20Security%20Desk.md)|.........................................................| .|
-:-|--|-:
+[⬅ Prev: Bonus — NemetwIISt: Security Desk](_BONUS%20OBJECTIVE%20-%20NemetwIISt%20-%20Security%20Desk.md) · [🏠 Home](README.md)
+
+</div>
