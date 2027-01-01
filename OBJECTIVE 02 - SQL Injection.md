@@ -46,7 +46,9 @@ Retrieving the To-Do Lists for all users is pretty-much the same drill now, only
 
 
 #
-[<<< Previous Objective (01 - Holiday Hack Orientation)](OBJECTIVE%2001%20-%20Holiday%20Hack%20orientation.md)|.........................................................| [Next Objective (03 - The Shared Responsibility Sorting Game) >>>](OBJECTIVE%2003%20-%20The%20Shared%20Responsibility%20Sorting%20Game.md)|
-:-|--|-:
+---
+<div align="center">
 
+[⬅ Prev: Holiday Hack Orientation](OBJECTIVE%2001%20-%20Holiday%20Hack%20orientation.md) · [🏠 Home](README.md) · [Next: The Shared Responsibility Sorting Game ➡](OBJECTIVE%2003%20-%20The%20Shared%20Responsibility%20Sorting%20Game.md)
 
+</div>
