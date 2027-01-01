@@ -37,3 +37,11 @@
 >Somewhere out on the ice, the pyramid has stopped growing.
 >
 >Wombley would like it noted that he is still counting.
+
+#
+---
+<div align="center">
+
+[🏠 Home](README.md) · [Next: Holiday Hack Orientation ➡](OBJECTIVE%2001%20-%20Holiday%20Hack%20orientation.md)
+
+</div>
