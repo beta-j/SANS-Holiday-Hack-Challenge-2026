@@ -65,9 +65,9 @@ The base of the pyramid also has a really weird property - if you tilt the whole
 
 <img width="882" height="820" alt="image" src="https://github.com/user-attachments/assets/bdcf2a68-f8a9-4671-b857-c13ed783d736" />
 
+---
+<div align="center">
 
- #
-[<<< Previous Objective (09 - Buffer Overflow)](OBJECTIVE%2009%20-%20Buffer%20Overflow.md)|.........................................................| [Next Objective (11 - 5n4ck3y) >>>](OBJECTIVE%2011%20-%205n4ck3y.md)|
-:-|--|-:
+[⬅ Prev: Buffer Overflow](OBJECTIVE%2009%20-%20Buffer%20Overflow.md) · [🏠 Home](README.md) · [Next: 5n4ck3y ➡](OBJECTIVE%2011%20-%205n4ck3y.md)
 
-
+</div>

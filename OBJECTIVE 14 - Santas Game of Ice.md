@@ -260,9 +260,9 @@ The Server responds with the message: **"An Official Record now shows a Gold sta
 <img width="339" height="615" alt="Challenge complete" src="https://github.com/user-attachments/assets/a3c3a5bf-0e7d-4097-8ae6-f54bf1813849" />
 <img width="871" height="381" alt="record evidence" src="https://github.com/user-attachments/assets/e0eeaf07-cb0e-4a3e-9835-e3c729cc2a12" />
 
+---
+<div align="center">
 
- #
-[<<< Previous Objective (13 - Cold Trail)](OBJECTIVE%2013%20-%20Cold%20Trail.md)|.........................................................| [Next Objective (15 - Holiday Hack Z: Freezer Dream Tournament) >>>](OBJECTIVE%2015%20-%20Holiday%20Hack%20Z%20-%20Freezer%20Dream%20Tournament.md)|
-:-|--|-:
+[⬅ Prev: Cold Trail](OBJECTIVE%2013%20-%20Cold%20Trail.md) · [🏠 Home](README.md) · [Next: Holiday Hack Z ➡](OBJECTIVE%2015%20-%20Holiday%20Hack%20Z%20-%20Freezer%20Dream%20Tournament.md)
 
-
+</div>

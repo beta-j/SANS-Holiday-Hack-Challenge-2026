@@ -96,9 +96,9 @@ In the next two lines of the function we can see that the program uses `fgets(lo
 
 We already know this from two steps ago: **132 bytes**
 
+---
+<div align="center">
 
+[⬅ Prev: Holiday Hack Hero](OBJECTIVE%2007%20-%20Holiday%20Hack%20Hero.md) · [🏠 Home](README.md) · [Next: Buffer Overflow ➡](OBJECTIVE%2009%20-%20Buffer%20Overflow.md)
 
-#
-[<<< Previous Objective (07 - Holiday Hack Hero)](OBJECTIVE%2007%20-%20Holiday%20Hack%20Hero.md)|.........................................................| [Next Objective (09 - Buffer Overflow) >>>](OBJECTIVE%2009%20-%20Buffer%20Overflow.md)|
-:-|--|-:
-
+</div>

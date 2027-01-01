@@ -146,7 +146,10 @@ With all five confirmed, the desk reports **"Case closed. Completion recorded at
 - **`w3wp.exe` starting `vbc.exe` or `csc.exe` is worth an alert** when nobody has deployed or edited a page. It is normal straight after a change, so compare it with admin activity.
 - **Keep the `Temporary ASP.NET Files` folder as evidence.** Collect it before cleaning up or rebuilding the server.
 - **Patch, and set `targetFramework` as well.** The installed .NET version does not protect a site that has not opted in to the newer behaviour.
- 
- #
-[<<< Previous Objective (BONUS - NemetwIISt)](_BONUS%20OBJECTIVE%20-%20NemetwIISt.md)|.........................................................| [Next Objective (BONUS - Obtaining Custom Pyramid Hats) >>>](_BONUS_OBJECTIVE%20-%20Obtaining%20Custom%20Pyramid%20Hats.md)|
-:-|--|-:
+
+---
+<div align="center">
+
+[⬅ Prev: Bonus — NemetwIISt](_BONUS%20OBJECTIVE%20-%20NemetwIISt.md) · [🏠 Home](README.md) · [Next: Bonus — Custom Pyramid Hats ➡](_BONUS_OBJECTIVE%20-%20Obtaining%20Custom%20Pyramid%20Hats.md)
+
+</div>

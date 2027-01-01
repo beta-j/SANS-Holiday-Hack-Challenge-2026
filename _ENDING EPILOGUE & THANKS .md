@@ -8,11 +8,11 @@ This was my ninth Holiday Hack Challenge and the sixth time I successfully compl
 
 It's interesting to see what a massive impact AI is having on the way we do things.  It most certainly ahs enhanced my capabilities and has saved me a lot of time and effort that usually goes into trial & error tasks and documentation, however it has also left me feeling like the thrill of a successful exploited has been dulled, because deep-down it feels like it was the AI agent that successfully solved the objective and not me.  
 
-As always - **Massive Thanks** to all the team at [CounterHack](https://www.counterhack.com/) and [SANS](https://www.sans.org/) for providing such amazing learning opportunities and for being part of my Christmas holidays every year!  
+As always - **Massive Thanks** to all the team at [CounterHack](https://www.counterhack.com/) and [SANS](https://www.sans.org/) for providing such amazing learning opportunities and for being part of my Christmas holidays every year!
 
+---
+<div align="center">
 
+[⬅ Prev: FrostLink Sabotage](OBJECTIVE%2021%20-%20Frostlink%20Sabotage.md) · [🏠 Home](README.md) · [Next: Bonus — NemetwIISt ➡](_BONUS%20OBJECTIVE%20-%20NemetwIISt.md)
 
-
- #
-[<<< Previous Objective (21 - FrostLink Sabotage)](OBJECTIVE%2021%20-%20Frostlink%20Sabotage.md)|.........................................................| [Next Objective (BONUS - NemetwIISt) >>>](_BONUS%20OBJECTIVE%20-%20NemetwIISt.md)|
-:-|--|-:
+</div>

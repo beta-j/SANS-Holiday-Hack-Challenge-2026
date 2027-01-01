@@ -196,7 +196,9 @@ Enter it in your badge to close the objective.
   - Alert on device-code sign-ins and on token use from unexpected locations.
   - Train staff that "scan this QR code to claim a reward" is a classic phishing pattern — treat unexpected QR codes exactly like unexpected links.
 
+---
+<div align="center">
 
- #
-[<<< Previous Objective (18 - Kubernetes Introduction)](OBJECTIVE%2018%20-%20Kubernetes%20Introduction.md)|.........................................................| [Next Objective (20 - FrostLink Router) >>>](OBJECTIVE%2020%20-%20Frostlink%20Router.md)|
-:-|--|-:
+[⬅ Prev: Kubernetes Introduction](OBJECTIVE%2018%20-%20Kubernetes%20Introduction.md) · [🏠 Home](README.md) · [Next: FrostLink Router ➡](OBJECTIVE%2020%20-%20Frostlink%20Router.md)
+
+</div>

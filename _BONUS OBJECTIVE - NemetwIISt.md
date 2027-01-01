@@ -238,9 +238,10 @@ Objective complete. ✅
 - **Secrets leak through "example" and ops files.** A real coupon value shipped in `redeem.config.example.json` right next to placeholder flags. Example/sample configs should contain only dummy values, and ops artifacts shouldn't be deployed into a web-reachable app directory at all.
 - **Segment internal services and least-privilege the app pool.** The ARR front could freely reach `127.0.0.1:5000` and the host's `:9100`, and the worker could read the Kestrel app's entire directory tree. Network-segment internal services, restrict the app-pool identity's filesystem ACLs, and keep source/config/stores off disks reachable from the internet-facing tier.
 - **Verbose errors + source disclosure are an attacker's map.** `customErrors=Off` and `httpErrors existingResponse="PassThrough"` made the box narrate its own internals. Turn verbose errors off in production.
- 
 
- #
-[<<< Previous Objective (Ending Epilogue and Thanks)](_ENDING%20EPILOGUE%20%26%20THANKS%20.md)|.........................................................| [Next Objective (BONUS - NemetwIISt: Security Desk) >>>](_BONUS%20OBJECTIVE%20-%20NemetwIISt%20-%20Security%20Desk.md)|
-:-|--|-:
+---
+<div align="center">
 
+[⬅ Prev: Ending Epilogue & Thanks](_ENDING%20EPILOGUE%20%26%20THANKS%20.md) · [🏠 Home](README.md) · [Next: Bonus — NemetwIISt: Security Desk ➡](_BONUS%20OBJECTIVE%20-%20NemetwIISt%20-%20Security%20Desk.md)
+
+</div>

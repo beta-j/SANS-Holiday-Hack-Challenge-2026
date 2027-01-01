@@ -208,8 +208,9 @@ p.interactive() #launch interactive shell prompt
 
 <img width="1299" height="808" alt="image" src="https://github.com/user-attachments/assets/af7706b3-9cf8-42a0-8f93-3c7623288b23" />
 
+---
+<div align="center">
 
-#
-[<<< Previous Objective (08 - Reversing Introduction)](OBJECTIVE%2008%20-%20%20Reversing%20Introduction.md)|.........................................................| [Next Objective (10 - 3D Jigsaw Pyramid) >>>](OBJECTIVE%2010%20-%203D%20Jigsaw%20Pyramid.md)|
-:-|--|-:
+[⬅ Prev: Reversing Introduction](OBJECTIVE%2008%20-%20%20Reversing%20Introduction.md) · [🏠 Home](README.md) · [Next: 3D Jigsaw Pyramid ➡](OBJECTIVE%2010%20-%203D%20Jigsaw%20Pyramid.md)
 
+</div>

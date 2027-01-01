@@ -122,7 +122,9 @@ This challenge demonstrates a **Time-of-Check to Time-of-Use (TOCTOU)** race con
 
 Security decisions should not rely on mutable temporary files without appropriate protections. The decryptor should retain a trusted reference to the authorized file and prevent untrusted modifications between validation and use.
 
+---
+<div align="center">
 
- #
-[<<< Previous Objective (11 - 5n4ck3y)](OBJECTIVE%2011%20-%205n4ck3y.md)|.........................................................| [Next Objective (13 - Cold Trail) >>>](OBJECTIVE%2013%20-%20Cold%20Trail.md)|
-:-|--|-:
+[⬅ Prev: 5n4ck3y](OBJECTIVE%2011%20-%205n4ck3y.md) · [🏠 Home](README.md) · [Next: Cold Trail ➡](OBJECTIVE%2013%20-%20Cold%20Trail.md)
+
+</div>

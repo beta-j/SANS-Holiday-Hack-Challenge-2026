@@ -435,8 +435,10 @@ What makes this finale such a good capstone is that *not one* of the individual 
  
  
 A brutal, brilliant finale. 5/5 snowflakes, well earned.
- 
 
- #
-[<<< Previous Objective (20 - FrostLink Router)](OBJECTIVE%2020%20-%20Frostlink%20Router.md)|.........................................................| [Next Objective (Ending Epilogue and Thanks) >>>](_ENDING%20EPILOGUE%20%26%20THANKS%20.md)|
-:-|--|-:
+---
+<div align="center">
+
+[⬅ Prev: FrostLink Router](OBJECTIVE%2020%20-%20Frostlink%20Router.md) · [🏠 Home](README.md) · [Next: Ending Epilogue & Thanks ➡](_ENDING%20EPILOGUE%20%26%20THANKS%20.md)
+
+</div>

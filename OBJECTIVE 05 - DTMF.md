@@ -33,9 +33,9 @@ Next I used an [old DTMF decoder program designed to run on Windows XP](https://
 
 The final 8-digit PIN retrieved was **41662890**.
 
+---
+<div align="center">
 
+[⬅ Prev: CLI Whetstone](OBJECTIVE%2004-%20CLI%20Whetstone.md) · [🏠 Home](README.md) · [Next: SARIF ➡](OBJECTIVE%2006%20-%20SARIF.md)
 
-
-#
-[<<< Previous Objective (04 - CLI Whetstone)](OBJECTIVE%2004-%20CLI%20Whetstone.md)|.........................................................| [Next Objective (06 - SARIF) >>>](OBJECTIVE%2006%20-%20SARIF.md)|
-:-|--|-:
+</div>
