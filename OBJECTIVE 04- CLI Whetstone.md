@@ -30,5 +30,9 @@ Not much to write about for this objective.  Spend some time in **Sharpen** mode
 
  
 #
-[<<< Previous Objective (03 - The Shared Responsibility Sorting Game)](OBJECTIVE%2003%20-%20The%20Shared%20Responsibility%20Sorting%20Game.md)|.........................................................| [Next Objective (05 - DTMF) >>>](OBJECTIVE%2005%20-%20DTMF.md)|
-:-|--|-:
+---
+<div align="center">
+
+[⬅ Prev: The Shared Responsibility Sorting Game](OBJECTIVE%2003%20-%20The%20Shared%20Responsibility%20Sorting%20Game.md) · [🏠 Home](README.md) · [Next: DTMF ➡](OBJECTIVE%2005%20-%20DTMF.md)
+
+</div>
